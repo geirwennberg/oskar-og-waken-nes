@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "status": "provisional-editor-elements",
+  "elements": [
+    {
+      "id": "forest-canopy-depth",
+      "name": "Skogskrone i dybden",
+      "category": "background-module",
+      "type": "custom-element",
+      "size": [64, 48],
+      "layer": "background",
+      "collision": "none",
+      "parallax": 0.16,
+      "palette": ["#173b27", "#276239", "#4c853a", "#8bc54c"],
+      "preview": {"kind": "canopy"},
+      "description": "En sammenhengende skogskrone i bakgrunnen med svak kamerabevegelse."
+    },
+    {
+      "id": "mossy-root-arch",
+      "name": "Mosegrodd rotbue",
+      "category": "scenery",
+      "type": "custom-element",
+      "size": [48, 32],
+      "layer": "foreground",
+      "collision": "none",
+      "palette": ["#49301f", "#8d5429", "#c17c38", "#3f7c31", "#8acb39"],
+      "preview": {"kind": "root-arch"},
+      "description": "En dekorativ rotbue med mose, til forgrunn eller bakgrunn."
+    }
+  ]
+}

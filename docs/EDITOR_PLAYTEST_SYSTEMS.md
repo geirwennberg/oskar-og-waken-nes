@@ -33,7 +33,7 @@ Enemies use provisional one-pose crops from the supplied forest-enemy lineup. Mo
 
 ## Terrain and scenery
 
-The material picker uses five indexed terrain types. Dirt with a grass cap, stone, moss, forest floor, and root/bark. The fifth type is a provisional addition because the request named four materials while asking for five. The 16×16 artwork is cropped from `assets/worlds/concepts/terrain-blocks-reference.png`, converted to four-color NES-style palettes, and placed in `assets/worlds/forest-terrain-tiles-16x16.png`. Tile side edges are blended so repeating blocks do not have a dark outline on every cell.
+The material picker uses the five 16×16 metatiles in `assets/worlds/terrain-source/source.json`: dark soil, grass top, moss, roots, and stone detail. The source includes 2bpp pixel rows, NES palette indices, collision and repeat metadata, plus CHR tile data. `tools/prepare_editor_art.py` builds the editor atlas from those original indexed pixels. Grass and moss are surface caps rendered over their recommended soil fill. The editor's JSON library can preview and save pixel-row edits locally, then rebuilds the visible terrain atlas. The source README notes that ROM integration and physical NES output have not been tested.
 
 Forest scenery uses the user-supplied hollow-tree illustration, reduced to a transparent pixel-art element. Distant and nearer copies move at different rates behind the level camera. Interior/tree-root and withered-forest presets use alternate backdrop colors and shapes.
 

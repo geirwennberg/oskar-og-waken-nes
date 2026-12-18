@@ -163,6 +163,8 @@ function drawObject(ctx, state, object, index) {
       }
       drawFallbackEnemy(ctx, object, x, y, width, height); break;
     }
+    case 'custom-element':
+      drawCustomElement(ctx,object,x,y,width,height);break;
     case 'tree-module': {
       const module = state.getTreeModule(object.moduleId), background = module?.layer === 'background';
       ctx.fillStyle = background ? 'rgba(66,89,49,.72)' : '#673f26'; ctx.fillRect(x, y, width, height);
@@ -202,6 +204,26 @@ function drawPixelHeart(ctx, x, y, active) {
   }
 }
 
+function drawCustomElement(ctx, object, x, y, width, height) {
+  const item=object.elementData||{},kind=item.preview?.kind,p=item.palette?.length?item.palette:['#49301f','#8d5429','#c17c38','#3f7c31','#8acb39'];
+  ctx.save();ctx.translate(x,y);ctx.scale(width/64,height/56);
+  if(kind==='canopy'){
+    ctx.fillStyle=p[0];ctx.fillRect(5,14,54,22);ctx.fillRect(11,7,14,14);ctx.fillRect(27,4,15,16);ctx.fillRect(43,8,15,15);
+    ctx.fillStyle=p[1]||'#276239';ctx.fillRect(1,18,16,17);ctx.fillRect(14,11,15,18);ctx.fillRect(29,9,16,19);ctx.fillRect(45,13,18,18);
+    ctx.fillStyle=p[2]||'#4c853a';for(const [a,b] of [[5,20],[20,14],[35,12],[49,17],[13,25],[33,23],[53,25]])ctx.fillRect(a,b,7,5);
+    ctx.fillStyle=p[3]||'#8bc54c';for(const [a,b] of [[10,17],[25,12],[40,14],[52,20],[19,22],[37,25]])ctx.fillRect(a,b,4,3);
+  }else if(kind==='enemy'){
+    ctx.fillStyle=p[0];ctx.fillRect(15,23,34,22);ctx.fillRect(21,16,24,14);ctx.fillRect(18,42,7,8);ctx.fillRect(39,42,7,8);
+    ctx.fillStyle=p[1]||'#9fdf38';ctx.fillRect(20,14,23,8);ctx.fillStyle='#fff4d8';ctx.fillRect(39,23,5,5);ctx.fillStyle='#172018';ctx.fillRect(41,24,2,3);
+  }else if(kind==='root-arch'){
+    ctx.fillStyle=p[0];ctx.fillRect(7,15,10,36);ctx.fillRect(47,15,10,36);ctx.fillRect(14,13,12,9);ctx.fillRect(38,13,12,9);ctx.fillRect(21,20,8,8);ctx.fillRect(33,20,8,8);
+    ctx.fillStyle=p[1]||'#8d5429';ctx.fillRect(10,22,8,28);ctx.fillRect(46,22,8,28);ctx.fillRect(17,15,11,8);ctx.fillRect(36,15,11,8);ctx.fillRect(23,22,18,7);
+    ctx.fillStyle=p[2]||'#c17c38';ctx.fillRect(13,29,5,9);ctx.fillRect(46,34,5,8);
+    ctx.fillStyle=p[4]||p[3]||'#8acb39';for(const [a,b] of [[8,12],[20,9],[33,11],[45,8],[14,18],[43,20]])ctx.fillRect(a,b,6,4);
+  }else{ctx.fillStyle=p[0];ctx.fillRect(8,16,48,32);ctx.fillStyle=p[1]||'#77a83e';ctx.fillRect(13,10,38,10);ctx.fillStyle=p[2]||'#c17c38';ctx.fillRect(18,24,28,14)}
+  ctx.restore();
+}
+
 function drawHud(ctx, state) {
   const { player } = state;
   ctx.fillStyle = 'rgba(18,33,26,.82)'; ctx.fillRect(4, 4, 170, 28);
@@ -222,8 +244,14 @@ export function drawScene(state) {
   ctx.imageSmoothingEnabled = false;
   drawBackground(ctx, state);
   if (playing) { ctx.save(); ctx.translate(-cameraX, 0); }
+  for (let index=0;index<level.objects.length;index++) {
+    const object=level.objects[index];
+    if(object.type!=='custom-element'||object.layer!=='background')continue;
+    ctx.save();if(playing){const parallax=Math.max(0,Math.min(1,Number(object.elementData?.parallax)||.16));ctx.translate(cameraX*(1-parallax),0)}
+    drawObject(ctx,state,object,index);ctx.restore();
+  }
   drawTerrain(ctx, state);
-  for (let index = 0; index < level.objects.length; index++) drawObject(ctx, state, level.objects[index], index);
+  for (let index = 0; index < level.objects.length; index++) if(level.objects[index].type!=='custom-element'||level.objects[index].layer!=='background')drawObject(ctx, state, level.objects[index], index);
 
   const px = playing ? oskarScreenX(player.x, cameraX) + cameraX : level.spawn.x;
   const py = playing ? Math.round(player.y) : level.spawn.y;

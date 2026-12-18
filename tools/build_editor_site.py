@@ -40,6 +40,7 @@ def main() -> None:
     editor_html = SITE / "editor" / "index.html"
     html = editor_html.read_text(encoding="utf-8")
     playtest_url = versioned_url("editor/playtest.js")
+    element_library_url = versioned_url("editor/element-library.js")
     binary_url = versioned_url("tools/level-binary.js")
 
     renderer_path = SITE / "editor" / "renderer.js"
@@ -53,12 +54,14 @@ def main() -> None:
     app = app_path.read_text(encoding="utf-8")
     app = app.replace("from './playtest.js'", f"from './{playtest_url}'")
     app = app.replace("from './renderer.js'", f"from './{renderer_url}'")
+    app = app.replace("from './element-library.js'", f"from './{element_library_url}'")
     app = app.replace("from '../tools/level-binary.js'", f"from '../tools/{binary_url}'")
     app_url = versioned_content_url("app", app)
     html = html.replace('src="app.js"', f'src="{app_url}"')
     editor_html.write_text(html, encoding="utf-8")
     (SITE / "editor" / app_url).write_text(app, encoding="utf-8")
     (SITE / "editor" / "playtest.js").rename(SITE / "editor" / playtest_url)
+    (SITE / "editor" / "element-library.js").rename(SITE / "editor" / element_library_url)
     (SITE / "tools" / "level-binary.js").rename(SITE / "tools" / binary_url)
     app_path.unlink()
     (SITE / ".nojekyll").write_text("", encoding="utf-8")

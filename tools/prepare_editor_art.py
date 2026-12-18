@@ -154,10 +154,62 @@ def make_tiles(source_rows):
     write_png(ROOT / "assets/worlds/forest-terrain-tiles-16x16.png", 80, 32, [bytes(row) for row in atlas])
 
 
+def make_tiles_from_source_json():
+    """Adapt the original 2bpp terrain schema into the editor atlas and catalog."""
+    import json
+
+    source_path = ROOT / "assets/worlds/terrain-source/source.json"
+    source = json.loads(source_path.read_text(encoding="utf-8"))
+    palette_by_slot = {item["slot"]: item for item in source["palette_slots"]}
+    metatiles = source["metatiles"]
+    by_id = {item["id"]: item for item in metatiles}
+    atlas = [bytearray(80 * 4) for _ in range(32)]
+    adapted = []
+    for material_index, item in enumerate(metatiles):
+        palette = palette_by_slot[item["palette_slot"]]
+        fill_id = item["repeat"]["recommended_below"]
+        fill = by_id[fill_id]
+        fill_palette = palette_by_slot[fill["palette_slot"]]
+        pixels = item["pixels"]
+        fill_pixels = fill["pixels"]
+        if len(pixels) != 16 or any(len(row) != 16 or set(row) - set("0123") for row in pixels):
+            raise ValueError(f"Invalid 16x16 indexed pixels in {item['id']}")
+        for y in range(16):
+            for x in range(16):
+                for row_offset, source_row, colors in (
+                    (0, pixels, palette["preview_rgb"]),
+                    (16, fill_pixels, fill_palette["preview_rgb"]),
+                ):
+                    rgb = bytes.fromhex(colors[int(source_row[y][x])][1:])
+                    offset = (material_index * 16 + x) * 4
+                    atlas[y + row_offset][offset:offset + 4] = rgb + b"\xff"
+        adapted.append({
+            **item,
+            "material_id": material_index + 1,
+            "palette": palette,
+            "fill_material_id": next(index + 1 for index, value in enumerate(metatiles) if value["id"] == fill_id),
+            "fill_pixels": fill_pixels,
+            "fill_palette": fill_palette,
+            "format": "NES 2bpp indexed pixels, 16x16",
+        })
+    write_png(ROOT / "assets/worlds/forest-terrain-tiles-16x16.png", 80, 32, [bytes(row) for row in atlas])
+    document = {
+        "schema": "oskar-og-waken-nes.editor-terrain/v1",
+        "source_schema": source["schema"],
+        "source_status": source["asset_status"],
+        "source_file": "terrain-source/source.json",
+        "tile_size_px": source["gfx"]["metatile_size_px"],
+        "bits_per_pixel": source["gfx"]["bits_per_pixel"],
+        "palette_slots": source["palette_slots"],
+        "materials": adapted,
+        "chr_tiles_hex": source["chr_tiles_hex"],
+        "note": "Adapted from the archive's original pixel rows and NES palette metadata. The supplied README states this art is not yet tested in the ROM or on NES hardware.",
+    }
+    (ROOT / "assets/worlds/terrain-materials.json").write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n")
+
+
 def main():
-    terrain_path = ROOT / "assets/worlds/concepts/terrain-blocks-reference.png"
-    _, _, terrain_rows = read_png(terrain_path)
-    make_tiles(terrain_rows)
+    make_tiles_from_source_json()
 
     enemy_path = ROOT / "assets/characters/concepts/forest-enemy-lineup-concept.png"
     _, _, enemy_rows = read_png(enemy_path)
