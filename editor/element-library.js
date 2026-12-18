@@ -46,7 +46,11 @@ export function createElementLibrary({terrainImage,treeImage,getCharacters,getTr
     addOptions('#chestContent','chest',o=>({id:`chest-${o.value}`,name:o.textContent,category:'chest',type:'chest',contents:{type:o.value,count:o.value==='blue-flame'?3:1},size:[20,16],collision:'solid',palette:['#482919','#a8692d','#e4bd43'],preview:{kind:'chest'}}));
     const tools=[['metal','Metallbit'],['checkpoint','Checkpoint'],['boss-area','Bossområde'],['tree-entrance','Treinngang'],['tree-exit','Treutgang'],['character-switch','Karakterbytte']];
     for(const [id,name] of tools)items.push({id:`object-${id}`,sourceId:id,name,category:'object',type:id,size:id==='metal'?[16,16]:[id==='boss-area'?192:24,id==='boss-area'?144:24],collision:id==='metal'?'pickup':id==='checkpoint'?'trigger':'none',palette:['#41270f','#be7019','#ffdd52'],...(id==='metal'?{spriteAsset:'assets/objects/metal-fragment-gold-16x16.png'}:{}),preview:{kind:id==='metal'?'metal':id}});
-    return items.map(item=>({...item,...overrides[item.id]}));
+    return items.map(item=>{
+      const saved=overrides[item.id];
+      const obsoleteMetalPreview=item.id==='object-metal'&&saved?.size?.[0]===24&&!saved.spriteAsset;
+      return{...item,...(obsoleteMetalPreview?{}:saved)};
+    });
   }
   function all(){return [...builtins,...custom]}
   function pick(item){selected=item;editor.value=JSON.stringify(item,null,2);previewCanvas(preview,item,{terrainImage,treeImage});status.textContent=`${item.name} · ${labels[item.category]||item.category} · ${item.size?.join('×')||'størrelse mangler'} px`}
