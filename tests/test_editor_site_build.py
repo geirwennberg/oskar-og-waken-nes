@@ -104,6 +104,7 @@ class EditorSiteBuildTests(unittest.TestCase):
         self.assertIn('id="play" class="primary-action"', html)
         self.assertIn('role="tablist" aria-label="Elementkategorier"', html)
         self.assertIn('id="elementCards" class="element-cards" role="tabpanel"', html)
+        self.assertIn(".element-tabs{display:flex;flex-wrap:wrap", html)
         for category in ("terrain", "background", "platform", "background-module", "enemy", "character", "chest", "object", "scenery"):
             self.assertIn(f'<option value="{category}">', html)
         library = (ROOT / "editor" / "element-library.js").read_text()
