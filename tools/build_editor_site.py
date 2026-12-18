@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import shutil
 from pathlib import Path
 
@@ -12,6 +13,11 @@ SITE = ROOT / "dist" / "site"
 
 def copy_tree(source: str, target: str) -> None:
     shutil.copytree(ROOT / source, SITE / target, dirs_exist_ok=True)
+
+
+def versioned_url(path: str) -> str:
+    digest = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:12]
+    return f"{Path(path).name}?v={digest}"
 
 
 def main() -> None:
@@ -25,6 +31,17 @@ def main() -> None:
     copy_tree("levels", "levels")
     (SITE / "tools").mkdir()
     shutil.copy2(ROOT / "tools" / "level-binary.js", SITE / "tools" / "level-binary.js")
+    editor_html = SITE / "editor" / "index.html"
+    html = editor_html.read_text(encoding="utf-8")
+    html = html.replace('src="app.js"', f'src="{versioned_url("editor/app.js")}"')
+    editor_html.write_text(html, encoding="utf-8")
+    app_path = SITE / "editor" / "app.js"
+    app = app_path.read_text(encoding="utf-8")
+    playtest_url = versioned_url("editor/playtest.js")
+    binary_url = versioned_url("tools/level-binary.js")
+    app = app.replace("from './playtest.js'", f"from './{playtest_url}'")
+    app = app.replace("from '../tools/level-binary.js'", f"from '../tools/{binary_url}'")
+    app_path.write_text(app, encoding="utf-8")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
     (SITE / "index.html").write_text(
         '<!doctype html><html lang="nb"><meta charset="utf-8">'
