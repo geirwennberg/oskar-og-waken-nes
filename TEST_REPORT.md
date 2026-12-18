@@ -48,3 +48,12 @@
 - Browser interaction remains unverified because the editor could not be served in the restricted sandbox. The canvas markers are editor placeholders. The generated tree/enemy images are concepts, not NES-ready art.
 
 - Added checks for specified enemy behavior defaults and the labeled per-character editor fields.
+
+## 2026-12-18 ROM and OOWL build
+- Built cc65 from source and compiled `build/oskar-og-waken.nes` as NROM-256. `tools/validate_ines.py` confirms a 40,976-byte iNES image with 32,768-byte PRG and 8,192-byte CHR.
+- Headless JSNES tests pass for frame output, ground rendering, Oskar's 16×32 rendering bounds, and horizontal controller input.
+- Oskar's provisional PNG is converted into CHR 2bpp and palette-per-tile metadata. The rendered capture was visually checked at a 4× nearest display scale.
+- `make levels` compiled all ten proposal files to OOWL v1. Deterministic round-trip and malformed input checks pass.
+- `make test` passes 17 Node tests and 3 Python tests. `make rom-test` passes 2 emulator tests.
+- `node --check editor/app.js` and `git diff --check` pass.
+- Manual browser verification is still blocked because Python's local static server cannot bind a socket in this environment (`PermissionError`). No physical NES verification was performed.

@@ -48,3 +48,13 @@ Install or provide a usable cc65 toolchain, build and inspect the ROM, then impl
 
 - Recorded the newly described enemy behaviors as defaults: spider drop, wasp erratic pursuit, beetle charge at an editable five-block radius, harmless pushing butterfly, rhythm-hopping grasshopper, wall/pit patrol ants, obstacle-hopping centipede (up to one block), and larva that falls into holes. The editor exposes per-character labeled controls for profile and behavior variables, plus animation-state rows and an art preview, and exports/imports the full catalog. New characters can be created in the same panel. Matching enemy instances in the open level receive saved profile defaults. Behavior runtime is still pending.
 - Added a provisional Beiken concept strip derived from his supplied character sheet.
+
+## 2026-12-18 ROM, compiler, and milestone 4 continuation
+- Built cc65 tools from source in `/private/tmp/cc65-src` and produced a valid 40,976-byte iNES NROM-256 smoke-test ROM (32 KiB PRG + 8 KiB CHR).
+- Replaced the blank ROM startup with PPU initialization, palette and ground rendering, an Oskar metasprite, left/right controller input, fixed jump, gravity, and landing.
+- Added conversion from the provisional 16×32 Oskar PNG to NES 2bpp CHR and per-tile sprite-palette assignments. Verified the image at native NES resolution in a JSNES-rendered capture.
+- Vendored JSNES 3.1.0 and its Apache-2.0 license for offline editor preview and repeatable headless tests. Wired ROM file loading and pause/resume into the editor.
+- Added OOWL v1 deterministic level binaries and compiled all ten campaign proposals. The editor can export the same format. These level files are not yet loaded by the NROM gameplay engine.
+- Added iNES validation, CHR checks, campaign binary round-trip tests, and ROM emulator tests. `make test` passes 17 Node checks and 3 Python checks. `make rom-test` passes 2 emulator checks.
+- Attempted a local static web server again. The environment rejected socket binding with `PermissionError`, so the browser editor and its emulator panel remain unverified interactively.
+- M1 has a working reproducible local build. M2 is an early playable slice. M3 is a feature-rich editor prototype with an emulator panel and level export. M4 has provisional Oskar conversion and the character/tree catalog. Full gameplay, visual production assets, and browser validation remain open.

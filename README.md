@@ -1,25 +1,35 @@
 # Oskar og Waken NES
 
-An original NES platform adventure and browser-based development studio. The full project mandate is preserved in [`docs/PROJECT_SPECIFICATION.md`](docs/PROJECT_SPECIFICATION.md).
+An original NES platform adventure and browser-based development studio. The complete project mandate is preserved in [`docs/PROJECT_SPECIFICATION.md`](docs/PROJECT_SPECIFICATION.md).
 
-## Browser editor prototype
+## Browser editor
 
-The editor opens the ten campaign proposals from [`levels/index.json`](levels/index.json). It supports lengthening and shortening a level, background presets, terrain/platform painting, enemies, chests, checkpoints, boss areas, tree entrances/exits, character-switch points, and a catalog-driven bank for characters, enemies, and modular hollow-tree components. Placed characters can be assigned contextual animation states. It also supports object selection and movement, layer visibility/locking, undo, local autosave, JSON import/export, and browser movement playtest. Local saves use this browser's local storage. Export user-authored levels to retain portable files.
+The editor opens ten editable campaign proposals from [`levels/index.json`](levels/index.json). It supports level length, background presets, terrain and platforms, characters and enemies, chests, checkpoints, boss areas, tree entrances and exits, character switching, layer visibility, object editing, local autosave, JSON import/export, and browser playtesting. Character and enemy profiles include their own animation states and adjustable behavior fields. The modular hollow-tree kit includes interior and exterior pieces and transition points.
 
-Open `editor/index.html` from a local static web server or a published copy. The editor loads level JSON and sprite images with fetch/module requests, so browser `file://` access may be restricted. The browser playtest is a tuning aid and is not the integrated NES emulator required for completion.
+The editor can export a level as JSON or as OOWL v1 binary level data. It also includes a JSNES panel that loads a locally built ROM or a user-selected iNES ROM. Keyboard defaults follow JSNES, with Space mapped to A and F mapped to B.
 
-## Campaign proposals
+Open `editor/index.html` through a local static web server. Browser `file://` mode may block modules and local assets. The emulator's built-ROM button expects `build/oskar-og-waken.nes` and a local server path that can reach that file.
 
-Nine ordinary first-pass level proposals and a separate Dragefjellet finale are available. Each ordinary level targets 40 metal pieces, divided into 30 main-route and 10 optional placements, with a checkpoint, exit, enemies, chests, background theme, and boss area where appropriate. All are provisional and intended for editing. Regenerate the campaign data with `python3 tools/generate_level_proposals.py`.
+## Campaign and level data
 
-## NES build status
+The campaign contains nine ordinary level proposals and a separate Dragefjellet finale. Ordinary levels target 40 metal pieces, split into 30 main-route and 10 optional placements, with a checkpoint, exit, enemies, chests, biome background, and boss area where appropriate. These are proposals for editing. Regenerate JSON with `python3 tools/generate_level_proposals.py`, then compile OOWL files with `make levels`.
 
-The repository includes an NROM bootstrap. cc65 (`ca65` and `ld65`) was not available in the development environment, so a ROM has not been built or verified. The browser editor does not compile an NES ROM yet.
+The OOWL v1 files are validated by deterministic encode/decode tests. They are editor and campaign build assets. The current NROM demo does not yet load these files into gameplay.
+
+## NES build
+
+The repository now builds a valid iNES 1.0 NROM-256 smoke-test cartridge with 32 KiB PRG-ROM and 8 KiB CHR-ROM. It initializes the PPU and palette, draws a forest-floor test strip, converts the provisional Oskar PNG into NES 2bpp tiles and per-tile sprite palettes, and implements left/right movement and a fixed-height jump. Build it with `make rom` when `ca65` and `ld65` are available on `PATH`, or set `CC65_BIN=/path/to/cc65/bin`.
+
+`make rom-test` boots the cartridge in the vendored JSNES emulator and verifies rendered output and horizontal controller input. The ROM is a first technical prototype. It does not yet implement the SMB3 movement model, scrolling campaign, slope collision, Waken flight, collectibles, or banked level data.
 
 ## Tests
 
-Run `make test` to validate project data and playtest movement logic. These automated checks do not replace browser, emulator, or physical NES verification.
+- `make test` runs project-data, catalog, playtest, OOWL round-trip, CHR generation, and iNES validation tests.
+- `make rom-test` builds the ROM and verifies it in JSNES.
+- `make levels` compiles all ten campaign proposals to ignored `build/levels/*.oowl` files.
 
-## Privacy
+The browser UI has not been manually tested because this environment denies local socket binding for a static web server. Emulator boot and controller logic have been tested headlessly in JSNES. No physical NES verification has been performed.
 
-Project assets and story materials are private by default. Source character sheets included personal reference photos, which were not copied into the repository. Derived placeholder art is stored locally. Avoid publishing project assets without approval.
+## Art and privacy
+
+The supplied character sheets define the design direction and editor catalog. The pixel sprites and concept art currently stored in the repository are provisional. The converter currently uses the provisional Oskar sprite only. Personal reference photos were not copied into the repository. Project assets and story materials remain private by default.

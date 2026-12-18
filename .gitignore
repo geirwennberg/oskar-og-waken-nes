@@ -1,0 +1,3 @@
+# Local build products and emulator captures
+/build/
+__pycache__/

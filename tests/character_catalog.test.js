@@ -56,6 +56,8 @@ test('editor exposes catalog placement and per-figure animation state controls',
   assert.match(html, /id="saveCharacter"/);
   assert.match(html, /id="editSpriteAsset"/);
   assert.match(html, /id="exportCharacters"/);
+  assert.match(html, /id="compileLevel"/);
+  assert.match(js, /encodeLevel\(level\)/);
   assert.match(js, /oow-character-catalog-v1/);
 });
 
