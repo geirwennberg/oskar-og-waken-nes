@@ -21,6 +21,11 @@ def versioned_url(path: str) -> str:
     return f"{source.stem}.{digest}{source.suffix}"
 
 
+def versioned_content_url(name: str, content: str) -> str:
+    digest = hashlib.sha256(content.encode("utf-8")).hexdigest()[:12]
+    return f"{name}.{digest}.js"
+
+
 def main() -> None:
     if SITE.exists():
         shutil.rmtree(SITE)
@@ -34,20 +39,26 @@ def main() -> None:
     shutil.copy2(ROOT / "tools" / "level-binary.js", SITE / "tools" / "level-binary.js")
     editor_html = SITE / "editor" / "index.html"
     html = editor_html.read_text(encoding="utf-8")
-    app_url = versioned_url("editor/app.js")
-    renderer_url = versioned_url("editor/renderer.js")
-    html = html.replace('src="app.js"', f'src="{app_url}"')
-    editor_html.write_text(html, encoding="utf-8")
-    app_path = SITE / "editor" / "app.js"
-    app = app_path.read_text(encoding="utf-8")
     playtest_url = versioned_url("editor/playtest.js")
     binary_url = versioned_url("tools/level-binary.js")
+
+    renderer_path = SITE / "editor" / "renderer.js"
+    renderer = renderer_path.read_text(encoding="utf-8")
+    renderer = renderer.replace("from './playtest.js'", f"from './{playtest_url}'")
+    renderer_url = versioned_content_url("renderer", renderer)
+    (SITE / "editor" / renderer_url).write_text(renderer, encoding="utf-8")
+    renderer_path.unlink()
+
+    app_path = SITE / "editor" / "app.js"
+    app = app_path.read_text(encoding="utf-8")
     app = app.replace("from './playtest.js'", f"from './{playtest_url}'")
     app = app.replace("from './renderer.js'", f"from './{renderer_url}'")
     app = app.replace("from '../tools/level-binary.js'", f"from '../tools/{binary_url}'")
+    app_url = versioned_content_url("app", app)
+    html = html.replace('src="app.js"', f'src="{app_url}"')
+    editor_html.write_text(html, encoding="utf-8")
     (SITE / "editor" / app_url).write_text(app, encoding="utf-8")
     (SITE / "editor" / "playtest.js").rename(SITE / "editor" / playtest_url)
-    (SITE / "editor" / "renderer.js").rename(SITE / "editor" / renderer_url)
     (SITE / "tools" / "level-binary.js").rename(SITE / "tools" / binary_url)
     app_path.unlink()
     (SITE / ".nojekyll").write_text("", encoding="utf-8")

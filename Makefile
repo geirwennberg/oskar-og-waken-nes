@@ -34,7 +34,7 @@ clean:
 test:
 	python3 tests/validate_project.py
 	node --test tests/*.test.js
-	python3 -m unittest tests.test_nes_build
+	python3 -m unittest tests.test_nes_build tests.test_editor_site_build
 
 rom-test: rom
 	node --test tests/rom_emulator.test.js
