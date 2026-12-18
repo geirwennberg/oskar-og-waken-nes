@@ -1,5 +1,13 @@
 # Progress
 
+## 2026-12-18 · Tilbuttskogen v2 and playtest HUD
+- Imported and retained the supplied terrain/forest v2 source package and CHR files under `assets/worlds/tilbuttskogen-v2/`.
+- Connected the five terrain materials to the supplied 16-mask atlas. Rendering now derives exposed sides and corners from neighboring solid tiles without changing the saved terrain IDs or campaign map geometry.
+- Replaced the default forest visual with Frisk Tilbuttskog. Added Syk Tilbuttskog to the background selector and element previews.
+- Added the supplied forest panorama to the browser renderer with 7/8 camera movement in the upper 176 pixels and 1:1 movement below. This is a browser preview implementation. The NES ROM still needs mapper IRQ/raster-split work to reproduce that parallax on hardware.
+- Simplified the playtest HUD to outlined lives text, small hearts, and the flight-energy bar without the former dark panel.
+- `make test` passes 41 Node tests and 8 Python tests. ROM CHR/nametable integration and physical NES verification remain future work.
+
 ## 2026-12-18 character design review
 - Replaced Ingrid's four-frame abstract placeholder with six poses cropped from her supplied walk strip. The game frame remains 16×26 so she keeps the user's requested smaller scale.
 - Replaced Waken's geometric dragon placeholder with five sheet-based ground poses and four dedicated flight poses. Editor previews and placed characters use separate state frame ranges for walking and flying.

@@ -39,3 +39,13 @@ test('playtest HUD shows subtle lives and hearts in the upper-left without a dar
   assert.ok(texts.some(([text,x,y])=>text==='LIV 3'&&x===6&&y===14));
   assert.equal(fills.some(([x,y,width,height])=>x===4&&y===4&&width===170&&height===28),false);
 });
+
+test('new terrain atlas chooses the isolated metatile variant from neighboring solidity', () => {
+  const atlas={complete:true,naturalWidth:256,naturalHeight:80};
+  const draws=[];
+  const ctx={fillRect(){},fillText(){},strokeText(){},strokeRect(){},save(){},restore(){},translate(){},scale(){},rotate(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},drawImage(...args){draws.push(args)}};
+  const level={width:3,height:3,tiles:[0,0,0,0,1,0,0,0,0],objects:[],spawn:{x:16,y:16},background:{preset:'forest'}};
+  const player={x:16,y:16,vx:0,vy:0,onGround:true,face:1,animTicks:0,lives:3,health:3,flightEnergy:0,metal:0};
+  drawScene({ctx,canvas:{width:48,height:48},level,playing:false,cameraX:0,player,groundImage:atlas,visible:{background:false,terrain:true,objects:false},getCharacter:()=>null,getTreeModule:()=>null,getSprite:()=>({})});
+  assert.ok(draws.some(args=>args[0]===atlas&&args[1]===240&&args[2]===0&&args[3]===16&&args[4]===16&&args[5]===16&&args[6]===16));
+});

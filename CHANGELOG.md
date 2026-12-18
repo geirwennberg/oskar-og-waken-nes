@@ -1,7 +1,11 @@
 # Changelog
 
 ## Unreleased
-- Initial project scaffold, documentation, sample level, assembly bootstrap, and browser preview.
+- Imported the Tilbuttskogen v2 asset pack with five 16-variant terrain autotile sets, source CHR banks, and two revised panoramic forests.
+- Replaced the editor's default forest artwork with Frisk Tilbuttskog and added Syk Tilbuttskog as a selectable, previewed background.
+- Added 7/8 horizontal parallax to the upper forest band and 1:1 scrolling to the lower band in the browser editor playtest.
+- Updated terrain rendering to choose edge and corner metatiles from neighboring solid terrain while keeping existing 1–5 material IDs and level geometry.
+- Removed the playtest HUD's dark panel and moved outlined lives text and hearts into a smaller upper-left overlay.
 
 ## 2026-12-18 · Character and hollow-tree content
 - Added contextual animation catalog entries for supplied characters, bosses, and forest enemy archetypes.

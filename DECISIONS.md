@@ -8,3 +8,11 @@
 - 2026-12-18: Keep the editor preview at a 256×240 NES viewport scaled to 2×, with a single horizontal player anchor and camera clamping at the level end.
 - 2026-12-18: Map browser Gamepad API standard controls to D-pad/stick movement, A jump, B run and X Waken. Physical 8BitDo behavior remains unverified until tested with the user's controller.
 - 2026-12-18: User selected public visibility for the main GitHub repository so Pages can be enabled on the current plan. GitHub's final confirmation remains pending. A Pages workflow publishes only the editor runtime bundle.
+
+
+## Tilbuttskogen v2 art integration
+
+- Keep existing campaign level dimensions, tile maps, and terrain IDs. Resolve each tile's metatile variant at render time from north/east/south/west exposure so the imported graphics do not rewrite user-authored level geometry.
+- Use Frisk Tilbuttskog as the art for the existing `forest` preset. Keep Syk Tilbuttskog as a separate `sick-forest` editor choice.
+- The browser playtest previews the source pack's two-band parallax using 7/8 horizontal movement above scanline 176 and full camera movement below. This does not claim NES hardware support. The provided documentation requires mapper IRQ/raster-split and band nametable streaming, which remain unimplemented in the ROM.
+- Retain the original JSON, CHR, PNG, GIF, and preview files under `assets/worlds/tilbuttskogen-v2/source/` and use the supplied atlas and panorama assets in the editor.

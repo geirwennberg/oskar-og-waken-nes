@@ -10,7 +10,7 @@ export function oskarScreenX(worldX, cameraX) {
 }
 
 const color = {
-  forest: '#8bc9d3', 'tree-interior': '#39291f', 'tree-exterior': '#8cc5a1',
+  forest: '#8bc9d3', 'sick-forest': '#6251a7', 'tree-interior': '#39291f', 'tree-exterior': '#8cc5a1',
   'tree-withered': '#7d887e', brook: '#91d0d7', canopy: '#9bd7e8', roots: '#51463b',
   marsh: '#929d8c', ruins: '#b7b7a5', 'dark-forest': '#77878a', mountain: '#91a5b3',
   'dragon-mountain': '#62586c',
@@ -24,6 +24,21 @@ function drawBackground(ctx, state) {
   if (!visible.background) return;
   const viewWidth = playing ? 256 : canvas.width;
   const offset = playing ? cameraX : 0;
+
+  const forestImage = preset === 'sick-forest' ? state.sickForestImage : state.healthyForestImage;
+  if ((preset === 'forest' || preset === 'sick-forest') && forestImage?.complete && forestImage.naturalWidth) {
+    const imageWidth = forestImage.naturalWidth;
+    const drawBand = (sourceY, bandHeight, cameraFactor) => {
+      const scroll = playing ? Math.floor(offset * cameraFactor) : 0;
+      const firstX = -(scroll % imageWidth);
+      for (let x = firstX - imageWidth; x < viewWidth; x += imageWidth) {
+        ctx.drawImage(forestImage, 0, sourceY, imageWidth, bandHeight, x, sourceY, imageWidth, bandHeight);
+      }
+    };
+    drawBand(0, 176, 7 / 8);
+    drawBand(176, 64, 1);
+    return;
+  }
 
   if (preset === 'tree-interior' || preset === 'roots') {
     for (let x = -(offset * .2 % 48) - 48; x < viewWidth + 48; x += 48) {
@@ -87,9 +102,13 @@ function drawTerrain(ctx, state) {
     for (let x = 0; x < level.width; x++) {
       const tile = level.tiles[y * level.width + x];
       if (!tile) continue;
-      const above = y > 0 ? level.tiles[(y - 1) * level.width + x] : 0;
       const material = Math.max(1, Math.min(5, tile)) - 1;
-      if (atlasReady) {
+      if (atlasReady && image.naturalWidth >= 256 && image.naturalHeight >= 80) {
+        const solid = (tx, ty) => tx >= 0 && tx < level.width && ty >= 0 && ty < level.height && level.tiles[ty * level.width + tx] > 0;
+        const exposedMask = (solid(x, y - 1) ? 0 : 1) | (solid(x + 1, y) ? 0 : 2) | (solid(x, y + 1) ? 0 : 4) | (solid(x - 1, y) ? 0 : 8);
+        ctx.drawImage(image, exposedMask * 16, material * 16, 16, 16, x * 16, y * 16, 16, 16);
+      } else if (atlasReady) {
+        const above = y > 0 ? level.tiles[(y - 1) * level.width + x] : 0;
         const sourceY = above ? 16 : 0;
         ctx.drawImage(image, material * 16, sourceY, 16, 16, x * 16, y * 16, 16, 16);
       } else {

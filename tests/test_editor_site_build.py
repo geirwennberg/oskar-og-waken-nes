@@ -78,6 +78,25 @@ class EditorSiteBuildTests(unittest.TestCase):
         width, height, _ = prepare_editor_art.read_png(ROOT / "assets" / "worlds" / "forest-terrain-tiles-16x16.png")
         self.assertEqual((width, height), (80, 32))
 
+    def test_tilbuttskogen_v2_pack_integrates_five_autotile_sets_and_two_backgrounds(self):
+        root = ROOT / "assets" / "worlds" / "tilbuttskogen-v2"
+        terrain = json.loads((root / "tilbuttskogen_terreng_v2.json").read_text())
+        self.assertEqual(len(terrain["terrain_sets"]), 5)
+        self.assertEqual(len(terrain["metatiles"]), 64)
+        self.assertTrue(all(len(item["autotile"]["variants"]) == 16 for item in terrain["terrain_sets"]))
+        self.assertTrue((root / "terreng_v2.chr").is_file())
+        width, height, _ = prepare_editor_art.read_png(root / "terreng_atlas_256x80.png")
+        self.assertEqual((width, height), (256, 80))
+        for name in ("frisk_tilbuttskog_v2", "syk_tilbuttskog_v2"):
+            background = json.loads((root / f"{name}.json").read_text())
+            self.assertEqual(background["dimensions"]["width_px"], 2816)
+            self.assertEqual(background["dimensions"]["height_px"], 240)
+            self.assertTrue((root / f"{name}_2816x240.png").is_file())
+            self.assertTrue((root / f"{name}.chr").is_file())
+        html = (ROOT / "editor" / "index.html").read_text()
+        self.assertIn('value="forest">Frisk Tilbuttskog', html)
+        self.assertIn('value="sick-forest">Syk Tilbuttskog', html)
+
 
 if __name__ == "__main__":
     unittest.main()

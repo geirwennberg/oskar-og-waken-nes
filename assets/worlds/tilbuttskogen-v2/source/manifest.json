@@ -1,0 +1,46 @@
+{
+  "schema": "oskar-waken.asset-pack.v2",
+  "project": "Oskar og Waken NES",
+  "displayName": "Tilbuttskogen – komplette terrengsett og revidert skog",
+  "terrain": {
+    "id": "tilbuttskogen_terreng_v2",
+    "displayName": "Terreng – Tilbuttskogen",
+    "file": "tilbuttskogen_terreng_v2.json",
+    "sets": [
+      {
+        "id": "dark_soil_set",
+        "displayName": "Mørk jord"
+      },
+      {
+        "id": "grass_top_set",
+        "displayName": "Gresstopp"
+      },
+      {
+        "id": "moss_ground_set",
+        "displayName": "Mose"
+      },
+      {
+        "id": "root_ground_set",
+        "displayName": "Røtter"
+      },
+      {
+        "id": "stone_detail_set",
+        "displayName": "Stein"
+      }
+    ]
+  },
+  "backgrounds": [
+    {
+      "id": "bg_tilbuttskogen_frisk",
+      "displayName": "Frisk Tilbuttskog",
+      "file": "frisk_tilbuttskog_v2.json",
+      "category": "Bakgrunner / Tilbuttskogen"
+    },
+    {
+      "id": "bg_tilbuttskogen_syk",
+      "displayName": "Syk Tilbuttskog",
+      "file": "syk_tilbuttskog_v2.json",
+      "category": "Bakgrunner / Tilbuttskogen"
+    }
+  ]
+}
