@@ -5,3 +5,10 @@
 - ROM compilation: not run because `ca65` and `ld65` are unavailable.
 - Emulator validation: not run because no NES emulator was found.
 - Browser preview: source scaffold created, manual browser validation not yet run.
+
+## 2026-12-18 editor update
+- `node --check editor/app.js`: passed.
+- `make test`: passed.
+- JSON parsing for the sample level and project manifest: passed.
+- Browser interaction and localStorage behavior: not manually verified.
+- ROM compilation remains unavailable because ca65 is not installed.
