@@ -26,6 +26,19 @@ test('catalog sprite paths point to available local artwork', async () => {
   }
 });
 
+test('forest enemies use three NES-size animation key poses from the supplied sheet', async () => {
+  const ids = ['giant-beetle','larva','spider','wasp','enchanted-butterfly','ant','grasshopper','nest-fly','centipede','mushroom-guardian'];
+  for (const id of ids) {
+    const character = catalog.characters.find(item => item.id === id);
+    assert.equal(character.preview.frameCount, 3, `${id} frame count`);
+    assert.equal(character.preview.animatedStates.includes('move'), true, `${id} movement loop`);
+    const png = await readFile(new URL(`../${character.spriteAsset}`, import.meta.url));
+    assert.equal(png.readUInt32BE(16), character.frame[0] * 3, `${id} strip width`);
+    assert.equal(png.readUInt32BE(20), character.frame[1], `${id} frame height`);
+  }
+  await readFile(new URL('../assets/characters/source/forest-enemy-reference-panels.png', import.meta.url));
+});
+
 test('all catalog entries have valid frame targets and contextual animation states', () => {
   const ids = new Set();
   for (const character of catalog.characters) {

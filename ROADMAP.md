@@ -21,22 +21,23 @@ Status: **early technical slice**.
 
 ## Milepæl 3 – First browser editor
 
-Status: **editor prototype with export and ROM preview; manual browser verification and gameplay export remain open**.
+Status: **public browser editor is published and browser-checked; NES gameplay export remains open**.
 
 - Ten campaign proposals can be edited. Length, layers, terrain, background, objects, characters, enemies, and tree modules are supported.
 - JSON and OOWL v1 level exports are available. All ten campaign files compile to deterministic OOWL data.
 - A vendored JSNES panel can load local or user-selected ROM files. ROM input, pause/resume, keyboard defaults, and Space/F mapping are implemented.
-- Browser UI could not be served for interactive testing because this environment rejects local socket binding.
-- OOWL files are not yet linked into the NROM cartridge. ROM export from the editor, controller support for the editor playtest, and save/publish integration remain incomplete.
+- The editor is deployed on GitHub Pages. The live editor has been checked, and the 8BitDo mapping is in place. A physical 8BitDo has not yet been tested.
+- OOWL files are not yet linked into the NROM cartridge. Compiled level data is exportable, while generated gameplay ROM export and shared GitHub level publishing remain incomplete.
 
 ## Milepæl 4 – Graphics and characters
 
-Status: **design catalog and provisional pipeline underway**.
+Status: **character catalog, provisional game sprites, environment art, and animation pipeline underway**.
 
 - User-supplied character sheets are represented in the editor catalog with contextual animation states.
-- Provisional Oskar art is converted to NES-compatible 2bpp CHR tiles with palette assignments per 8×8 sprite tile.
+- Provisional Oskar art is converted to NES-compatible 2bpp CHR tiles with palette assignments per 8×8 sprite tile. The browser uses a six-pose profile walk strip.
+- Ten supplied forest enemies now have three-pose, limited-palette sprite strips that animate during movement in the browser playtest.
 - Character/enemy placeholders, a modular hollow-tree kit, and concept images are included.
-- Missing are reviewed, production-quality sprites for the full cast, animation frame conversion and playback, portraits, forest tilesets, backgrounds, and progressive forest-decay graphics.
+- Missing are reviewed, production-quality sprites for the full cast, dedicated portraits, full context-specific animation sets for allies and bosses, finer forest tilesets, and progressive forest-decay graphics.
 
 ## Later milestones
 

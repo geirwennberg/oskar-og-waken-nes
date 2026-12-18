@@ -29,7 +29,7 @@ The catalog's behavior properties are copied into each placed enemy and can be a
 | Nest fly | Air-patrols around its initial position. |
 | Mushroom guardian | Holds its position and damages Oskar on contact. |
 
-Enemies use provisional one-pose crops from the supplied forest-enemy lineup. Movement adds simple bounce, direction changes, flight paths, or spider thread rendering. Unillustrated enemy placeholders still use generated colored pixel silhouettes.
+The ten forest enemies each use a provisional three-pose sprite strip cropped from the small key poses on the supplied enemy sheet. Strips use the catalog's gameplay frame sizes and limited per-character palettes. Movement loops cycle those frames while behavior adds simple bounce, direction changes, flight paths, or spider thread rendering. These sprites still need hand cleanup and visual approval.
 
 The giant beetle now waits until Oskar is within four blocks, can jump across short gaps during a charge, and falls when it leaves the ground. Stomped enemies bounce, tumble, and continue falling through the level before removal. Gold metal pickups use a 16×16 four-color sprite.
 
@@ -42,5 +42,5 @@ Forest scenery uses the user-supplied hollow-tree illustration, reduced to a tra
 ## Known limits
 
 - These interactions run in the browser playtest. The assembled NES ROM does not yet contain this world simulation.
-- The supplied enemies have one still pose each. Their motion patterns are implemented, while full frame-by-frame art remains provisional.
+- Enemy movement uses provisional three-pose loops cropped from the supplied design sheet. The sprites still need manual pixel cleanup and review.
 - A genuine one-way platform collision system and enemy projectiles remain future work.

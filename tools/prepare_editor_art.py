@@ -171,6 +171,96 @@ def make_metal_fragment():
     write_png(ROOT / "assets/objects/metal-fragment-gold-16x16.png", 16, 16, rgba)
 
 
+def make_enemy_animation_strips():
+    """Turn the three small enemy key poses from the supplied sheet into game-size loops."""
+    import json
+    source = ROOT / "assets/characters/source/forest-enemy-reference-panels.png"
+    _, _, rows = read_png(source)
+    # Coordinates are relative to the cropped source sheet. They select only the
+    # three small gameplay poses, rather than the large character callout or text.
+    frames = {
+        "giant-beetle": ((174, 71, 43, 40), (227, 72, 40, 39), (276, 72, 41, 39)),
+        "larva": ((459, 78, 43, 32), (511, 78, 40, 32), (562, 78, 41, 32)),
+        "spider": ((768, 64, 45, 48), (817, 78, 43, 40), (866, 78, 44, 40)),
+        "wasp": ((1072, 71, 46, 42), (1131, 71, 46, 42), (1191, 72, 37, 40)),
+        "enchanted-butterfly": ((1365, 59, 45, 50), (1414, 65, 46, 49), (1461, 66, 46, 49)),
+        "ant": ((138, 192, 48, 44), (192, 187, 48, 45), (245, 187, 48, 45)),
+        "grasshopper": ((446, 191, 46, 43), (501, 190, 46, 44), (555, 190, 46, 44)),
+        "nest-fly": ((748, 197, 50, 45), (806, 195, 50, 45), (863, 193, 50, 45)),
+        "centipede": ((1065, 201, 50, 40), (1116, 197, 50, 40), (1171, 197, 50, 40)),
+        "mushroom-guardian": ((1358, 198, 50, 52), (1411, 196, 50, 52), (1463, 196, 50, 52)),
+    }
+    palettes = {
+        "giant-beetle": [(22, 17, 42), (88, 52, 169), (156, 116, 231), (245, 210, 60)],
+        "larva": [(20, 34, 22), (68, 125, 33), (160, 220, 53), (245, 232, 191)],
+        "spider": [(31, 20, 36), (116, 53, 126), (220, 83, 207), (255, 198, 63)],
+        "wasp": [(27, 28, 26), (171, 111, 19), (255, 204, 42), (235, 239, 238)],
+        "enchanted-butterfly": [(34, 20, 50), (133, 53, 160), (229, 102, 211), (81, 189, 236)],
+        "ant": [(39, 25, 21), (149, 52, 24), (237, 93, 40), (242, 186, 89)],
+        "grasshopper": [(30, 41, 22), (81, 128, 28), (172, 224, 39), (244, 202, 47)],
+        "nest-fly": [(29, 24, 45), (81, 63, 120), (169, 150, 211), (239, 234, 248)],
+        "centipede": [(43, 29, 18), (167, 91, 19), (241, 161, 35), (250, 215, 78)],
+        "mushroom-guardian": [(43, 23, 22), (157, 48, 42), (240, 221, 153), (250, 246, 225)],
+    }
+    catalog_path = ROOT / "assets/animations/character-animation-catalog.json"
+    catalog = json.loads(catalog_path.read_text())
+    by_id = {item["id"]: item for item in catalog["characters"]}
+    for enemy_id, boxes in frames.items():
+        character = by_id[enemy_id]
+        frame_w, frame_h = character["frame"]
+        palette = palettes[enemy_id]
+        output = [bytearray(frame_w * 3 * 4) for _ in range(frame_h)]
+        for frame_index, (x, y, width, height) in enumerate(boxes):
+            crop_rows = [rows[sy][x * 4:(x + width) * 4] for sy in range(y, y + height)]
+            pixels = []
+            for row in crop_rows:
+                pixels.append([tuple(row[i:i + 4]) for i in range(0, len(row), 4)])
+            # Flood-fill only the navy panel background from the crop boundary.
+            # Near-black sprite outlines remain opaque.
+            transparent = set()
+            stack = [(cx, cy) for cx in range(width) for cy in (0, height - 1)]
+            stack += [(cx, cy) for cy in range(height) for cx in (0, width - 1)]
+            while stack:
+                px, py = stack.pop()
+                if (px, py) in transparent:
+                    continue
+                red, green, blue, _ = pixels[py][px]
+                if not (red < 24 and green < 72 and 18 < blue < 115):
+                    continue
+                transparent.add((px, py))
+                if px: stack.append((px - 1, py))
+                if px + 1 < width: stack.append((px + 1, py))
+                if py: stack.append((px, py - 1))
+                if py + 1 < height: stack.append((px, py + 1))
+            scale = min((frame_w - 2) / width, (frame_h - 2) / height)
+            scaled_w = max(1, round(width * scale))
+            scaled_h = max(1, round(height * scale))
+            offset_x = frame_index * frame_w + (frame_w - scaled_w) // 2
+            offset_y = (frame_h - scaled_h) // 2
+            for dy in range(scaled_h):
+                sy = min(height - 1, int(dy / scale))
+                for dx in range(scaled_w):
+                    sx = min(width - 1, int(dx / scale))
+                    if (sx, sy) in transparent:
+                        continue
+                    red, green, blue, alpha = pixels[sy][sx]
+                    color = min(palette, key=lambda item: sum((item[i] - (red, green, blue)[i]) ** 2 for i in range(3)))
+                    i = (offset_x + dx) * 4
+                    output[offset_y + dy][i:i + 4] = bytes((*color, alpha))
+        asset = f"assets/characters/enemies/{enemy_id}-draft.png"
+        write_png(ROOT / asset, frame_w * 3, frame_h, [bytes(row) for row in output])
+        character["preview"].update({
+            "frameCount": 3,
+            "animatedStates": ["move", "patrol", "attack", "drop", "hang", "charge", "jump"],
+            "trimTransparent": False,
+            "status": "three NES-sized key poses cropped from the supplied enemy design sheet; provisional sprite loop",
+            "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png",
+        })
+        character["spriteAsset"] = asset
+        character["status"] = "reference-provided; provisional three-pose NES-size game sprite"
+    catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
+
+
 def make_tiles_from_source_json():
     """Adapt the original 2bpp terrain schema into the editor atlas and catalog."""
     import json
@@ -228,25 +318,7 @@ def make_tiles_from_source_json():
 def main():
     make_tiles_from_source_json()
     make_metal_fragment()
-
-    enemy_path = ROOT / "assets/characters/concepts/forest-enemy-lineup-concept.png"
-    _, _, enemy_rows = read_png(enemy_path)
-    enemy_dir = ROOT / "assets/characters/enemies"
-    # Tight enough for useful editor scale. These remain one-pose provisional sprites.
-    crops = {
-        "giant-beetle": (34, 164, 334, 208),
-        "larva": (381, 211, 316, 158),
-        "spider": (737, 132, 322, 244),
-        "wasp": (1090, 137, 316, 238),
-        "enchanted-butterfly": (1445, 128, 316, 244),
-        "ant": (48, 548, 306, 216),
-        "grasshopper": (378, 544, 318, 224),
-        "nest-fly": (735, 535, 316, 228),
-        "centipede": (1059, 542, 346, 223),
-        "mushroom-guardian": (1439, 538, 320, 230),
-    }
-    for name, box in crops.items():
-        crop(enemy_rows, box, enemy_dir / f"{name}-draft.png")
+    make_enemy_animation_strips()
 
     tree_path = ROOT / "assets/worlds/concepts/hollow-tree-modular-concept.png"
     _, _, tree_rows = read_png(tree_path)

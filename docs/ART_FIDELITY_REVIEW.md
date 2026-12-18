@@ -13,7 +13,7 @@ The playtest currently draws `assets/characters/oskar_provisional_walk_16x32.png
 - **Ingrid** has a provisional 16×26 cycle in the editor. It uses the blonde and pink palette, though the face, hair shape, dress outline, and leg poses are much too generic. It needs the same redesign pass as Oskar, preserving the requested smaller stature.
 - **Waken** has a provisional 32×32 flight strip. It reads as a blue dragon at a glance, but the horns, cream belly, eye and snout, lilac wing membrane, and characteristic silhouette are too indistinct. Redraw against the supplied turnaround and flight poses.
 - **Meiken, Beiken, Mjaufi, Eikor, Hubert, and Rotkongen** have larger concept strips in `assets/characters/concepts`. These retain important reference colors and identifying details. Most of the frames repeat or change only slightly, so they are useful concept/reference images but not complete animation cycles. Extract and redraw distinct frames from the corresponding supplied sheets for each state.
-- **Forest enemies** currently have a single lineup concept. It distinguishes the ten enemy types by shape and color, but does not provide per-enemy game sprites or animation frames.
+- **Forest enemies** now have three small key poses per design, cropped into frame-sized strips for the browser playtest. The palette and silhouette are recognizable at game scale, though the crops still need manual cleanup and visual review.
 
 The side-view sprite and measured baseline address the floating appearance in the earlier playtest. The airborne pose still reuses walk-cycle frames and needs a dedicated drawn jump set.
 

@@ -21,3 +21,8 @@
 - Added provisional art crops and functional behavior for ten illustrated forest enemies.
 - Added three-heart health, three lives, damage, respawn and hidden checkpoint triggers to the browser playtest.
 - Added parallax forest scenery based on the supplied hollow-tree illustration.
+
+## 2026-12-18 · Enemy animation sprites
+- Extracted three distinct key poses for each of the ten forest enemies from the supplied enemy design sheet.
+- Built frame-sized strips using limited palettes and wired movement loops into the browser playtest and character preview.
+- Kept the art provisional pending hand cleanup and review at native size.

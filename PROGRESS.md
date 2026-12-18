@@ -1,5 +1,10 @@
 # Progress
 
+## 2026-12-18 enemy animation pass
+- Replaced oversized enemy-sheet crops with three-pose sprite strips drawn from the user's forest-enemy reference sheet.
+- Each frame matches the catalog gameplay size and uses a small per-enemy palette. Browser movement states now cycle through the poses.
+- Added automated checks for all ten sprite strip dimensions and updated the milestone and art notes. These first-pass crops remain provisional and need manual pixel cleanup.
+
 ## 2026-12-18
 - Created project scaffold and preserved full user specification.
 - Added initial assembly ROM bootstrap and sample level data.

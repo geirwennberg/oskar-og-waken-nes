@@ -35,6 +35,28 @@ class EditorSiteBuildTests(unittest.TestCase):
         self.assertLessEqual(len(colors), 3)
         self.assertGreaterEqual(len(colors), 3)
 
+    def test_forest_enemy_strips_use_three_frames_and_nes_sprite_palettes(self):
+        catalog = json.loads((ROOT / "assets" / "animations" / "character-animation-catalog.json").read_text())
+        enemy_ids = {"giant-beetle", "larva", "spider", "wasp", "enchanted-butterfly", "ant", "grasshopper", "nest-fly", "centipede", "mushroom-guardian"}
+        for enemy_id in enemy_ids:
+            character = next(item for item in catalog["characters"] if item["id"] == enemy_id)
+            width, height, rows = prepare_editor_art.read_png(ROOT / character["spriteAsset"])
+            frame_width, frame_height = character["frame"]
+            self.assertEqual((width, height), (frame_width * 3, frame_height), enemy_id)
+            self.assertEqual(character["preview"]["frameCount"], 3, enemy_id)
+            for frame in range(3):
+                colors = set()
+                transparent = False
+                for row in rows:
+                    for x in range(frame * frame_width, (frame + 1) * frame_width):
+                        pixel = tuple(row[x * 4:x * 4 + 4])
+                        if pixel[3]:
+                            colors.add(pixel)
+                        else:
+                            transparent = True
+                self.assertLessEqual(len(colors), 4, enemy_id)
+                self.assertTrue(transparent, enemy_id)
+
     def test_archive_terrain_source_is_adapted_without_losing_pixels_or_chr(self):
         prepare_editor_art.make_tiles_from_source_json()
         source_dir = ROOT / "assets" / "worlds" / "terrain-source"
