@@ -2,7 +2,7 @@ import json
 import struct
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
-required = ["AGENTS.md", "README.md", "GAME_DESIGN.md", "STORY.md", "CHARACTER_DESIGN.md", "TECHNICAL_DESIGN.md", "EDITOR_SPEC.md", "AUDIO_SPEC.md", "ROADMAP.md", "PROGRESS.md", "CHANGELOG.md", "DECISIONS.md", "TEST_REPORT.md", "docs/PROJECT_SPECIFICATION.md"]
+required = ["AGENTS.md", "README.md", "GAME_DESIGN.md", "STORY.md", "CHARACTER_DESIGN.md", "TECHNICAL_DESIGN.md", "EDITOR_SPEC.md", "AUDIO_SPEC.md", "ROADMAP.md", "PROGRESS.md", "CHANGELOG.md", "DECISIONS.md", "TEST_REPORT.md", "docs/PROJECT_SPECIFICATION.md", "docs/SMB3_MOVEMENT_REFERENCE.md"]
 missing = [name for name in required if not (root / name).is_file()]
 assert not missing, f"Missing project docs: {missing}"
 project = json.loads((root / "game/project.json").read_text())

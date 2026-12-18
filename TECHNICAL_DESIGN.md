@@ -8,3 +8,6 @@
 
 ## Environment findings
 No cc65, ca65, ld65, NES emulator, Homebrew, or MacPorts executable was found on PATH. No repository or remote was present in the active workspace.
+
+## Movement reference
+Use the measurements recorded in `docs/SMB3_MOVEMENT_REFERENCE.md` as the target baseline. Keep ground acceleration, friction, air control, jump hold, gravity, and fall cap independently configurable. The browser playtest is a calibration tool and does not establish ROM parity.

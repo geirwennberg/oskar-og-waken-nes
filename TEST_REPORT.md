@@ -24,3 +24,9 @@
 - `python3 tools/generate_placeholder_sprites.py`: passed and produced a 64×32 RGBA PNG.
 - `make test`: passed.
 - Visual/gameplay verification remains pending because the sandbox cannot serve the local editor in a browser.
+
+## 2026-12-18 SMB3 movement calibration update
+- `node --check editor/app.js` and `node --check editor/playtest.js`: passed.
+- `node --test tests/playtest.test.js`: 7 passed, including measured acceleration target and retained air momentum.
+- `make test`: includes the Python project checks and Node playtest tests.
+- Calibration values are based on public frame-advance observations. No new reference-game capture or browser interaction was available in this sandbox.

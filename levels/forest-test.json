@@ -10,6 +10,6 @@
     {"type": "platform", "x": 0, "y": 208, "width": 512, "height": 32},
     {"type": "metal", "x": 192, "y": 176}
   ],
-  "physics": {"walkSpeed": 1.25, "runSpeed": 2.25, "gravity": 0.18, "jumpVelocity": -4.2},
-  "notes": "Starter data for editor integration. Values and layout are temporary."
+  "physics": {"walkSpeed": 1.5, "runSpeed": 2.5, "acceleration": 0.055, "groundFriction": 0.16, "airControl": 0.035, "jumpGravity": 0.12, "gravity": 0.25, "jumpVelocity": -4, "maxFallSpeed": 4},
+  "notes": "Starter data for editor integration. Movement values are provisional calibration targets based on documented SMB3 measurements."
 }

@@ -1,0 +1,8 @@
+{
+  "name": "oskar-og-waken-nes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:playtest": "node --test tests/*.test.js"
+  }
+}

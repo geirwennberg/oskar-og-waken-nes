@@ -22,5 +22,11 @@ Install or provide a usable cc65 toolchain, build and inspect the ROM, then impl
 - Generated an original 16×16 placeholder character sheet for Oskar, Ingrid, Waken, Meiken, Beiken, Mjaufi, Eikor, and the wizard, along with a reproducible generator and sprite map. These are provisional assets.
 - GitHub remote is configured from Desktop, though direct remote verification is still limited by this environment's DNS/network restriction.
 - Could not launch a local HTTP server in this sandbox because binding a local port returned `PermissionError`. Browser interaction and feel therefore remain unverified.
+
+## SMB3 movement calibration update
+- Added a measured reference note based on public frame-by-frame SMB3 analysis and Nintendo's control manual.
+- Reworked the browser playtest around independent acceleration, ground friction, air control, held-jump gravity, fall gravity, and fall speed settings.
+- Added seven automated Node tests covering settling/collision, speed caps, 46-frame acceleration target, retained air momentum, jump, metal pickup, and Waken energy.
+- Updated the test level's provisional movement target values. They are not yet confirmed against live SMB3 capture or NES hardware.
 - Local searches across common install paths and the workspace did not find cc65/ca65/ld65 or a NES emulator. No authenticated GitHub CLI is installed. No external content was published.
 - Character reference images remain absent, so milestone 4 final art is pending. Temporary graphics stay clearly provisional.
