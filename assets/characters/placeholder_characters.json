@@ -1,0 +1,16 @@
+{
+  "status": "temporary-placeholder-art",
+  "tileSize": [16, 16],
+  "sheetSize": [64, 32],
+  "characters": [
+    {"name": "Oskar", "x": 0, "y": 0, "width": 16, "height": 16},
+    {"name": "Ingrid", "x": 16, "y": 0, "width": 16, "height": 16},
+    {"name": "Waken", "x": 32, "y": 0, "width": 16, "height": 16},
+    {"name": "Meiken", "x": 48, "y": 0, "width": 16, "height": 16},
+    {"name": "Beiken", "x": 0, "y": 16, "width": 16, "height": 16},
+    {"name": "Mjaufi", "x": 16, "y": 16, "width": 16, "height": 16},
+    {"name": "Eikor", "x": 32, "y": 16, "width": 16, "height": 16},
+    {"name": "Wizard", "x": 48, "y": 16, "width": 16, "height": 16}
+  ],
+  "note": "Original text-based placeholder pixels. Replace or revise after creative review and reference-image integration."
+}

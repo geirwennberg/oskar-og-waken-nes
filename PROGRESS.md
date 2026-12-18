@@ -18,6 +18,9 @@ Install or provide a usable cc65 toolchain, build and inspect the ROM, then impl
 
 ## 2026-12-18 autonomous continuation
 - Added an in-editor playtest mode with keyboard movement, acceleration, walk/run speed, jump, gravity, simple tile/platform collision, and respawn after falling. This provides a browser-side physics sandbox while the real ROM toolchain remains unavailable.
+- Added a limited Waken wingbeat action, a regenerating flight-energy meter, metal pickup collection, and a temporary Oskar pixel rendering in playtest.
+- Generated an original 16×16 placeholder character sheet for Oskar, Ingrid, Waken, Meiken, Beiken, Mjaufi, Eikor, and the wizard, along with a reproducible generator and sprite map. These are provisional assets.
+- GitHub remote is configured from Desktop, though direct remote verification is still limited by this environment's DNS/network restriction.
 - Could not launch a local HTTP server in this sandbox because binding a local port returned `PermissionError`. Browser interaction and feel therefore remain unverified.
 - Local searches across common install paths and the workspace did not find cc65/ca65/ld65 or a NES emulator. No authenticated GitHub CLI is installed. No external content was published.
 - Character reference images remain absent, so milestone 4 final art is pending. Temporary graphics stay clearly provisional.
