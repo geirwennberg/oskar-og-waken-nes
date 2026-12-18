@@ -6,7 +6,7 @@ An original NES platform adventure and browser-based development studio. The com
 
 The editor opens ten editable campaign proposals from [`levels/index.json`](levels/index.json). It supports level length, background presets, terrain and platforms, characters and enemies, chests, checkpoints, boss areas, tree entrances and exits, character switching, layer visibility, object editing, local autosave, JSON import/export, and browser playtesting. Character and enemy profiles include their own animation states and adjustable behavior fields. The modular hollow-tree kit includes interior and exterior pieces and transition points.
 
-The editor can export a level as JSON or as OOWL v1 binary level data. It also includes a JSNES panel that loads a locally built ROM or a user-selected iNES ROM. Keyboard defaults follow JSNES, with Space mapped to A and F mapped to B.
+The editor can export a level as JSON or as OOWL v1 binary level data. It also includes a JSNES panel that loads a locally built ROM or a user-selected iNES ROM. Left and right arrows move. Space, Up, or W trigger A for jumping. F triggers B.
 
 Open `editor/index.html` through a local static web server. Browser `file://` mode may block modules and local assets. The emulator's built-ROM button expects `build/oskar-og-waken.nes` and a local server path that can reach that file.
 
