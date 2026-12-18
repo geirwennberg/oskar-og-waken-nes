@@ -1,0 +1,19 @@
+{
+  "id": "ingrid",
+  "status": "provisional-source-frames",
+  "sourceAsset": "assets/characters/ingrid_provisional_walk_16x26.png",
+  "sourceFrameCount": 4,
+  "frameSize": [
+    16,
+    26
+  ],
+  "sheetSize": [
+    64,
+    26
+  ],
+  "animations": [
+    "walk"
+  ],
+  "frameDuration": 6,
+  "colorLimit": "RGBA source retained; NES palette conversion is a separate build step"
+}

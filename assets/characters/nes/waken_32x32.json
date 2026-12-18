@@ -1,0 +1,19 @@
+{
+  "id": "waken",
+  "status": "provisional-source-frames",
+  "sourceAsset": "assets/characters/waken_provisional_flight_32x32.png",
+  "sourceFrameCount": 4,
+  "frameSize": [
+    32,
+    32
+  ],
+  "sheetSize": [
+    128,
+    32
+  ],
+  "animations": [
+    "flap"
+  ],
+  "frameDuration": 6,
+  "colorLimit": "RGBA source retained; NES palette conversion is a separate build step"
+}

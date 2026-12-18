@@ -1,0 +1,19 @@
+{
+  "id": "meiken",
+  "status": "provisional-source-frames",
+  "sourceAsset": "assets/characters/concepts/meiken-concept-strip.png",
+  "sourceFrameCount": 6,
+  "frameSize": [
+    32,
+    32
+  ],
+  "sheetSize": [
+    192,
+    32
+  ],
+  "animations": [
+    "ground-walk"
+  ],
+  "frameDuration": 6,
+  "colorLimit": "RGBA source retained; NES palette conversion is a separate build step"
+}

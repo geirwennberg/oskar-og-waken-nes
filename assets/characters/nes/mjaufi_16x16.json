@@ -1,0 +1,19 @@
+{
+  "id": "mjaufi",
+  "status": "provisional-source-frames",
+  "sourceAsset": "assets/characters/concepts/mjaufi-concept-strip.png",
+  "sourceFrameCount": 6,
+  "frameSize": [
+    16,
+    16
+  ],
+  "sheetSize": [
+    96,
+    16
+  ],
+  "animations": [
+    "walk"
+  ],
+  "frameDuration": 6,
+  "colorLimit": "RGBA source retained; NES palette conversion is a separate build step"
+}

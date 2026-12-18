@@ -9,3 +9,8 @@
 - Added a modular hollow-tree world kit and editor placement for its components.
 - Added tree interior/exterior/withered background presets and enemy roster from the supplied sheet.
 - Added provisional concept art for the modular hollow tree and enemy lineup.
+
+## 2026-12-18 · Editor playtest and Pages preview preparation
+- Set the first campaign proposal as the default physics test level and aligned its length with a typical SMB3 course.
+- Added SMB3-inspired adjustable movement values, a stable NES-sized camera viewport, and browser Gamepad API support with visible controller detection status.
+- Added a GitHub Pages workflow and a build script that publishes only the static editor runtime and referenced game assets.

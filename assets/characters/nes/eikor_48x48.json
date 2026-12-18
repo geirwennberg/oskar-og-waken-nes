@@ -1,0 +1,19 @@
+{
+  "id": "eikor",
+  "status": "provisional-source-frames",
+  "sourceAsset": "assets/characters/concepts/eikor-concept-strip.png",
+  "sourceFrameCount": 4,
+  "frameSize": [
+    48,
+    48
+  ],
+  "sheetSize": [
+    192,
+    48
+  ],
+  "animations": [
+    "alive"
+  ],
+  "frameDuration": 6,
+  "colorLimit": "RGBA source retained; NES palette conversion is a separate build step"
+}

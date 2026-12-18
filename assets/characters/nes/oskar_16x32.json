@@ -1,0 +1,19 @@
+{
+  "id": "oskar",
+  "status": "provisional-source-frames",
+  "sourceAsset": "assets/characters/oskar_provisional_walk_16x32.png",
+  "sourceFrameCount": 6,
+  "frameSize": [
+    16,
+    32
+  ],
+  "sheetSize": [
+    96,
+    32
+  ],
+  "animations": [
+    "walk"
+  ],
+  "frameDuration": 6,
+  "colorLimit": "RGBA source retained; NES palette conversion is a separate build step"
+}

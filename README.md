@@ -8,7 +8,7 @@ The editor opens ten editable campaign proposals from [`levels/index.json`](leve
 
 The editor can export a level as JSON or as OOWL v1 binary level data. It also includes a JSNES panel that loads a locally built ROM or a user-selected iNES ROM. Left and right arrows move. Space, Up, or W trigger A for jumping. F triggers B.
 
-Open `editor/index.html` through a local static web server. Browser `file://` mode may block modules and local assets. The emulator's built-ROM button expects `build/oskar-og-waken.nes` and a local server path that can reach that file.
+Open `editor/index.html` through a local static web server. Browser `file://` mode may block modules and local assets. A local HTTP preview was verified. The editor also has a GitHub Pages workflow that assembles a runtime-only site bundle. The emulator's built-ROM button expects `build/oskar-og-waken.nes` and a local server path that can reach that file.
 
 ## Campaign and level data
 
@@ -28,8 +28,8 @@ The repository now builds a valid iNES 1.0 NROM-256 smoke-test cartridge with 32
 - `make rom-test` builds the ROM and verifies it in JSNES.
 - `make levels` compiles all ten campaign proposals to ignored `build/levels/*.oowl` files.
 
-The browser UI has not been manually tested because this environment denies local socket binding for a static web server. Emulator boot and controller logic have been tested headlessly in JSNES. No physical NES verification has been performed.
+The editor UI has been manually opened and checked through a local HTTP preview. The 8BitDo controller has not yet been physically tested. Emulator boot and ROM controller logic have been tested headlessly in JSNES. No physical NES verification has been performed.
 
 ## Art and privacy
 
-The supplied character sheets define the design direction and editor catalog. The pixel sprites and concept art currently stored in the repository are provisional. The converter currently uses the provisional Oskar sprite only. Personal reference photos were not copied into the repository. Project assets and story materials remain private by default.
+The supplied character sheets define the design direction and editor catalog. The pixel sprites and concept art currently stored in the repository are provisional. The converter currently uses the provisional Oskar sprite only. Personal reference photos were not copied into the repository. The Pages preview workflow publishes only the static editor and runtime assets. The main repository is being made public at the user’s request so Pages is available on the current GitHub plan.

@@ -58,3 +58,11 @@ Install or provide a usable cc65 toolchain, build and inspect the ROM, then impl
 - Added iNES validation, CHR checks, campaign binary round-trip tests, and ROM emulator tests. `make test` passes 17 Node checks and 3 Python checks. `make rom-test` passes 2 emulator checks.
 - Attempted a local static web server again. The environment rejected socket binding with `PermissionError`, so the browser editor and its emulator panel remain unverified interactively.
 - M1 has a working reproducible local build. M2 is an early playable slice. M3 is a feature-rich editor prototype with an emulator panel and level export. M4 has provisional Oskar conversion and the character/tree catalog. Full gameplay, visual production assets, and browser validation remain open.
+
+## 2026-12-18 editor preview and controller work
+- Prepared the first campaign level as the editor's default playtest level, resized to 176 tiles (2,816 px) as a representative SMB3 course length. The level now has its own adjustable, provisional SMB3-inspired physics profile.
+- Added a fixed-size 256×240-equivalent playtest viewport at 2× scale, with one horizontal camera anchor and end-of-level clamping.
+- Added standard browser Gamepad API controls and status reporting for connected controllers. The documented layout is D-pad/stick, A jump, B run, X Waken. A physical 8BitDo has not yet been checked.
+- Added a Pages build workflow that assembles a runtime-only site bundle, excluding project mandate, source design documents and tests. The bundle builds locally and the editor was opened and checked through a local HTTP server.
+- `node --test tests/*.test.js`, `python3 tests/validate_project.py`, and `python3 -m unittest tests.test_nes_build` pass. JavaScript syntax checks and `git diff --check` pass.
+- User selected making the main repository public after GitHub Pages proved unavailable for the private repository on the current plan. GitHub's final visibility confirmation is pending. No public deployment has started yet.

@@ -1,0 +1,19 @@
+{
+  "id": "rotkongen",
+  "status": "provisional-source-frames",
+  "sourceAsset": "assets/characters/concepts/rotkongen-concept-strip.png",
+  "sourceFrameCount": 5,
+  "frameSize": [
+    48,
+    48
+  ],
+  "sheetSize": [
+    240,
+    48
+  ],
+  "animations": [
+    "idle"
+  ],
+  "frameDuration": 6,
+  "colorLimit": "RGBA source retained; NES palette conversion is a separate build step"
+}

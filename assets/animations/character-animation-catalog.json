@@ -82,7 +82,17 @@
           "source": "key and lock frames"
         }
       ],
-      "spriteAsset": "assets/characters/oskar_provisional_walk_16x32.png"
+      "spriteAsset": "assets/characters/nes/oskar_16x32.png",
+      "preview": {
+        "frameCount": 6,
+        "animatedStates": [
+          "walk"
+        ],
+        "trimTransparent": false,
+        "status": "provisional-cycle",
+        "sourceAsset": "assets/characters/oskar_provisional_walk_16x32.png",
+        "sourceTrimTransparent": false
+      }
     },
     {
       "id": "ingrid",
@@ -156,7 +166,17 @@
           "source": "key pickup frames"
         }
       ],
-      "spriteAsset": "assets/characters/ingrid_provisional_walk_16x26.png"
+      "spriteAsset": "assets/characters/nes/ingrid_16x26.png",
+      "preview": {
+        "frameCount": 4,
+        "animatedStates": [
+          "walk"
+        ],
+        "trimTransparent": false,
+        "status": "provisional-cycle",
+        "sourceAsset": "assets/characters/ingrid_provisional_walk_16x26.png",
+        "sourceTrimTransparent": false
+      }
     },
     {
       "id": "waken",
@@ -230,7 +250,17 @@
           "source": "carry animation"
         }
       ],
-      "spriteAsset": "assets/characters/waken_provisional_flight_32x32.png"
+      "spriteAsset": "assets/characters/nes/waken_32x32.png",
+      "preview": {
+        "frameCount": 4,
+        "animatedStates": [
+          "flap"
+        ],
+        "trimTransparent": false,
+        "status": "provisional-cycle",
+        "sourceAsset": "assets/characters/waken_provisional_flight_32x32.png",
+        "sourceTrimTransparent": false
+      }
     },
     {
       "id": "meiken",
@@ -293,7 +323,17 @@
           "source": "green flame sequence"
         }
       ],
-      "spriteAsset": ""
+      "spriteAsset": "assets/characters/nes/meiken_32x32.png",
+      "preview": {
+        "frameCount": 6,
+        "animatedStates": [
+          "ground-walk"
+        ],
+        "trimTransparent": false,
+        "status": "concept-loop",
+        "sourceAsset": "assets/characters/concepts/meiken-concept-strip.png",
+        "sourceTrimTransparent": true
+      }
     },
     {
       "id": "beiken",
@@ -368,7 +408,17 @@
           "source": "friend-carry poses"
         }
       ],
-      "spriteAsset": "assets/characters/concepts/beiken-concept-strip.png"
+      "spriteAsset": "assets/characters/nes/beiken_32x32.png",
+      "preview": {
+        "frameCount": 5,
+        "animatedStates": [
+          "ground-walk"
+        ],
+        "trimTransparent": false,
+        "status": "concept-loop",
+        "sourceAsset": "assets/characters/concepts/beiken-concept-strip.png",
+        "sourceTrimTransparent": true
+      }
     },
     {
       "id": "mjaufi",
@@ -455,7 +505,17 @@
           "source": "sad pose"
         }
       ],
-      "spriteAsset": "assets/characters/concepts/mjaufi-concept-strip.png"
+      "spriteAsset": "assets/characters/nes/mjaufi_16x16.png",
+      "preview": {
+        "frameCount": 6,
+        "animatedStates": [
+          "walk"
+        ],
+        "trimTransparent": false,
+        "status": "concept-loop",
+        "sourceAsset": "assets/characters/concepts/mjaufi-concept-strip.png",
+        "sourceTrimTransparent": true
+      }
     },
     {
       "id": "eikor",
@@ -524,7 +584,17 @@
           "source": "talking and speech timing"
         }
       ],
-      "spriteAsset": "assets/characters/concepts/eikor-concept-strip.png"
+      "spriteAsset": "assets/characters/nes/eikor_48x48.png",
+      "preview": {
+        "frameCount": 4,
+        "animatedStates": [
+          "alive"
+        ],
+        "trimTransparent": false,
+        "status": "concept-loop",
+        "sourceAsset": "assets/characters/concepts/eikor-concept-strip.png",
+        "sourceTrimTransparent": true
+      }
     },
     {
       "id": "hubert",
@@ -587,7 +657,17 @@
           "source": "smile and friendly pose"
         }
       ],
-      "spriteAsset": "assets/characters/concepts/hubert-concept-strip.png"
+      "spriteAsset": "assets/characters/nes/hubert_48x48.png",
+      "preview": {
+        "frameCount": 5,
+        "animatedStates": [
+          "idle"
+        ],
+        "trimTransparent": false,
+        "status": "concept-loop",
+        "sourceAsset": "assets/characters/concepts/hubert-concept-strip.png",
+        "sourceTrimTransparent": true
+      }
     },
     {
       "id": "rotkongen",
@@ -650,7 +730,17 @@
           "source": "curse fades and face softens"
         }
       ],
-      "spriteAsset": "assets/characters/concepts/rotkongen-concept-strip.png"
+      "spriteAsset": "assets/characters/nes/rotkongen_48x48.png",
+      "preview": {
+        "frameCount": 5,
+        "animatedStates": [
+          "idle"
+        ],
+        "trimTransparent": false,
+        "status": "concept-loop",
+        "sourceAsset": "assets/characters/concepts/rotkongen-concept-strip.png",
+        "sourceTrimTransparent": true
+      }
     },
     {
       "id": "wizard",

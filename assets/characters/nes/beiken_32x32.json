@@ -1,0 +1,19 @@
+{
+  "id": "beiken",
+  "status": "provisional-source-frames",
+  "sourceAsset": "assets/characters/concepts/beiken-concept-strip.png",
+  "sourceFrameCount": 5,
+  "frameSize": [
+    32,
+    32
+  ],
+  "sheetSize": [
+    160,
+    32
+  ],
+  "animations": [
+    "ground-walk"
+  ],
+  "frameDuration": 6,
+  "colorLimit": "RGBA source retained; NES palette conversion is a separate build step"
+}
