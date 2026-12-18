@@ -15,3 +15,9 @@ Install or provide a usable cc65 toolchain, build and inspect the ROM, then impl
 - Replaced the static browser preview with a usable tile-grid level editor. It supports terrain/platform/metal placement, erasing, undo, physics parameter editing, local browser storage, and JSON import/export.
 - Verified JavaScript syntax with `node --check`, project data with JSON parsing, and `make test` static checks. Browser interaction has not yet been manually exercised.
 - ROM assembly and gameplay remain unimplemented beyond startup stub. Build still awaits cc65.
+
+## 2026-12-18 autonomous continuation
+- Added an in-editor playtest mode with keyboard movement, acceleration, walk/run speed, jump, gravity, simple tile/platform collision, and respawn after falling. This provides a browser-side physics sandbox while the real ROM toolchain remains unavailable.
+- Could not launch a local HTTP server in this sandbox because binding a local port returned `PermissionError`. Browser interaction and feel therefore remain unverified.
+- Local searches across common install paths and the workspace did not find cc65/ca65/ld65 or a NES emulator. No authenticated GitHub CLI is installed. No external content was published.
+- Character reference images remain absent, so milestone 4 final art is pending. Temporary graphics stay clearly provisional.

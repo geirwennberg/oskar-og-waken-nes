@@ -12,3 +12,9 @@
 - JSON parsing for the sample level and project manifest: passed.
 - Browser interaction and localStorage behavior: not manually verified.
 - ROM compilation remains unavailable because ca65 is not installed.
+
+## 2026-12-18 playtest update
+- `node --check editor/app.js`: passed after playtest implementation.
+- `make test`: passed.
+- Local browser server launch: blocked by sandbox `PermissionError` while binding a port, so no interactive browser verification was completed.
+- Playtest physics and collision behavior: not yet verified in a browser.
