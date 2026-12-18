@@ -1,7 +1,14 @@
 {
   "name": "Oskar og Waken NES",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "language": "nb",
-  "levels": ["levels/forest-test.json"],
-  "status": "prototype-scaffold"
+  "levelIndex": "levels/index.json",
+  "campaign": {
+    "ordinaryLevelCount": 9,
+    "finalLevelCount": 1,
+    "diamondFragments": 7,
+    "metalPerOrdinaryLevel": 40,
+    "keysRequired": 3
+  },
+  "status": "editable-level-proposals"
 }

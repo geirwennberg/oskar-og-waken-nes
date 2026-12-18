@@ -1,0 +1,62 @@
+{
+  "status": "provisional",
+  "frameSize": [
+    16,
+    32
+  ],
+  "sheetSize": [
+    96,
+    32
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "width": 16,
+      "height": 32,
+      "durationFrames": 4
+    },
+    {
+      "index": 1,
+      "x": 16,
+      "y": 0,
+      "width": 16,
+      "height": 32,
+      "durationFrames": 4
+    },
+    {
+      "index": 2,
+      "x": 32,
+      "y": 0,
+      "width": 16,
+      "height": 32,
+      "durationFrames": 4
+    },
+    {
+      "index": 3,
+      "x": 48,
+      "y": 0,
+      "width": 16,
+      "height": 32,
+      "durationFrames": 4
+    },
+    {
+      "index": 4,
+      "x": 64,
+      "y": 0,
+      "width": 16,
+      "height": 32,
+      "durationFrames": 4
+    },
+    {
+      "index": 5,
+      "x": 80,
+      "y": 0,
+      "width": 16,
+      "height": 32,
+      "durationFrames": 4
+    }
+  ],
+  "designBasis": "User-provided Oskar design sheet in this conversation. Sandy tousled hair, blue T-shirt, grey trousers, green-and-white trainers. This generated pixel art is temporary and has not been approved."
+}

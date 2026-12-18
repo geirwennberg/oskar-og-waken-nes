@@ -1,0 +1,46 @@
+{
+  "status": "provisional",
+  "frameSize": [
+    16,
+    24
+  ],
+  "sheetSize": [
+    64,
+    24
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "width": 16,
+      "height": 24,
+      "durationFrames": 6
+    },
+    {
+      "index": 1,
+      "x": 16,
+      "y": 0,
+      "width": 16,
+      "height": 24,
+      "durationFrames": 6
+    },
+    {
+      "index": 2,
+      "x": 32,
+      "y": 0,
+      "width": 16,
+      "height": 24,
+      "durationFrames": 6
+    },
+    {
+      "index": 3,
+      "x": 48,
+      "y": 0,
+      "width": 16,
+      "height": 24,
+      "durationFrames": 6
+    }
+  ],
+  "designBasis": "User-provided Ingrid design sheet in this conversation. Blond hair with clips, pink princess-inspired dress, white/red and pink shoes. 16x24 proportions keep her visibly shorter than Oskar. Temporary generated pixel art; unapproved."
+}

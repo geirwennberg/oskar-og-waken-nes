@@ -5,14 +5,14 @@ import { makePlayer, stepPlayer, flap } from '../editor/playtest.js';
 function makeLevel() {
   const width=32,height=15,tiles=Array(width*height).fill(0);
   for(let x=0;x<width;x++) tiles[13*width+x]=1;
-  return {width,height,spawn:{x:24,y:192},tiles,objects:[],physics:{walkSpeed:1.5,runSpeed:2.5,acceleration:.055,groundFriction:.16,airControl:.035,jumpGravity:.12,gravity:.25,jumpVelocity:-4,maxFallSpeed:4}};
+  return {width,height,spawn:{x:24,y:176},tiles,objects:[],physics:{walkSpeed:1.5,runSpeed:2.5,acceleration:.055,groundFriction:.16,airControl:.035,jumpGravity:.12,gravity:.25,jumpVelocity:-4,maxFallSpeed:4}};
 }
 
 test('ground collision settles player on the platform',()=>{
   const level=makeLevel(),player=makePlayer(level);
   for(let i=0;i<120;i++) stepPlayer(player,level,new Set());
   assert.equal(player.onGround,true);
-  assert.equal(player.y,192);
+  assert.equal(player.y,176);
   assert.equal(player.vy,0);
 });
 

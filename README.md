@@ -1,19 +1,25 @@
 # Oskar og Waken NES
 
-An original NES platform adventure and browser-based development studio. The complete project mandate is preserved in [`docs/PROJECT_SPECIFICATION.md`](docs/PROJECT_SPECIFICATION.md).
+An original NES platform adventure and browser-based development studio. The full project mandate is preserved in [`docs/PROJECT_SPECIFICATION.md`](docs/PROJECT_SPECIFICATION.md).
 
-## Current state
+## Browser editor prototype
 
-This repository is an initial scaffold. It contains an NROM-128 assembly startup prototype, a data-driven test level, and an early browser preview/editor foundation. A working NES toolchain is not installed in the current environment, so no ROM has yet been built or verified.
+The editor opens the ten campaign proposals from [`levels/index.json`](levels/index.json). It supports lengthening and shortening a level, background presets and decoration tiles, terrain/platform painting, enemies, chests, checkpoints, boss areas, tree entrances/exits, character-switch points, object selection and movement, layer visibility/locking, undo, local autosave, JSON import/export, and browser movement playtest. Local saves use this browser's local storage. Export user-authored levels to retain portable files.
 
-## Build
+Open `editor/index.html` from a local static web server or a published copy. The editor loads level JSON and sprite images with fetch/module requests, so browser `file://` access may be restricted. The browser playtest is a tuning aid and is not the integrated NES emulator required for completion.
 
-Install cc65, then run `make rom`. The build expects `ca65` and `ld65` on PATH. `make test` runs available static project checks.
+## Campaign proposals
 
-## Browser preview
+Nine ordinary first-pass level proposals and a separate Dragefjellet finale are available. Each ordinary level targets 40 metal pieces, divided into 30 main-route and 10 optional placements, with a checkpoint, exit, enemies, chests, background theme, and boss area where appropriate. All are provisional and intended for editing. Regenerate the campaign data with `python3 tools/generate_level_proposals.py`.
 
-Open `editor/index.html` in a browser. The preview is a project-data viewer and editor scaffold. It does not emulate or compile the NES ROM yet.
+## NES build status
 
-## License and references
+The repository includes an NROM bootstrap. cc65 (`ca65` and `ld65`) was not available in the development environment, so a ROM has not been built or verified. The browser editor does not compile an NES ROM yet.
 
-Project-specific assets and story materials are private by default. Do not publish them without approval.
+## Tests
+
+Run `make test` to validate project data and playtest movement logic. These automated checks do not replace browser, emulator, or physical NES verification.
+
+## Privacy
+
+Project assets and story materials are private by default. Source character sheets included personal reference photos, which were not copied into the repository. Derived placeholder art is stored locally. Avoid publishing project assets without approval.

@@ -28,5 +28,12 @@ Install or provide a usable cc65 toolchain, build and inspect the ROM, then impl
 - Reworked the browser playtest around independent acceleration, ground friction, air control, held-jump gravity, fall gravity, and fall speed settings.
 - Added seven automated Node tests covering settling/collision, speed caps, 46-frame acceleration target, retained air momentum, jump, metal pickup, and Waken energy.
 - Updated the test level's provisional movement target values. They are not yet confirmed against live SMB3 capture or NES hardware.
+
+## Campaign editor and character proportions update
+- Generated nine ordinary editable level proposals and a separate Dragefjellet finale. Ordinary levels include 40 metal placements each, with a 30/10 main/optional split, checkpoint, exit, enemies, chests, biome background and boss areas for six fragment bosses.
+- Expanded the browser editor with a level selector, adjustable level length, background presets and modules, terrain/platform/entity placement, object selection/move/resize/rename/delete, and layer visibility/locking.
+- Added size guidance from NES hardware references. Oskar is 16×32, Ingrid's frame is 16×26 with a narrower visible body, and Waken remains 32×32 as shown on his gameplay design sheet.
+- Created an Ingrid placeholder generator for the revised height. The source character sheets' reference photos remain outside the repository.
+- Automated data and playtest tests pass. The interactive browser editor still could not be served or manually verified in the restricted sandbox.
 - Local searches across common install paths and the workspace did not find cc65/ca65/ld65 or a NES emulator. No authenticated GitHub CLI is installed. No external content was published.
 - Character reference images remain absent, so milestone 4 final art is pending. Temporary graphics stay clearly provisional.

@@ -30,3 +30,11 @@
 - `node --test tests/playtest.test.js`: 7 passed, including measured acceleration target and retained air momentum.
 - `make test`: includes the Python project checks and Node playtest tests.
 - Calibration values are based on public frame-advance observations. No new reference-game capture or browser interaction was available in this sandbox.
+
+## 2026-12-18 campaign editor and character proportions update
+- `python3 tools/generate_level_proposals.py`: passed, generated ten campaign JSON files and level index.
+- Project data validator confirmed nine ordinary levels each have 40 metal pieces, exactly 30 main-route and 10 optional, plus a checkpoint and exit. It confirmed the finale has three prison cells, three required keys, and fragment seven.
+- `python3 tools/generate_ingrid_placeholder.py`: passed, generated a 16×26-frame sheet.
+- `node --check editor/app.js`: passed after adding campaign selection, resize, object tools, inspector, and layer visibility/locking.
+- `make test`: passed, including all seven playtest tests.
+- No interactive browser test was possible. Canvas interactions, localStorage persistence, resize behavior, and exported files remain to be verified in a browser.

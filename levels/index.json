@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "levels": [
+    {
+      "id": "01-green-canopy",
+      "title": "Den grønne skogen",
+      "file": "01-green-canopy.json",
+      "proposal": true
+    },
+    {
+      "id": "02-brook-and-falls",
+      "title": "Bekkene og fossene",
+      "file": "02-brook-and-falls.json",
+      "proposal": true
+    },
+    {
+      "id": "03-high-boughs",
+      "title": "De høye tretoppene",
+      "file": "03-high-boughs.json",
+      "proposal": true
+    },
+    {
+      "id": "04-under-the-roots",
+      "title": "Under røttene",
+      "file": "04-under-the-roots.json",
+      "proposal": true
+    },
+    {
+      "id": "05-wilting-marsh",
+      "title": "Den visnende myra",
+      "file": "05-wilting-marsh.json",
+      "proposal": true
+    },
+    {
+      "id": "06-forgotten-ruins",
+      "title": "De glemte ruinene",
+      "file": "06-forgotten-ruins.json",
+      "proposal": true
+    },
+    {
+      "id": "07-shadow-clearing",
+      "title": "Den mørke lysningen",
+      "file": "07-shadow-clearing.json",
+      "proposal": true
+    },
+    {
+      "id": "08-mountain-pass",
+      "title": "Stien mot Dragefjellet",
+      "file": "08-mountain-pass.json",
+      "proposal": true
+    },
+    {
+      "id": "09-wizard-outskirts",
+      "title": "Trollmannens utkant",
+      "file": "09-wizard-outskirts.json",
+      "proposal": true
+    },
+    {
+      "id": "10-dragon-mountain-final",
+      "title": "Dragefjellet – finalen",
+      "file": "10-dragon-mountain-final.json",
+      "proposal": true
+    }
+  ]
+}

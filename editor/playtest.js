@@ -1,3 +1,5 @@
+export const PLAYER_W = 16;
+export const PLAYER_H = 32;
 export function makePlayer(level) {
   return { x: level.spawn.x, y: level.spawn.y, vx: 0, vy: 0, onGround: false, face: 1, flightEnergy: 300, metal: 0 };
 }
@@ -35,24 +37,24 @@ export function stepPlayer(player, level, keys) {
   const gravity = player.vy < 0 && keys.has(' ') ? p.jumpGravity : p.gravity;
   player.vy = Math.min(p.maxFallSpeed, player.vy + gravity);
   player.x += player.vx;
-  if (solidAt(level, player.x, player.y + 3) || solidAt(level, player.x + 9, player.y + 3)) {
+  if (solidAt(level, player.x, player.y + 3) || solidAt(level, player.x + PLAYER_W - 1, player.y + 3) || solidAt(level, player.x, player.y + PLAYER_H - 2) || solidAt(level, player.x + PLAYER_W - 1, player.y + PLAYER_H - 2)) {
     player.x -= player.vx;
     player.vx = 0;
   }
   player.y += player.vy;
   player.onGround = false;
-  if (player.vy >= 0 && (solidAt(level, player.x + 1, player.y + 16) || solidAt(level, player.x + 8, player.y + 16))) {
-    player.y = Math.floor((player.y + 16) / 16) * 16 - 16;
+  if (player.vy >= 0 && (solidAt(level, player.x + 1, player.y + PLAYER_H) || solidAt(level, player.x + PLAYER_W - 2, player.y + PLAYER_H))) {
+    player.y = Math.floor((player.y + PLAYER_H) / 16) * 16 - PLAYER_H;
     player.vy = 0;
     player.onGround = true;
-  } else if (player.vy < 0 && (solidAt(level, player.x + 1, player.y) || solidAt(level, player.x + 8, player.y))) player.vy = 0;
+  } else if (player.vy < 0 && (solidAt(level, player.x + 1, player.y) || solidAt(level, player.x + PLAYER_W - 2, player.y))) player.vy = 0;
 
   if (player.onGround) player.flightEnergy = Math.min(300, player.flightEnergy + 2);
-  for (const o of [...level.objects]) if (o.type === 'metal' && player.x < o.x + 8 && player.x + 10 > o.x && player.y < o.y + 8 && player.y + 16 > o.y) {
+  for (const o of [...level.objects]) if (o.type === 'metal' && player.x < o.x + 8 && player.x + PLAYER_W > o.x && player.y < o.y + 8 && player.y + PLAYER_H > o.y) {
     level.objects.splice(level.objects.indexOf(o), 1);
     player.metal++;
   }
-  player.x = Math.max(0, Math.min(level.width * 16 - 10, player.x));
+  player.x = Math.max(0, Math.min(level.width * 16 - PLAYER_W, player.x));
   if (player.y > level.height * 16) {
     player.x = level.spawn.x;
     player.y = level.spawn.y;
