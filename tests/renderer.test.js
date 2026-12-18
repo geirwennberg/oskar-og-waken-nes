@@ -25,8 +25,19 @@ test('player camera rendering snaps Oskar to screen-relative pixels', () => {
   drawScene({ctx,canvas:{width:256,height:240},level,playing:true,cameraX:100,player,oskarImage,visible:{background:false,terrain:true,objects:true},getCharacter:()=>null,getTreeModule:()=>null,getSprite:()=>({})});
   const draw=destinations.find(args=>args[0]===oskarImage);
   assert.ok(draw);
-  assert.equal(draw[5],96);
+  assert.equal(draw[5],196,'world-space X should combine with the camera translation');
   assert.equal(draw[6],176);
+});
+
+test('same-depth enemies are rendered in front of Oskar',()=>{
+  const draws=[],enemyImage={complete:true,naturalWidth:16,naturalHeight:16};
+  const oskarImage={complete:true,naturalWidth:96,naturalHeight:32};
+  const ctx={fillRect(){},fillText(){},strokeText(){},strokeRect(){},save(){},restore(){},translate(){},scale(){},rotate(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},drawImage(image,...args){draws.push({image,args})}};
+  const level={width:32,height:15,tiles:Array(32*15).fill(0),objects:[{type:'enemy',enemyType:'giant-beetle',x:24,y:176,width:16,height:32,behavior:{type:'stationary-guard-placeholder'}}],spawn:{x:24,y:176},background:{preset:'forest'}};
+  const player={x:24,y:176,vx:0,vy:0,onGround:true,face:1,animTicks:0,lives:3,health:3,flightEnergy:0,blueFlameAmmo:10,metal:0};
+  drawScene({ctx,canvas:{width:256,height:240},level,playing:true,cameraX:0,player,oskarImage,visible:{background:false,terrain:false,objects:true},getCharacter:()=>({frame:[16,32],spriteAsset:'enemy'}),getTreeModule:()=>null,getSprite:()=>enemyImage});
+  const oskarIndex=draws.findIndex(draw=>draw.image===oskarImage),enemyIndex=draws.findIndex(draw=>draw.image===enemyImage);
+  assert.ok(oskarIndex>=0&&enemyIndex>oskarIndex,'enemy should be drawn after Oskar when their feet are level');
 });
 
 test('playtest HUD shows subtle lives and hearts in the upper-left without a dark panel', () => {

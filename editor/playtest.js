@@ -7,6 +7,7 @@ export function makePlayer(level) {
   return {
     x: spawn.x, y: spawn.y, vx: 0, vy: 0, onGround: false, face: 1,
     flightEnergy: 300, metal: 0, health: 3, lives: 3, invulnerableFrames: 0,
+    blueFlameAmmo: 10, projectiles: [], attackCooldown: 0,
     checkpoint: spawn, animTicks: 0, gameOver: false,
   };
 }
@@ -58,10 +59,21 @@ export function flap(player, strength = 1.7, cost = 24) {
   return true;
 }
 
+export function castBlueFlame(player) {
+  if (!player || player.gameOver || player.blueFlameAmmo <= 0 || player.attackCooldown > 0) return false;
+  const direction = player.face || 1;
+  player.projectiles ||= [];
+  player.projectiles.push({ x: player.x + (direction > 0 ? PLAYER_W : -8), y: player.y + 13, vx: direction * 2.8, vy: -.35, life: 90 });
+  player.blueFlameAmmo--;
+  player.attackCooldown = 18;
+  return true;
+}
+
 export function stepPlayer(player, level, keys) {
   if (player.gameOver) return 'game-over';
   if (player.invulnerableFrames > 0) player.invulnerableFrames--;
   if (player.damageTimer > 0) player.damageTimer--;
+  if (player.attackCooldown > 0) player.attackCooldown--;
   const p = level.physics;
   const dir = (keys.has('ArrowRight') || keys.has('d') ? 1 : 0) - (keys.has('ArrowLeft') || keys.has('a') ? 1 : 0);
   const maxSpeed = keys.has('Shift') ? p.runSpeed : p.walkSpeed;
@@ -80,6 +92,8 @@ export function stepPlayer(player, level, keys) {
   const gravity = player.vy < 0 ? (keys.has(' ') ? p.jumpGravity : (p.jumpReleaseGravity ?? p.gravity)) : p.gravity;
   player.vy = Math.min(p.maxFallSpeed, player.vy + gravity);
   const previousY = player.y;
+  player.previousY = previousY;
+  player.previousVy = player.vy;
   player.x += player.vx;
   if (solidAt(level, player.x, player.y + 3) || solidAt(level, player.x + PLAYER_W - 1, player.y + 3) || solidAt(level, player.x, player.y + PLAYER_H - 2) || solidAt(level, player.x + PLAYER_W - 1, player.y + PLAYER_H - 2)) {
     player.x -= player.vx;
@@ -274,12 +288,17 @@ export function stepEnemies(level, player, frame = 0) {
     if (enemy.type !== 'enemy' || remove.has(enemy)) continue;
     const behavior = enemy.behavior || {};
     const width = enemy.width || 16, height = enemy.height || 16;
-    if (enemy.defeated || player.invulnerableFrames !== 0) continue;
+    if (enemy.defeated) continue;
     if (!overlaps(player, enemy, PLAYER_W, PLAYER_H, width, height)) continue;
     {
-      if (player.vy > 0 && player.y + PLAYER_H - player.vy <= enemy.y + 7) {
+      const previousY = Number(player.previousY ?? player.y - Math.max(0, player.vy));
+      const previousVy = Number(player.previousVy ?? player.vy);
+      const crossedEnemyTop = (previousVy > 0 || player.vy > 0) &&
+        previousY + PLAYER_H <= enemy.y + 8 && player.y + PLAYER_H >= enemy.y;
+      if (crossedEnemyTop) {
         enemy.health--;
         player.vy = -2.5;
+        player.onGround = false;
         if (enemy.health <= 0) {
           enemy.defeated = true;
           enemy.animationState = 'defeated';
@@ -287,14 +306,42 @@ export function stepEnemies(level, player, frame = 0) {
           enemy.defeatVx = Math.sign(enemy.x + width / 2 - (player.x + PLAYER_W / 2)) * .45;
           enemy.charging = false;
         }
-      } else if (behavior.damage !== false && behavior.damageOnContact !== false) {
+      } else if (player.invulnerableFrames === 0 && behavior.damage !== false && behavior.damageOnContact !== false) {
         damagePlayer(player);
-      } else if (behavior.pushStrength) {
+      } else if (player.invulnerableFrames === 0 && behavior.pushStrength) {
         player.vx += Math.sign(player.x - enemy.x || player.face) * Number(behavior.pushStrength);
       }
     }
   }
   if (remove.size) level.objects = level.objects.filter(object => !remove.has(object));
+}
+
+function stepBlueFlames(player, level) {
+  const remaining = [];
+  for (const flame of player.projectiles || []) {
+    flame.x += flame.vx;
+    flame.y += flame.vy;
+    flame.vy += .035;
+    flame.life--;
+    let hit = flame.life <= 0 || flame.x < 0 || flame.x >= level.width * CELL || flame.y >= level.height * CELL || solidAt(level, flame.x + 4, flame.y + 4);
+    if (!hit) {
+      for (const enemy of level.objects) {
+        if (enemy.type !== 'enemy' || enemy.defeated || !overlaps(flame, enemy, 8, 8, enemy.width || 16, enemy.height || 16)) continue;
+        enemy.health = Math.max(1, Number(enemy.health ?? enemy.behavior?.health) || 1) - 1;
+        if (enemy.health <= 0) {
+          enemy.defeated = true;
+          enemy.animationState = 'defeated';
+          enemy.vy = -2.8;
+          enemy.defeatVx = Math.sign(enemy.x + (enemy.width || 16) / 2 - (flame.x + 4)) * .45;
+          enemy.charging = false;
+        }
+        hit = true;
+        break;
+      }
+    }
+    if (!hit) remaining.push(flame);
+  }
+  player.projectiles = remaining;
 }
 
 export function stepWorld(player, level, keys, frame = 0) {
@@ -327,5 +374,6 @@ export function stepWorld(player, level, keys, frame = 0) {
     }
   }
   stepEnemies(level, player, frame);
+  stepBlueFlames(player, level);
   return event;
 }

@@ -268,12 +268,22 @@ function drawHud(ctx, state) {
   ctx.fillStyle = 'rgba(8,16,12,.8)'; ctx.fillRect(82, 8, 46, 5);
   ctx.fillStyle = '#e4c464'; ctx.fillRect(83, 9, Math.min(44, player.flightEnergy / (300 / 44)), 3);
   ctx.strokeStyle = 'rgba(8,16,12,.9)'; ctx.lineWidth = 1; ctx.strokeRect(82.5, 8.5, 45, 4);
+  ctx.fillStyle = '#d9efff'; ctx.lineWidth = 2;
+  ctx.strokeText(`ILD ${player.blueFlameAmmo ?? 0}`, 136, 14); ctx.fillText(`ILD ${player.blueFlameAmmo ?? 0}`, 136, 14);
   ctx.restore();
   if (player.gameOver) {
     ctx.fillStyle = 'rgba(15,24,19,.84)'; ctx.fillRect(27, 93, 202, 45);
     ctx.fillStyle = '#fff2c8'; ctx.font = 'bold 14px monospace'; ctx.fillText('SLUTT PÅ LIV', 73, 113);
     ctx.font = '9px monospace'; ctx.fillText('Trykk Enter for å prøve igjen', 53, 129);
   }
+}
+
+function drawBlueFlame(ctx, flame) {
+  const x=Math.round(flame.x), y=Math.round(flame.y), pulse=Math.floor((flame.life||0)/4)%2;
+  ctx.fillStyle='#0756a3';ctx.fillRect(x+2,y,5,9);ctx.fillRect(x,y+2,9,5);
+  ctx.fillStyle='#168df2';ctx.fillRect(x+2,y+1,5,7);ctx.fillRect(x+1,y+2,7,5);
+  ctx.fillStyle='#c8f2ff';ctx.fillRect(x+3,y+2,3,4);
+  if(pulse){ctx.fillStyle='#4dcaff';ctx.fillRect(x+4,y-2,2,2);ctx.fillRect(x-2,y+4,2,2)}
 }
 
 export function drawScene(state) {
@@ -289,26 +299,38 @@ export function drawScene(state) {
     drawObject(ctx,state,object,index);ctx.restore();
   }
   drawTerrain(ctx, state);
-  for (let index = 0; index < level.objects.length; index++) if(level.objects[index].type!=='custom-element'||level.objects[index].layer!=='background')drawObject(ctx, state, level.objects[index], index);
-
-  if (playing) ctx.restore();
-  const px = playing ? Math.round(player.x - cameraX) : level.spawn.x;
-  const py = playing ? Math.round(player.y) : level.spawn.y;
-  const sprite = state.oskarImage;
-  if (sprite?.complete && sprite.naturalWidth) {
-    const frameCount = Math.max(1, Math.floor(sprite.naturalWidth / PLAYER_W));
-    const frame = playing && player.onGround && Math.abs(player.vx) > .2 ? oskarWalkFrame(player.animTicks, frameCount) : playing && !player.onGround ? (player.vy < 0 ? 2 : 4) : 0;
+  for (let index=0;index<level.objects.length;index++) {
+    const object=level.objects[index];
+    if(object.type==='custom-element'&&object.layer==='background')continue;
+    if(object.type==='enemy'||object.type==='character')continue;
+    drawObject(ctx,state,object,index);
+  }
+  const playerX=playing?player.x:level.spawn.x,playerY=playing?player.y:level.spawn.y;
+  const actors=[{kind:'player',y:playerY+PLAYER_H,rank:0}];
+  for(let index=0;index<level.objects.length;index++){
+    const object=level.objects[index];
+    if(object.type!=='enemy'&&object.type!=='character')continue;
+    const def=state.getCharacter(object.type==='enemy'?object.enemyType:object.characterId);
+    actors.push({kind:'object',object,index,y:(object.y||0)+(object.height||def?.frame?.[1]||16),rank:1});
+  }
+  actors.sort((a,b)=>a.y-b.y||a.rank-b.rank);
+  for(const actor of actors){
+    if(actor.kind==='object'){drawObject(ctx,state,actor.object,actor.index);continue}
+    const px=Math.round(playerX),py=Math.round(playerY),sprite=state.oskarImage;
+    if(!sprite?.complete||!sprite.naturalWidth)continue;
+    const frameCount=Math.max(1,Math.floor(sprite.naturalWidth/PLAYER_W));
+    const frame=playing&&player.onGround&&Math.abs(player.vx)>.2?oskarWalkFrame(player.animTicks,frameCount):playing&&!player.onGround?(player.vy<0?2:4):0;
     ctx.save();
-    if (playing && player.face < 0) {
-      ctx.translate(px + PLAYER_W, py); ctx.scale(-1, 1);
-      ctx.drawImage(sprite, frame * PLAYER_W, 0, PLAYER_W, PLAYER_H, 0, 0, PLAYER_W, PLAYER_H);
-    } else ctx.drawImage(sprite, frame * PLAYER_W, 0, PLAYER_W, PLAYER_H, px, py, PLAYER_W, PLAYER_H);
+    if(playing&&player.face<0){ctx.translate(px+PLAYER_W,py);ctx.scale(-1,1);ctx.drawImage(sprite,frame*PLAYER_W,0,PLAYER_W,PLAYER_H,0,0,PLAYER_W,PLAYER_H)}
+    else ctx.drawImage(sprite,frame*PLAYER_W,0,PLAYER_W,PLAYER_H,px,py,PLAYER_W,PLAYER_H);
     ctx.restore();
   }
+  if(playing)for(const flame of player.projectiles||[])drawBlueFlame(ctx,flame);
+  if (playing) ctx.restore();
   if (playing) {
     drawHud(ctx, state);
     ctx.fillStyle = '#f6f1d9'; ctx.font = '8px monospace';
-    ctx.fillText(`SPILLTEST · piltaster · hopp: mellomrom · metall: ${player.metal}`, 7, 43);
+    ctx.fillText(`SPILLTEST · hopp: mellomrom · C blå ildkule · metall: ${player.metal}`, 7, 43);
   } else {
     ctx.strokeStyle = 'rgba(28,54,42,.18)';
     for (let x = 0; x <= level.width; x++) { ctx.beginPath(); ctx.moveTo(x * 16, 0); ctx.lineTo(x * 16, canvas.height); ctx.stroke(); }

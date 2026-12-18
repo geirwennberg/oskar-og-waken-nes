@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makePlayer, stepPlayer, stepEnemies, stepWorld, damagePlayer, flap } from '../editor/playtest.js';
+import { makePlayer, stepPlayer, stepEnemies, stepWorld, damagePlayer, flap, castBlueFlame } from '../editor/playtest.js';
 
 function makeLevel() {
   const width=32,height=15,tiles=Array(width*height).fill(0);
@@ -144,6 +144,27 @@ test('a stomped enemy bounces up, tumbles, then falls off the board',()=>{
   assert.ok(enemy.y<176,'the defeated enemy should bounce upward');
   for(let frame=3;frame<100;frame++)stepEnemies(level,player,frame);
   assert.equal(level.objects.some(object=>object.type==='enemy'),false);
+});
+
+test('a real stepWorld landing stomps a grounded enemy instead of damaging Oskar',()=>{
+  const level=makeLevel(),player=makePlayer(level),enemy={type:'enemy',enemyType:'giant-beetle',x:24,y:192,width:16,height:16,behavior:{type:'stationary-guard-placeholder'}};
+  player.x=24;player.y=150;player.vy=4;level.objects.push(enemy);
+  for(let frame=1;frame<12&&!enemy.defeated;frame++)stepWorld(player,level,new Set(),frame);
+  assert.equal(enemy.defeated,true);
+  assert.equal(player.health,3);
+  assert.ok(player.vy<0,'Oskar should bounce back up after the stomp');
+});
+
+test('Oskar can throw a limited blue flame that defeats an enemy',()=>{
+  const level=makeLevel(),player=makePlayer(level),enemy={type:'enemy',enemyType:'ant',x:56,y:92,width:16,height:16,behavior:{type:'stationary-guard-placeholder',damage:false}};
+  player.x=24;player.y=80;player.onGround=false;level.objects.push(enemy);
+  assert.equal(player.blueFlameAmmo,10);
+  assert.equal(castBlueFlame(player),true);
+  assert.equal(player.blueFlameAmmo,9);
+  assert.equal(castBlueFlame(player),false,'the throw cooldown should prevent a second immediate shot');
+  for(let frame=1;frame<20;frame++)stepWorld(player,level,new Set(),frame);
+  assert.equal(enemy.defeated,true);
+  assert.equal(player.projectiles.length,0);
 });
 
 test('giant beetle waits for its four-block detection radius',()=>{
