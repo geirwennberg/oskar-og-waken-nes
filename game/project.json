@@ -1,0 +1,7 @@
+{
+  "name": "Oskar og Waken NES",
+  "schemaVersion": 1,
+  "language": "nb",
+  "levels": ["levels/forest-test.json"],
+  "status": "prototype-scaffold"
+}

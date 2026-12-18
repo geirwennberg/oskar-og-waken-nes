@@ -1,0 +1,15 @@
+{
+  "id": "forest-test",
+  "title": "Tilbuttskogen – fysikktest",
+  "provisional": true,
+  "width": 64,
+  "height": 15,
+  "spawn": {"x": 24, "y": 160},
+  "tiles": [],
+  "objects": [
+    {"type": "platform", "x": 0, "y": 208, "width": 512, "height": 32},
+    {"type": "metal", "x": 192, "y": 176}
+  ],
+  "physics": {"walkSpeed": 1.25, "runSpeed": 2.25, "gravity": 0.18, "jumpVelocity": -4.2},
+  "notes": "Starter data for editor integration. Values and layout are temporary."
+}
