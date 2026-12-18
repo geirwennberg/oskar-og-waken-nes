@@ -209,8 +209,13 @@ function drawObject(ctx, state, object, index) {
 }
 
 function drawPixelHeart(ctx, x, y, active) {
-  ctx.fillStyle = active ? '#f04f57' : '#604544';
-  for (const [row, pattern] of ['11011', '11111', '01110', '00100'].entries()) {
+  const rows = ['11011', '11111', '01110', '00100'];
+  ctx.fillStyle = 'rgba(8,16,12,.8)';
+  for (const [row, pattern] of rows.entries()) {
+    for (let col = 0; col < pattern.length; col++) if (pattern[col] === '1') ctx.fillRect(x + col * 2 + 1, y + row * 2 + 1, 2, 2);
+  }
+  ctx.fillStyle = active ? '#f04f57' : '#725457';
+  for (const [row, pattern] of rows.entries()) {
     for (let col = 0; col < pattern.length; col++) if (pattern[col] === '1') ctx.fillRect(x + col * 2, y + row * 2, 2, 2);
   }
 }
@@ -237,11 +242,14 @@ function drawCustomElement(ctx, object, x, y, width, height) {
 
 function drawHud(ctx, state) {
   const { player } = state;
-  ctx.fillStyle = 'rgba(18,33,26,.82)'; ctx.fillRect(4, 4, 170, 28);
-  ctx.fillStyle = '#f6f1d9'; ctx.font = '8px monospace'; ctx.fillText(`LIV ${player.lives}`, 9, 14);
-  for (let i = 0; i < 3; i++) drawPixelHeart(ctx, 49 + i * 13, 7, i < player.health);
-  ctx.fillStyle = '#e4c464'; ctx.fillRect(98, 8, Math.min(60, player.flightEnergy / 5), 4);
-  ctx.strokeStyle = '#e4c464'; ctx.strokeRect(97.5, 7.5, 61, 5);
+  ctx.save();
+  ctx.font = '7px monospace'; ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(8,16,12,.9)'; ctx.fillStyle = '#f6f1d9';
+  ctx.strokeText(`LIV ${player.lives}`, 6, 14); ctx.fillText(`LIV ${player.lives}`, 6, 14);
+  for (let i = 0; i < 3; i++) drawPixelHeart(ctx, 36 + i * 12, 6, i < player.health);
+  ctx.fillStyle = 'rgba(8,16,12,.8)'; ctx.fillRect(82, 8, 46, 5);
+  ctx.fillStyle = '#e4c464'; ctx.fillRect(83, 9, Math.min(44, player.flightEnergy / (300 / 44)), 3);
+  ctx.strokeStyle = 'rgba(8,16,12,.9)'; ctx.lineWidth = 1; ctx.strokeRect(82.5, 8.5, 45, 4);
+  ctx.restore();
   if (player.gameOver) {
     ctx.fillStyle = 'rgba(15,24,19,.84)'; ctx.fillRect(27, 93, 202, 45);
     ctx.fillStyle = '#fff2c8'; ctx.font = 'bold 14px monospace'; ctx.fillText('SLUTT PÅ LIV', 73, 113);

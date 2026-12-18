@@ -5,7 +5,7 @@ import { PLAYER_W, PLAYER_H } from '../editor/playtest.js';
 
 test('playtest renderer accepts the player size exported by the physics module', () => {
   const ctx = {
-    fillRect() {}, fillText() {}, strokeRect() {}, save() {}, restore() {}, translate() {}, scale() {}, rotate() {},
+    fillRect() {}, fillText() {}, strokeText() {}, strokeRect() {}, save() {}, restore() {}, translate() {}, scale() {}, rotate() {},
     beginPath() {}, moveTo() {}, lineTo() {}, stroke() {}, drawImage() {},
   };
   const level = { width: 32, height: 15, tiles: Array(32 * 15).fill(0), objects: [], background: { preset: 'forest' } };
@@ -18,7 +18,7 @@ test('playtest renderer accepts the player size exported by the physics module',
 
 test('player camera rendering snaps Oskar to screen-relative pixels', () => {
   const destinations=[];
-  const ctx={fillRect(){},fillText(){},strokeRect(){},save(){},restore(){},translate(){},scale(){},rotate(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},drawImage(...args){destinations.push(args)}};
+  const ctx={fillRect(){},fillText(){},strokeText(){},strokeRect(){},save(){},restore(){},translate(){},scale(){},rotate(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},drawImage(...args){destinations.push(args)}};
   const level={width:32,height:15,tiles:Array(32*15).fill(0),objects:[],spawn:{x:24,y:176},background:{preset:'forest'}};
   const player={x:196.4,y:176,vx:1,vy:0,onGround:true,face:1,animTicks:10,lives:3,health:3,flightEnergy:0,metal:0};
   const oskarImage={complete:true,naturalWidth:96,naturalHeight:32};
@@ -27,4 +27,15 @@ test('player camera rendering snaps Oskar to screen-relative pixels', () => {
   assert.ok(draw);
   assert.equal(draw[5],96);
   assert.equal(draw[6],176);
+});
+
+test('playtest HUD shows subtle lives and hearts in the upper-left without a dark panel', () => {
+  const fills=[];
+  const texts=[];
+  const ctx={fillRect(...args){fills.push(args)},fillText(...args){texts.push(args)},strokeText(){},strokeRect(){},save(){},restore(){},translate(){},scale(){},rotate(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},drawImage(){}};
+  const level={width:32,height:15,tiles:Array(32*15).fill(0),objects:[],spawn:{x:24,y:176},background:{preset:'forest'}};
+  const player={x:24,y:176,vx:0,vy:0,onGround:true,face:1,animTicks:0,lives:3,health:2,flightEnergy:150,metal:0};
+  drawScene({ctx,canvas:{width:256,height:240},level,playing:true,cameraX:0,player,visible:{background:false,terrain:false,objects:false},getCharacter:()=>null,getTreeModule:()=>null,getSprite:()=>({})});
+  assert.ok(texts.some(([text,x,y])=>text==='LIV 3'&&x===6&&y===14));
+  assert.equal(fills.some(([x,y,width,height])=>x===4&&y===4&&width===170&&height===28),false);
 });
