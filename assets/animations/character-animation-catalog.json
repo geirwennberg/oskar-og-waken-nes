@@ -122,13 +122,13 @@
           "id": "walk",
           "name": "Gå",
           "when": "onGround && speed > 0",
-          "source": "walk cycle"
+          "source": "six-frame walking cycle extracted from the supplied sprite sheet"
         },
         {
           "id": "run",
           "name": "Løpe",
           "when": "onGround && run input",
-          "source": "run cycle placeholder until shown on sheet"
+          "source": "six-frame walking cycle extracted from the supplied sprite sheet"
         },
         {
           "id": "jump",
@@ -169,12 +169,13 @@
       ],
       "spriteAsset": "assets/characters/nes/ingrid_16x26.png",
       "preview": {
-        "frameCount": 4,
+        "frameCount": 6,
         "animatedStates": [
-          "walk"
+          "walk",
+          "run"
         ],
         "trimTransparent": false,
-        "status": "provisional-cycle",
+        "status": "reference-extracted-first-pass",
         "sourceAsset": "assets/characters/ingrid_provisional_walk_16x26.png",
         "sourceTrimTransparent": false
       }
@@ -200,13 +201,13 @@
           "id": "ground-walk",
           "name": "Gå på bakken",
           "when": "onGround && speed == 0",
-          "source": "ground walk cycle"
+          "source": "five-frame walking cycle extracted from the supplied sprite sheet"
         },
         {
           "id": "ground-run",
           "name": "Løpe",
           "when": "onGround && run input",
-          "source": "faster ground cycle"
+          "source": "five-frame walking cycle extracted from the supplied sprite sheet"
         },
         {
           "id": "takeoff",
@@ -218,13 +219,13 @@
           "id": "flap",
           "name": "Vingeslag",
           "when": "flightMode == flap",
-          "source": "wingbeat cycle"
+          "source": "four-frame flight poses extracted from the supplied design sheet"
         },
         {
           "id": "glide",
           "name": "Sveve / glid",
           "when": "flightMode == glide",
-          "source": "glide cycle"
+          "source": "four-frame flight poses extracted from the supplied design sheet"
         },
         {
           "id": "land",
@@ -253,14 +254,35 @@
       ],
       "spriteAsset": "assets/characters/nes/waken_32x32.png",
       "preview": {
-        "frameCount": 4,
+        "frameCount": 9,
         "animatedStates": [
-          "flap"
+          "ground-walk",
+          "ground-run",
+          "flap",
+          "glide"
         ],
         "trimTransparent": false,
-        "status": "provisional-cycle",
-        "sourceAsset": "assets/characters/waken_provisional_flight_32x32.png",
-        "sourceTrimTransparent": false
+        "status": "reference-extracted-first-pass",
+        "sourceAsset": "assets/characters/waken_provisional_walk_32x32.png",
+        "sourceTrimTransparent": false,
+        "stateFrameRanges": {
+          "ground-walk": {
+            "start": 0,
+            "count": 5
+          },
+          "ground-run": {
+            "start": 0,
+            "count": 5
+          },
+          "flap": {
+            "start": 5,
+            "count": 4
+          },
+          "glide": {
+            "start": 5,
+            "count": 4
+          }
+        }
       }
     },
     {

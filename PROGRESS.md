@@ -1,5 +1,12 @@
 # Progress
 
+## 2026-12-18 character design review
+- Replaced Ingrid's four-frame abstract placeholder with six poses cropped from her supplied walk strip. The game frame remains 16×26 so she keeps the user's requested smaller scale.
+- Replaced Waken's geometric dragon placeholder with five sheet-based ground poses and four dedicated flight poses. Editor previews and placed characters use separate state frame ranges for walking and flying.
+- Checked the remaining supplied sprites at enlarged nearest-neighbor scale. Meiken and Beiken retain their reviewed strips. Mjaufi, Eikor, Hubert, and Rotkongen keep readable defining features. Oskar's separate side-profile strip remains the current draft. Enemy artwork remains provisional.
+- Added a reproducible extractor that reads cropped reference strips without including the source design sheets' reference photos.
+- `make test` passes 39 Node tests and 7 Python tests. Pixel-art palette and edge cleanup remain open, so these are closer reference-based drafts rather than approved final art.
+
 ## 2026-12-18 enemy animation pass
 - Replaced oversized enemy-sheet crops with three-pose sprite strips drawn from the user's forest-enemy reference sheet.
 - Each frame matches the catalog gameplay size and uses a small per-enemy palette. Browser movement states now cycle through the poses.

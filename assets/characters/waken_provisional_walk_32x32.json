@@ -1,0 +1,109 @@
+{
+  "status": "provisional-reference-extraction",
+  "sourceAssets": [
+    "assets/characters/source/waken-walk-reference.png",
+    "assets/characters/source/waken-flight-reference.png"
+  ],
+  "frameSize": [
+    32,
+    32
+  ],
+  "sheetSize": [
+    288,
+    32
+  ],
+  "sourceFrameCount": 9,
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "durationFrames": 6
+    },
+    {
+      "index": 1,
+      "x": 32,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "durationFrames": 6
+    },
+    {
+      "index": 2,
+      "x": 64,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "durationFrames": 6
+    },
+    {
+      "index": 3,
+      "x": 96,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "durationFrames": 6
+    },
+    {
+      "index": 4,
+      "x": 128,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "durationFrames": 6
+    },
+    {
+      "index": 5,
+      "x": 160,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "durationFrames": 6
+    },
+    {
+      "index": 6,
+      "x": 192,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "durationFrames": 6
+    },
+    {
+      "index": 7,
+      "x": 224,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "durationFrames": 6
+    },
+    {
+      "index": 8,
+      "x": 256,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "durationFrames": 6
+    }
+  ],
+  "stateFrameRanges": {
+    "ground-walk": {
+      "start": 0,
+      "count": 5
+    },
+    "ground-run": {
+      "start": 0,
+      "count": 5
+    },
+    "flap": {
+      "start": 5,
+      "count": 4
+    },
+    "glide": {
+      "start": 5,
+      "count": 4
+    }
+  },
+  "designBasis": "Sprites extracted from the user-provided character design sheet. NES-size reduction and palette cleanup remain provisional."
+}

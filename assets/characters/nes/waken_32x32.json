@@ -1,18 +1,21 @@
 {
   "id": "waken",
   "status": "provisional-source-frames",
-  "sourceAsset": "assets/characters/waken_provisional_flight_32x32.png",
-  "sourceFrameCount": 4,
+  "sourceAsset": "assets/characters/waken_provisional_walk_32x32.png",
+  "sourceFrameCount": 9,
   "frameSize": [
     32,
     32
   ],
   "sheetSize": [
-    128,
+    288,
     32
   ],
   "animations": [
-    "flap"
+    "ground-walk",
+    "ground-run",
+    "flap",
+    "glide"
   ],
   "frameDuration": 6,
   "colorLimit": "RGBA source retained; NES palette conversion is a separate build step"

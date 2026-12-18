@@ -8,12 +8,16 @@ The playtest currently draws `assets/characters/oskar_provisional_walk_16x32.png
 
 `assets/characters/concepts/oskar-profile-walk-16x32.png` is the current playtest draft. It follows the requested side profile and aligns each walk frame to a shared baseline. Leftward movement mirrors the right-facing strip. The generated source was reduced to the 16×32 target, so pixel-level cleanup is still needed. A separate front-facing study is preserved as `oskar-redesign-draft-v1-16x32.png` and is not used for side-scrolling movement.
 
-## Characters with supplied sheets
+## Character art review
 
-- **Ingrid** has a provisional 16×26 cycle in the editor. It uses the blonde and pink palette, though the face, hair shape, dress outline, and leg poses are much too generic. It needs the same redesign pass as Oskar, preserving the requested smaller stature.
-- **Waken** has a provisional 32×32 flight strip. It reads as a blue dragon at a glance, but the horns, cream belly, eye and snout, lilac wing membrane, and characteristic silhouette are too indistinct. Redraw against the supplied turnaround and flight poses.
-- **Meiken, Beiken, Mjaufi, Eikor, Hubert, and Rotkongen** have larger concept strips in `assets/characters/concepts`. These retain important reference colors and identifying details. Most of the frames repeat or change only slightly, so they are useful concept/reference images but not complete animation cycles. Extract and redraw distinct frames from the corresponding supplied sheets for each state.
-- **Forest enemies** now have three small key poses per design, cropped into frame-sized strips for the browser playtest. The palette and silhouette are recognizable at game scale, though the crops still need manual cleanup and visual review.
+The latest review is based on the supplied character sheets and enlarged nearest-neighbor previews of the actual editor sprites.
+
+- **Ingrid** previously used an abstract hand-drawn placeholder that lost her face and clothing details. Her editor sprite now uses six poses from the supplied walk strip. The blonde hair and pink clip, side-facing eye and nose, ponytail, pink dress with pale trim, and pink shoes are visible at 16×26 pixels. The shorter frame keeps her roughly 20% smaller than Oskar. This is a reference extraction pass and still needs hand cleanup for a final NES palette.
+- **Waken** previously used a geometric dragon placeholder. His 32×32 editor sprite now uses five ground poses and four separate flight poses from the supplied sheet. The blue profile, tan horns, pale belly, eye, snout, and lilac wings are visible. The editor and playtest select the matching ground or flight range. The extracted frames still need manual palette and edge cleanup.
+- **Meiken and Beiken** retain their supplied concept strips. Their colors, faces, wings, and defining silhouettes read clearly at gameplay size, matching the user's review.
+- **Oskar** uses the separate side-profile walk redesign in `assets/characters/concepts/oskar-profile-walk-16x32.png`. The orange hair, blue shirt, gray trousers, green shoes, and movement-facing profile read at the target size. His sheet remains a draft pending the user's visual approval.
+- **Mjaufi, Eikor, Hubert, and Rotkongen** retain their reference-based concept sprites. Their distinctive cat markings and collar, tree-face and canopy, frog and red scarf, and branch crown and root silhouette remain visible. Their animation sheets have repeated or lightly varying poses, so they still need state-specific frame cleanup before production use.
+- **Forest enemies** use three first-pass key poses per design. Their broad shapes and colors are readable at game scale. Each remains provisional and should receive an individual pixel cleanup pass.
 
 The side-view sprite and measured baseline address the floating appearance in the earlier playtest. The airborne pose still reuses walk-cycle frames and needs a dedicated drawn jump set.
 
@@ -29,4 +33,4 @@ The forest playtest now uses a hand-authored repeating grass, dirt, and branch t
 4. Reuse the reference poses to make situation-specific animations, with mirrored left-facing movement where the design allows it.
 5. Only then point gameplay and editor previews at the approved sprite sheets.
 
-Generated concepts are useful as visual drafts, but final small sprites need manual pixel cleanup to match the supplied art closely.
+Reference-sheet extractions make a much closer starting point than abstract geometric stand-ins. The new Waken frame-range support also lets one sprite sheet keep different walk and flight poses. Final sprites still need hand cleanup at native resolution and testing over the actual forest backgrounds.

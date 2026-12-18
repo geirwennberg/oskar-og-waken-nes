@@ -1,17 +1,17 @@
 {
-  "status": "provisional",
+  "status": "provisional-reference-extraction",
+  "sourceAssets": [
+    "assets/characters/source/ingrid-walk-reference.png"
+  ],
   "frameSize": [
     16,
     26
   ],
-  "visibleTarget": [
-    13,
-    26
-  ],
   "sheetSize": [
-    64,
+    96,
     26
   ],
+  "sourceFrameCount": 6,
   "frames": [
     {
       "index": 0,
@@ -44,7 +44,33 @@
       "width": 16,
       "height": 26,
       "durationFrames": 6
+    },
+    {
+      "index": 4,
+      "x": 64,
+      "y": 0,
+      "width": 16,
+      "height": 26,
+      "durationFrames": 6
+    },
+    {
+      "index": 5,
+      "x": 80,
+      "y": 0,
+      "width": 16,
+      "height": 26,
+      "durationFrames": 6
     }
   ],
-  "designBasis": "User-provided Ingrid design sheet in this conversation. Blond hair with clips, pink princess-inspired dress, and pink shoes. User-selected target is about 20% shorter and narrower than Oskar 16x32. Temporary generated pixel art; unapproved."
+  "stateFrameRanges": {
+    "walk": {
+      "start": 0,
+      "count": 6
+    },
+    "run": {
+      "start": 0,
+      "count": 6
+    }
+  },
+  "designBasis": "Sprites extracted from the user-provided character design sheet. NES-size reduction and palette cleanup remain provisional."
 }

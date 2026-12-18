@@ -39,6 +39,31 @@ test('forest enemies use three NES-size animation key poses from the supplied sh
   await readFile(new URL('../assets/characters/source/forest-enemy-reference-panels.png', import.meta.url));
 });
 
+test('Ingrid and Waken use reference-sheet frames and Waken has separate walk and flight loops', async () => {
+  const byId = Object.fromEntries(catalog.characters.map(character => [character.id, character]));
+  for (const [id, frameCount, size, source] of [
+    ['ingrid', 6, [16, 26], 'assets/characters/source/ingrid-walk-reference.png'],
+    ['waken', 9, [32, 32], 'assets/characters/source/waken-walk-reference.png'],
+  ]) {
+    const character = byId[id];
+    assert.equal(character.preview.frameCount, frameCount, `${id} frame count`);
+    assert.equal(character.frame[0], size[0]);
+    assert.equal(character.frame[1], size[1]);
+    await readFile(new URL(`../${source}`, import.meta.url));
+    const png = await readFile(new URL(`../${character.spriteAsset}`, import.meta.url));
+    assert.equal(png.readUInt32BE(16), size[0] * frameCount, `${id} strip width`);
+    assert.equal(png.readUInt32BE(20), size[1], `${id} frame height`);
+  }
+  assert.deepEqual(byId.waken.preview.stateFrameRanges['ground-walk'], { start: 0, count: 5 });
+  assert.deepEqual(byId.waken.preview.stateFrameRanges.flap, { start: 5, count: 4 });
+  await readFile(new URL('../assets/characters/source/waken-flight-reference.png', import.meta.url));
+  assert.match(byId.waken.animations.find(animation => animation.id === 'flap').source, /flight poses extracted/);
+  const app = await readFile(new URL('../editor/app.js', import.meta.url), 'utf8');
+  const renderer = await readFile(new URL('../editor/renderer.js', import.meta.url), 'utf8');
+  assert.match(app, /stateFrameRanges/);
+  assert.match(renderer, /stateFrameRanges/);
+});
+
 test('all catalog entries have valid frame targets and contextual animation states', () => {
   const ids = new Set();
   for (const character of catalog.characters) {

@@ -102,10 +102,13 @@ function drawTerrain(ctx, state) {
 
 function drawSprite(ctx, image, object, x, y, width, height) {
   if (!image.complete || !image.naturalWidth) return false;
-  const frames = Math.max(1, Number(image.frameCount) || 1);
+  const totalFrames = Math.max(1, Number(image.frameCount) || 1);
+  const range = image.stateFrameRanges?.[object.animationState];
+  const start = Math.max(0, Math.min(totalFrames - 1, Number(range?.start) || 0));
+  const frames = range ? Math.max(1, Math.min(totalFrames - start, Number(range.count) || 1)) : totalFrames;
   const animated = image.animatedStates?.includes(object.animationState);
-  const frame = animated ? Math.floor((object.animTicks ?? object.timer ?? 0) / 9) % frames : 0;
-  const sourceWidth = image.naturalWidth / frames;
+  const frame = start + (animated ? Math.floor((object.animTicks ?? object.timer ?? 0) / 9) % frames : 0);
+  const sourceWidth = image.naturalWidth / totalFrames;
   ctx.save();
   if ((object.face ?? object.direction ?? 1) < 0) {
     ctx.translate(x + width, y);

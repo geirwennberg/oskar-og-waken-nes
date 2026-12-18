@@ -26,3 +26,10 @@
 - Extracted three distinct key poses for each of the ten forest enemies from the supplied enemy design sheet.
 - Built frame-sized strips using limited palettes and wired movement loops into the browser playtest and character preview.
 - Kept the art provisional pending hand cleanup and review at native size.
+
+## 2026-12-18 · Character sheet review
+- Replaced Ingrid's blocky placeholder with a six-pose, 16×26 cycle extracted from her supplied walk strip.
+- Replaced Waken's geometric placeholder with five ground poses and four separate flight poses from his supplied design sheet.
+- Added state-specific frame ranges so the editor preview and playtest choose Waken's flight frames for flap and glide.
+- Reviewed Oskar, Meiken, Beiken, Mjaufi, Eikor, Hubert, Rotkongen, and the forest-enemy drafts. Kept their current art and documented what still needs cleanup.
+- Kept Ingrid and Waken provisional because NES palette and pixel-edge cleanup remain.

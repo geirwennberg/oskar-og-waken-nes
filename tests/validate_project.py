@@ -18,7 +18,7 @@ sprite_png = (root / "assets/characters/placeholder_characters.png").read_bytes(
 assert sprite_png[:8] == b"\x89PNG\r\n\x1a\n"
 assert struct.unpack(">II", sprite_png[16:24]) == tuple(sprite_map["sheetSize"])
 assert len(sprite_map["characters"]) == 8
-for path, size in [("oskar_provisional_walk_16x32.png", (96, 32)), ("ingrid_provisional_walk_16x26.png", (64, 26))]:
+for path, size in [("oskar_provisional_walk_16x32.png", (96, 32)), ("ingrid_provisional_walk_16x26.png", (96, 26)), ("waken_provisional_walk_32x32.png", (288, 32))]:
     image = (root / "assets/characters" / path).read_bytes()
     assert image[:8] == b"\x89PNG\r\n\x1a\n"
     assert struct.unpack(">II", image[16:24]) == size, path
