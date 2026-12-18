@@ -37,3 +37,14 @@ Install or provide a usable cc65 toolchain, build and inspect the ROM, then impl
 - Automated data and playtest tests pass. The interactive browser editor still could not be served or manually verified in the restricted sandbox.
 - Local searches across common install paths and the workspace did not find cc65/ca65/ld65 or a NES emulator. No authenticated GitHub CLI is installed. No external content was published.
 - Character reference images remain absent, so milestone 4 final art is pending. Temporary graphics stay clearly provisional.
+
+## Character bank and hollow-tree editor update
+- Added a catalog-driven character and enemy bank. The user-supplied sheets define contextual animation states for Oskar, Ingrid, Waken, Meiken, Beiken, Mjaufi, Eikor, Hubert, and Rotkongen. Additional enemies and bosses are explicitly provisional.
+- Added editor controls to place any catalog entry in a world and assign a contextual state. The canvas currently shows labeled placeholder markers. Character art previews and intuitive profile editors cover dimensions, palette, role, animation states and behavior variables. Runtime animation playback and NES sprite conversion remain future engine work.
+- Added a modular hollow-tree kit for exterior/interior transitions, bark walls, one-way branch ledges, roots, vines, canopy, portals, lights, and hazards. The editor can place and resize these modules and save their collision/layer metadata.
+- Added the ten enemies in the supplied forest sheet. Their behavior, attacks, speed, health, and difficulty remain deliberately open for later playtesting as requested.
+- Generated and saved provisional concept images for the hollow tree and enemy lineup. These images are design proposals, not NES-ready assets.
+- `make test` passes project validation, character/tree catalog checks, and seven playtest physics checks. Browser interaction was not manually tested in this sandbox.
+
+- Recorded the newly described enemy behaviors as defaults: spider drop, wasp erratic pursuit, beetle charge at an editable five-block radius, harmless pushing butterfly, rhythm-hopping grasshopper, wall/pit patrol ants, obstacle-hopping centipede (up to one block), and larva that falls into holes. The editor exposes per-character labeled controls for profile and behavior variables, plus animation-state rows and an art preview, and exports/imports the full catalog. New characters can be created in the same panel. Matching enemy instances in the open level receive saved profile defaults. Behavior runtime is still pending.
+- Added a provisional Beiken concept strip derived from his supplied character sheet.

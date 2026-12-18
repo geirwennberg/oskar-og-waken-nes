@@ -24,3 +24,11 @@ Levels are JSON documents listed in `levels/index.json`. Each level has independ
 - Background presets are colored preview fields with simple module tiles. Final parallax artwork is not implemented.
 - Prefab construction, tile palette customization, terrain auto-tiling, multi-select, clipboard, and layer ordering remain future work.
 - The playtest is separate from a compiled ROM and is not the integrated emulator.
+
+## Figur- og fiendebank
+
+The editor loads `assets/animations/character-animation-catalog.json` and offers all entries for placement in any world. Placed actors store a character or enemy ID and a selected contextual animation state. Characters can be placed in a level even when they are story NPCs or non-playable allies. Each profile has an intuitive editor for its name, role, category, sprite path, frame size, palette, animation states and contextual triggers, and typed behavior variables. New characters and states can be added. Edits persist in local storage and the complete catalog can be imported/exported as JSON.
+
+## Hult klatretre
+
+The editor loads `assets/worlds/climbable-tree.json` as a modular kit. Components include hollow entrances, interior bark walls, branch ledges, root steps, vines, canopy, root floor, windows, lanterns, webs, and mushrooms. A placed component stores dimensions, visual layer, and a provisional collision type. Tree exterior, interior, and withered themes are available as background presets. Exterior/interior transitions are represented in the kit data. Climbing and portal behavior will be implemented and tuned later.

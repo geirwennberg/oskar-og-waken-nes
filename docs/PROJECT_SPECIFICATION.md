@@ -535,21 +535,11 @@ Han får tilbake livskraften når diamanten gjenopprettes.
 
 ## Hubert
 
-En vennlig kjempefrosk fra Tilbuttskogen-historiene.
-
-Kan brukes som forhekset boss.
-
-Endelig rolle og utseende skal kontrolleres mot tidligere illustrasjoner.
+En vennlig kjempefrosk fra Tilbuttskogen-historiene, forhekset til boss og frigjort etter kampen. Designarket viser en grønn frosk med lys buk, mørke prikker, rødt skjerf og 48 × 48 piksler målramme. Angrepene omfatter tunge med lang rekkevidde og hoppstøt. Etter seieren brytes forbannelsen og Hubert blir vennlig. Den leverte illustrasjonen er designreferanse. Endelig pikselgrafikk er fortsatt foreløpig.
 
 ## Rotkongen
 
-En karakter fra tidligere Tilbuttskogen-historier.
-
-Kan brukes som forhekset boss.
-
-Visuelt uttrykk basert på røtter, treverk og tidligere karakterreferanser.
-
-Endelig design er foreløpig.
+En forhekset rot- og trekongeskikkelse fra Tilbuttskogen. Designarket viser en bred, rotaktig kropp, trekron-antlers, grønne blader, ravfargede øyne og angrep med røtter og trefliser. Målstørrelsen er 48 × 48 piksler. Tilstander omfatter idle, rotslag, røtter fra bakken, prosjektil, skade, fase to og forbannelse som brytes. Den leverte illustrasjonen er designreferanse. Endelig pikselgrafikk er fortsatt foreløpig.
 
 ## Den onde trollmannen
 

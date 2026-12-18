@@ -4,7 +4,7 @@ An original NES platform adventure and browser-based development studio. The ful
 
 ## Browser editor prototype
 
-The editor opens the ten campaign proposals from [`levels/index.json`](levels/index.json). It supports lengthening and shortening a level, background presets and decoration tiles, terrain/platform painting, enemies, chests, checkpoints, boss areas, tree entrances/exits, character-switch points, object selection and movement, layer visibility/locking, undo, local autosave, JSON import/export, and browser movement playtest. Local saves use this browser's local storage. Export user-authored levels to retain portable files.
+The editor opens the ten campaign proposals from [`levels/index.json`](levels/index.json). It supports lengthening and shortening a level, background presets, terrain/platform painting, enemies, chests, checkpoints, boss areas, tree entrances/exits, character-switch points, and a catalog-driven bank for characters, enemies, and modular hollow-tree components. Placed characters can be assigned contextual animation states. It also supports object selection and movement, layer visibility/locking, undo, local autosave, JSON import/export, and browser movement playtest. Local saves use this browser's local storage. Export user-authored levels to retain portable files.
 
 Open `editor/index.html` from a local static web server or a published copy. The editor loads level JSON and sprite images with fetch/module requests, so browser `file://` access may be restricted. The browser playtest is a tuning aid and is not the integrated NES emulator required for completion.
 

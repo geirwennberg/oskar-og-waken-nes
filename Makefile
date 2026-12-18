@@ -19,4 +19,4 @@ clean:
 
 test:
 	python3 tests/validate_project.py
-	node --test tests/playtest.test.js
+	node --test tests/*.test.js

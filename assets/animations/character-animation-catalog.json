@@ -1,0 +1,1573 @@
+{
+  "version": 1,
+  "status": "provisional-animation-map",
+  "sourcePolicy": "User character sheets define available poses and contextual animation states. Missing designs remain editable placeholders and are not approved character art.",
+  "characters": [
+    {
+      "id": "oskar",
+      "name": "Oskar",
+      "category": "playable",
+      "role": "Hovedperson",
+      "frame": [
+        16,
+        32
+      ],
+      "status": "reference-provided; sprite provisional",
+      "palette": [
+        "sandy brown",
+        "blue",
+        "grey",
+        "green",
+        "white"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Stå / puste",
+          "when": "onGround && speed == 0",
+          "source": "idle or standing keyframes"
+        },
+        {
+          "id": "walk",
+          "name": "Gå",
+          "when": "onGround && 0 < abs(speed) < runThreshold",
+          "source": "walk cycle"
+        },
+        {
+          "id": "run",
+          "name": "Løpe",
+          "when": "onGround && abs(speed) >= runThreshold",
+          "source": "run cycle"
+        },
+        {
+          "id": "jump-rise",
+          "name": "Hopp opp",
+          "when": "!onGround && verticalSpeed < 0",
+          "source": "jump takeoff / rising frames"
+        },
+        {
+          "id": "fall",
+          "name": "Falle",
+          "when": "!onGround && verticalSpeed >= 0",
+          "source": "airborne / falling pose"
+        },
+        {
+          "id": "hurt",
+          "name": "Skadet",
+          "when": "hurtTimer > 0",
+          "source": "hit frames"
+        },
+        {
+          "id": "throw-flame",
+          "name": "Kaste blå flammekule",
+          "when": "attack == blue-flame",
+          "source": "throw sequence"
+        },
+        {
+          "id": "collect",
+          "name": "Samle metall eller objekt",
+          "when": "interaction == collect",
+          "source": "collect keyframes"
+        },
+        {
+          "id": "open-chest",
+          "name": "Åpne kiste",
+          "when": "interaction == open-chest",
+          "source": "chest interaction frames"
+        },
+        {
+          "id": "unlock",
+          "name": "Bruke nøkkel",
+          "when": "interaction == unlock",
+          "source": "key and lock frames"
+        }
+      ],
+      "spriteAsset": "assets/characters/oskar_provisional_walk_16x32.png"
+    },
+    {
+      "id": "ingrid",
+      "name": "Ingrid",
+      "category": "playable-helper",
+      "role": "Spillbar hjelper",
+      "frame": [
+        16,
+        26
+      ],
+      "status": "reference-provided; size adjusted per user; sprite provisional",
+      "palette": [
+        "blonde",
+        "pink",
+        "cream",
+        "red"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Stå / puste",
+          "when": "onGround && speed == 0",
+          "source": "idle pose inferred from front view"
+        },
+        {
+          "id": "walk",
+          "name": "Gå",
+          "when": "onGround && speed > 0",
+          "source": "walk cycle"
+        },
+        {
+          "id": "run",
+          "name": "Løpe",
+          "when": "onGround && run input",
+          "source": "run cycle placeholder until shown on sheet"
+        },
+        {
+          "id": "jump",
+          "name": "Hoppe og lande",
+          "when": "jumping or landing",
+          "source": "jump and landing poses"
+        },
+        {
+          "id": "crouch",
+          "name": "Huke seg / smyge",
+          "when": "crouch input",
+          "source": "crouch keyframes"
+        },
+        {
+          "id": "interact",
+          "name": "Aktivere mekanisme",
+          "when": "near mechanism && interact",
+          "source": "interaction poses"
+        },
+        {
+          "id": "rescue-task",
+          "name": "Passere trang passasje",
+          "when": "special route task",
+          "source": "crawl-through passage sequence"
+        },
+        {
+          "id": "collect",
+          "name": "Samle objekt",
+          "when": "interaction == collect",
+          "source": "collect poses"
+        },
+        {
+          "id": "get-key",
+          "name": "Hente nøkkel",
+          "when": "interaction == key",
+          "source": "key pickup frames"
+        }
+      ],
+      "spriteAsset": "assets/characters/ingrid_provisional_walk_16x26.png"
+    },
+    {
+      "id": "waken",
+      "name": "Waken",
+      "category": "playable-helper",
+      "role": "Flygehjelp og alliert",
+      "frame": [
+        32,
+        32
+      ],
+      "status": "reference-provided; sprite provisional",
+      "palette": [
+        "blue",
+        "cream",
+        "tan",
+        "lilac"
+      ],
+      "animations": [
+        {
+          "id": "ground-walk",
+          "name": "Gå på bakken",
+          "when": "onGround && speed == 0",
+          "source": "ground walk cycle"
+        },
+        {
+          "id": "ground-run",
+          "name": "Løpe",
+          "when": "onGround && run input",
+          "source": "faster ground cycle"
+        },
+        {
+          "id": "takeoff",
+          "name": "Takeoff",
+          "when": "flight starts",
+          "source": "takeoff sequence"
+        },
+        {
+          "id": "flap",
+          "name": "Vingeslag",
+          "when": "flightMode == flap",
+          "source": "wingbeat cycle"
+        },
+        {
+          "id": "glide",
+          "name": "Sveve / glid",
+          "when": "flightMode == glide",
+          "source": "glide cycle"
+        },
+        {
+          "id": "land",
+          "name": "Lande",
+          "when": "flight ends && onGround",
+          "source": "landing poses"
+        },
+        {
+          "id": "rest",
+          "name": "Sliten / hvile",
+          "when": "flightEnergy == 0",
+          "source": "tired and rest sequence"
+        },
+        {
+          "id": "blue-flame",
+          "name": "Blå flamme",
+          "when": "attack == blue-flame",
+          "source": "fireball sequence"
+        },
+        {
+          "id": "carry-oskar",
+          "name": "Bære Oskar",
+          "when": "carryMode == oskar",
+          "source": "carry animation"
+        }
+      ],
+      "spriteAsset": "assets/characters/waken_provisional_flight_32x32.png"
+    },
+    {
+      "id": "meiken",
+      "name": "Meiken",
+      "category": "ally",
+      "role": "Grønn drage og magisk alliert",
+      "frame": [
+        32,
+        32
+      ],
+      "status": "reference-provided; sprite provisional",
+      "palette": [
+        "green",
+        "cream",
+        "tan",
+        "light blue",
+        "black"
+      ],
+      "animations": [
+        {
+          "id": "ground-walk",
+          "name": "Gå",
+          "when": "onGround && speed == 0",
+          "source": "ground walk cycle"
+        },
+        {
+          "id": "run",
+          "name": "Løpe",
+          "when": "onGround && run input",
+          "source": "run cycle"
+        },
+        {
+          "id": "flap",
+          "name": "Vingeslag",
+          "when": "flightMode == flap",
+          "source": "wingbeat cycle"
+        },
+        {
+          "id": "glide",
+          "name": "Sveve",
+          "when": "flightMode == glide",
+          "source": "glide cycle"
+        },
+        {
+          "id": "land",
+          "name": "Lande",
+          "when": "flight ends && onGround",
+          "source": "landing poses"
+        },
+        {
+          "id": "react",
+          "name": "Reagere / uttrykk",
+          "when": "dialog or event",
+          "source": "surprise and smile frames"
+        },
+        {
+          "id": "green-flame",
+          "name": "Grønn flamme",
+          "when": "attack == green-flame",
+          "source": "green flame sequence"
+        }
+      ],
+      "spriteAsset": ""
+    },
+    {
+      "id": "beiken",
+      "name": "Beiken",
+      "category": "ally",
+      "role": "Flygende reinsdyrvenn",
+      "frame": [
+        32,
+        32
+      ],
+      "status": "reference-provided; sprite provisional",
+      "palette": [
+        "brown",
+        "cream",
+        "red",
+        "light blue",
+        "white"
+      ],
+      "animations": [
+        {
+          "id": "ground-walk",
+          "name": "Gå",
+          "when": "onGround && speed == 0",
+          "source": "ground walk cycle"
+        },
+        {
+          "id": "run",
+          "name": "Løpe",
+          "when": "onGround && run input",
+          "source": "run cycle"
+        },
+        {
+          "id": "flap",
+          "name": "Vingeslag / flyging",
+          "when": "flightMode == flap",
+          "source": "wingbeat cycle"
+        },
+        {
+          "id": "glide",
+          "name": "Sveve",
+          "when": "flightMode == glide",
+          "source": "glide cycle"
+        },
+        {
+          "id": "takeoff",
+          "name": "Takeoff",
+          "when": "flight starts",
+          "source": "takeoff sequence"
+        },
+        {
+          "id": "land",
+          "name": "Lande",
+          "when": "flight ends && onGround",
+          "source": "landing sequence"
+        },
+        {
+          "id": "react",
+          "name": "Interaksjon / uttrykk",
+          "when": "dialog or event",
+          "source": "surprise, heart and sleep poses"
+        },
+        {
+          "id": "special-ram",
+          "name": "Spesiell ramme",
+          "when": "attack == dash",
+          "source": "special ram sequence"
+        },
+        {
+          "id": "carry-friends",
+          "name": "Bære venner",
+          "when": "carryMode == friends",
+          "source": "friend-carry poses"
+        }
+      ],
+      "spriteAsset": "assets/characters/concepts/beiken-concept-strip.png"
+    },
+    {
+      "id": "mjaufi",
+      "name": "Mjaufi",
+      "category": "ally-npc",
+      "role": "Liten katt og historiefølge",
+      "frame": [
+        16,
+        16
+      ],
+      "status": "reference-provided; sprite provisional",
+      "palette": [
+        "grey",
+        "white",
+        "green",
+        "red",
+        "gold"
+      ],
+      "animations": [
+        {
+          "id": "walk",
+          "name": "Gå",
+          "when": "onGround && speed > 0",
+          "source": "walk cycle"
+        },
+        {
+          "id": "run",
+          "name": "Løpe",
+          "when": "onGround && run input",
+          "source": "fast run cycle"
+        },
+        {
+          "id": "jump",
+          "name": "Hoppe",
+          "when": "jumping",
+          "source": "jump keyframes"
+        },
+        {
+          "id": "land",
+          "name": "Lande",
+          "when": "justLanded",
+          "source": "landing poses"
+        },
+        {
+          "id": "sit",
+          "name": "Sitte / idle",
+          "when": "speed == 0 && idleTimer > threshold",
+          "source": "sitting poses"
+        },
+        {
+          "id": "sniff",
+          "name": "Snuse",
+          "when": "idleVariation == sniff",
+          "source": "sniff pose"
+        },
+        {
+          "id": "curious",
+          "name": "Nysgjerrig",
+          "when": "near object",
+          "source": "curious pose"
+        },
+        {
+          "id": "meow",
+          "name": "Mjau",
+          "when": "dialogCue == meow",
+          "source": "meow pose"
+        },
+        {
+          "id": "happy",
+          "name": "Glad",
+          "when": "event == rescue",
+          "source": "happy pose"
+        },
+        {
+          "id": "surprised",
+          "name": "Overrasket",
+          "when": "event == surprise",
+          "source": "surprised pose"
+        },
+        {
+          "id": "sad",
+          "name": "Trist",
+          "when": "storyMood == sad",
+          "source": "sad pose"
+        }
+      ],
+      "spriteAsset": "assets/characters/concepts/mjaufi-concept-strip.png"
+    },
+    {
+      "id": "eikor",
+      "name": "Eikor",
+      "category": "story-npc",
+      "role": "Skogens veileder og nøkkelskaper",
+      "frame": [
+        48,
+        48
+      ],
+      "status": "reference-provided; sprite provisional",
+      "palette": [
+        "brown",
+        "bright green",
+        "dark green",
+        "cream",
+        "red"
+      ],
+      "animations": [
+        {
+          "id": "alive",
+          "name": "Levende / puste",
+          "when": "forestHealth == healthy",
+          "source": "living tree frames"
+        },
+        {
+          "id": "sway",
+          "name": "Svak bevegelse",
+          "when": "idle",
+          "source": "subtle branch movement"
+        },
+        {
+          "id": "blink",
+          "name": "Blinke",
+          "when": "blinkTimer == 0",
+          "source": "blink pair"
+        },
+        {
+          "id": "make-key",
+          "name": "Forvandle metall til nøkkel",
+          "when": "interaction == craft-key && metal >= 100",
+          "source": "metal transformation sequence"
+        },
+        {
+          "id": "weakened",
+          "name": "Svakere",
+          "when": "forestHealth == declining",
+          "source": "weakened story state"
+        },
+        {
+          "id": "withered",
+          "name": "Nesten visnet",
+          "when": "forestHealth == critical",
+          "source": "nearly withered form"
+        },
+        {
+          "id": "restored",
+          "name": "Gjenopprettet",
+          "when": "diamondRestored",
+          "source": "restored green state"
+        },
+        {
+          "id": "dialog",
+          "name": "Dialog / veiledning",
+          "when": "dialogActive",
+          "source": "talking and speech timing"
+        }
+      ],
+      "spriteAsset": "assets/characters/concepts/eikor-concept-strip.png"
+    },
+    {
+      "id": "hubert",
+      "name": "Hubert",
+      "category": "boss-ally",
+      "role": "Forhekset kjempefrosk som blir venn",
+      "frame": [
+        48,
+        48
+      ],
+      "status": "reference-provided; concept provisional",
+      "palette": [
+        "green",
+        "cream",
+        "dark green",
+        "red",
+        "orange"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle / pust",
+          "when": "bossState == idle",
+          "source": "idle loop"
+        },
+        {
+          "id": "move",
+          "name": "Gå / hoppe",
+          "when": "bossState == move",
+          "source": "movement poses"
+        },
+        {
+          "id": "tongue",
+          "name": "Tungeangrep",
+          "when": "attack == tongue",
+          "source": "long-reach tongue sequence"
+        },
+        {
+          "id": "ground-pound",
+          "name": "Hoppstøt",
+          "when": "attack == ground-pound",
+          "source": "jump and landing impact"
+        },
+        {
+          "id": "hurt",
+          "name": "Skade",
+          "when": "hitTimer > 0",
+          "source": "hit frames"
+        },
+        {
+          "id": "curse-break",
+          "name": "Forbannelse brytes",
+          "when": "bossDefeated && cursed",
+          "source": "purple magic fades to green"
+        },
+        {
+          "id": "friendly",
+          "name": "Vennlig etter redning",
+          "when": "bossDefeated",
+          "source": "smile and friendly pose"
+        }
+      ],
+      "spriteAsset": "assets/characters/concepts/hubert-concept-strip.png"
+    },
+    {
+      "id": "rotkongen",
+      "name": "Rotkongen",
+      "category": "boss",
+      "role": "Forhekset rot- og trekongeskikkelse",
+      "frame": [
+        48,
+        48
+      ],
+      "status": "reference-provided; concept provisional",
+      "palette": [
+        "brown",
+        "orange",
+        "green",
+        "gold",
+        "grey"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle / pust",
+          "when": "bossState == idle",
+          "source": "idle loop"
+        },
+        {
+          "id": "root-slam",
+          "name": "Rotslag",
+          "when": "attack == root-slam",
+          "source": "wind-up and sweeping roots"
+        },
+        {
+          "id": "roots-from-ground",
+          "name": "Røtter fra bakken",
+          "when": "attack == ground-roots",
+          "source": "ground roots sequence"
+        },
+        {
+          "id": "projectile",
+          "name": "Kaste treflis / steinbit",
+          "when": "attack == debris",
+          "source": "projectile poses"
+        },
+        {
+          "id": "hurt",
+          "name": "Skade",
+          "when": "hitTimer > 0",
+          "source": "hit frames"
+        },
+        {
+          "id": "phase-two",
+          "name": "Raskere fase",
+          "when": "health <= phaseTwoThreshold",
+          "source": "10–20 percent health phase change"
+        },
+        {
+          "id": "curse-break",
+          "name": "Forbannelse brytes",
+          "when": "bossDefeated && cursed",
+          "source": "curse fades and face softens"
+        }
+      ],
+      "spriteAsset": "assets/characters/concepts/rotkongen-concept-strip.png"
+    },
+    {
+      "id": "wizard",
+      "name": "Trollmannen",
+      "category": "boss-final",
+      "role": "Hovedantagonist",
+      "frame": [
+        32,
+        48
+      ],
+      "status": "placeholder; no approved design sheet",
+      "palette": [
+        "provisional purple",
+        "black",
+        "magenta"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "when": "bossState == idle",
+          "source": "placeholder pose"
+        },
+        {
+          "id": "cast",
+          "name": "Kaste magi",
+          "when": "attack == spell",
+          "source": "placeholder cast sequence"
+        },
+        {
+          "id": "teleport",
+          "name": "Teleportere",
+          "when": "bossState == teleport",
+          "source": "placeholder vanish/reappear"
+        },
+        {
+          "id": "hurt",
+          "name": "Skadet",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit frames"
+        },
+        {
+          "id": "defeat",
+          "name": "Beseiret",
+          "when": "bossDefeated",
+          "source": "placeholder finale pose"
+        }
+      ],
+      "spriteAsset": ""
+    },
+    {
+      "id": "enchanted-beetle",
+      "name": "Forhekset kjempebille",
+      "category": "boss-placeholder",
+      "role": "Bossforslag",
+      "frame": [
+        40,
+        40
+      ],
+      "status": "placeholder; no approved design sheet",
+      "palette": [
+        "forest green",
+        "dark shell",
+        "curse purple"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "when": "bossState == idle",
+          "source": "placeholder loop"
+        },
+        {
+          "id": "charge",
+          "name": "Stormangrep",
+          "when": "attack == charge",
+          "source": "placeholder charge"
+        },
+        {
+          "id": "hurt",
+          "name": "Skadet",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit"
+        },
+        {
+          "id": "freed",
+          "name": "Frigjort",
+          "when": "bossDefeated",
+          "source": "placeholder friendly pose"
+        }
+      ],
+      "behavior": {
+        "type": "charge-on-detect",
+        "detectionRadiusBlocks": 5,
+        "adjustable": [
+          "detectionRadiusBlocks",
+          "chargeSpeed",
+          "recoveryFrames"
+        ],
+        "chargeSpeed": 2.2,
+        "recoveryFrames": 48
+      },
+      "spriteAsset": ""
+    },
+    {
+      "id": "enchanted-raven",
+      "name": "Forhekset kjemperavn",
+      "category": "boss-placeholder",
+      "role": "Bossforslag",
+      "frame": [
+        40,
+        40
+      ],
+      "status": "placeholder; no approved design sheet",
+      "palette": [
+        "charcoal",
+        "violet",
+        "forest green"
+      ],
+      "animations": [
+        {
+          "id": "perch",
+          "name": "Sitte på gren",
+          "when": "bossState == idle",
+          "source": "placeholder perch"
+        },
+        {
+          "id": "fly",
+          "name": "Flyging",
+          "when": "bossState == fly",
+          "source": "placeholder flight loop"
+        },
+        {
+          "id": "dive",
+          "name": "Stupangrep",
+          "when": "attack == dive",
+          "source": "placeholder dive"
+        },
+        {
+          "id": "hurt",
+          "name": "Skadet",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit"
+        }
+      ],
+      "behavior": {
+        "type": "air-boss-placeholder",
+        "movementPattern": "swoop",
+        "speed": 1.0
+      },
+      "spriteAsset": ""
+    },
+    {
+      "id": "enchanted-bog-troll",
+      "name": "Forhekset myrtroll",
+      "category": "boss-placeholder",
+      "role": "Bossforslag",
+      "frame": [
+        48,
+        48
+      ],
+      "status": "placeholder; no approved design sheet",
+      "palette": [
+        "marsh green",
+        "mud brown",
+        "curse purple"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "when": "bossState == idle",
+          "source": "placeholder loop"
+        },
+        {
+          "id": "mud-throw",
+          "name": "Kaste gjørme",
+          "when": "attack == mud",
+          "source": "placeholder throw"
+        },
+        {
+          "id": "swipe",
+          "name": "Slå med arm",
+          "when": "attack == swipe",
+          "source": "placeholder attack"
+        },
+        {
+          "id": "hurt",
+          "name": "Skadet",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit"
+        }
+      ],
+      "behavior": {
+        "type": "boss-placeholder",
+        "movementPattern": "slow-approach",
+        "speed": 0.45
+      },
+      "spriteAsset": ""
+    },
+    {
+      "id": "stone-warden",
+      "name": "Magisk steinvokter",
+      "category": "boss-placeholder",
+      "role": "Bossforslag",
+      "frame": [
+        48,
+        48
+      ],
+      "status": "placeholder; no approved design sheet",
+      "palette": [
+        "stone grey",
+        "moss green",
+        "blue magic"
+      ],
+      "animations": [
+        {
+          "id": "wake",
+          "name": "Våkne",
+          "when": "bossState == wake",
+          "source": "placeholder activation"
+        },
+        {
+          "id": "slam",
+          "name": "Steinslag",
+          "when": "attack == slam",
+          "source": "placeholder slam"
+        },
+        {
+          "id": "roll",
+          "name": "Rulleangrep",
+          "when": "attack == roll",
+          "source": "placeholder roll"
+        },
+        {
+          "id": "hurt",
+          "name": "Skadet",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit"
+        }
+      ],
+      "behavior": {
+        "type": "boss-placeholder",
+        "movementPattern": "stationary-attack",
+        "speed": 0.0
+      },
+      "spriteAsset": ""
+    },
+    {
+      "id": "placeholder-enemy",
+      "name": "Generisk skogfiende",
+      "category": "enemy-placeholder",
+      "role": "Redigerbar fiendeplassholder",
+      "frame": [
+        16,
+        16
+      ],
+      "status": "placeholder; editable in level editor",
+      "palette": [
+        "forest green",
+        "bark brown",
+        "cream"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "when": "enemyState == idle",
+          "source": "placeholder loop"
+        },
+        {
+          "id": "patrol",
+          "name": "Patruljere",
+          "when": "enemyState == patrol",
+          "source": "placeholder walk cycle"
+        },
+        {
+          "id": "attack",
+          "name": "Angripe",
+          "when": "enemyState == attack",
+          "source": "placeholder attack"
+        },
+        {
+          "id": "hurt",
+          "name": "Skadet",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit"
+        }
+      ],
+      "behavior": {
+        "type": "ground-patrol-placeholder",
+        "direction": "ping-pong",
+        "turnAt": [
+          "wall",
+          "pit-edge"
+        ],
+        "speed": 0.6
+      },
+      "spriteAsset": ""
+    },
+    {
+      "id": "giant-beetle",
+      "name": "Kjempebille",
+      "category": "boss-placeholder",
+      "role": "Foreløpig fiendetype · store bille",
+      "frame": [
+        40,
+        32
+      ],
+      "status": "placeholder from user-provided enemy sheet; behavior editable later",
+      "palette": [
+        "forest green",
+        "dark outline",
+        "cream highlight"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "when": "enemyState == idle",
+          "source": "placeholder idle from enemy design sheet"
+        },
+        {
+          "id": "move",
+          "name": "Store bille",
+          "when": "enemyState == move",
+          "source": "placeholder movement cycle"
+        },
+        {
+          "id": "attack",
+          "name": "Angrep",
+          "when": "enemyState == attack",
+          "source": "placeholder attack until behavior is designed"
+        },
+        {
+          "id": "hurt",
+          "name": "Skade",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit reaction"
+        }
+      ],
+      "behavior": {
+        "type": "charge-on-detect",
+        "detectionRadiusBlocks": 5,
+        "adjustable": [
+          "detectionRadiusBlocks",
+          "chargeSpeed",
+          "recoveryFrames"
+        ],
+        "chargeSpeed": 2.2,
+        "recoveryFrames": 48
+      },
+      "spriteAsset": ""
+    },
+    {
+      "id": "larva",
+      "name": "Larve",
+      "category": "enemy",
+      "role": "Foreløpig fiendetype · krype",
+      "frame": [
+        16,
+        16
+      ],
+      "status": "placeholder from user-provided enemy sheet; behavior editable later",
+      "palette": [
+        "lime green",
+        "dark outline",
+        "cream highlight"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "when": "enemyState == idle",
+          "source": "placeholder idle from enemy design sheet"
+        },
+        {
+          "id": "move",
+          "name": "Krype",
+          "when": "enemyState == move",
+          "source": "placeholder movement cycle"
+        },
+        {
+          "id": "attack",
+          "name": "Angrep",
+          "when": "enemyState == attack",
+          "source": "placeholder attack until behavior is designed"
+        },
+        {
+          "id": "hurt",
+          "name": "Skade",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit reaction"
+        }
+      ],
+      "behavior": {
+        "type": "ground-patrol",
+        "direction": "ping-pong",
+        "turnAt": [
+          "wall"
+        ],
+        "fallIntoPits": true,
+        "speed": 0.55
+      },
+      "spriteAsset": ""
+    },
+    {
+      "id": "spider",
+      "name": "Edderkopp",
+      "category": "enemy",
+      "role": "Foreløpig fiendetype · krype og henge",
+      "frame": [
+        24,
+        16
+      ],
+      "status": "placeholder from user-provided enemy sheet; behavior editable later",
+      "palette": [
+        "magenta",
+        "dark outline",
+        "cream highlight"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "when": "enemyState == idle",
+          "source": "placeholder idle from enemy design sheet"
+        },
+        {
+          "id": "move",
+          "name": "Krype og henge",
+          "when": "enemyState == move",
+          "source": "placeholder movement cycle"
+        },
+        {
+          "id": "attack",
+          "name": "Angrep",
+          "when": "enemyState == attack",
+          "source": "placeholder attack until behavior is designed"
+        },
+        {
+          "id": "hurt",
+          "name": "Skade",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit reaction"
+        }
+      ],
+      "behavior": {
+        "type": "drop-ambush",
+        "entry": "from-screen-top",
+        "anchor": [
+          "tree-canopy",
+          "branch"
+        ],
+        "activation": "player-enters-vertical-lane",
+        "dropSpeed": 1.2,
+        "resetWhenOffscreen": true
+      },
+      "spriteAsset": ""
+    },
+    {
+      "id": "wasp",
+      "name": "Veps",
+      "category": "enemy",
+      "role": "Foreløpig fiendetype · fly",
+      "frame": [
+        16,
+        16
+      ],
+      "status": "placeholder from user-provided enemy sheet; behavior editable later",
+      "palette": [
+        "yellow and black",
+        "dark outline",
+        "cream highlight"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "when": "enemyState == idle",
+          "source": "placeholder idle from enemy design sheet"
+        },
+        {
+          "id": "move",
+          "name": "Fly",
+          "when": "enemyState == move",
+          "source": "placeholder movement cycle"
+        },
+        {
+          "id": "attack",
+          "name": "Angrep",
+          "when": "enemyState == attack",
+          "source": "placeholder attack until behavior is designed"
+        },
+        {
+          "id": "hurt",
+          "name": "Skade",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit reaction"
+        }
+      ],
+      "behavior": {
+        "type": "aggressive-air-pursuit",
+        "movementPattern": "unpredictable-wavering",
+        "speed": 1.25,
+        "patternVariation": 0.45,
+        "altitudeRangeBlocks": [
+          2,
+          8
+        ]
+      },
+      "spriteAsset": ""
+    },
+    {
+      "id": "enchanted-butterfly",
+      "name": "Sommerfugl (forhekset)",
+      "category": "enemy",
+      "role": "Foreløpig fiendetype · flakse",
+      "frame": [
+        16,
+        16
+      ],
+      "status": "placeholder from user-provided enemy sheet; behavior editable later",
+      "palette": [
+        "pink and violet",
+        "dark outline",
+        "cream highlight"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "when": "enemyState == idle",
+          "source": "placeholder idle from enemy design sheet"
+        },
+        {
+          "id": "move",
+          "name": "Flakse",
+          "when": "enemyState == move",
+          "source": "placeholder movement cycle"
+        },
+        {
+          "id": "attack",
+          "name": "Angrep",
+          "when": "enemyState == attack",
+          "source": "placeholder attack until behavior is designed"
+        },
+        {
+          "id": "hurt",
+          "name": "Skade",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit reaction"
+        }
+      ],
+      "behavior": {
+        "type": "blocking-drift",
+        "damage": false,
+        "pushStrength": 0.35,
+        "movementPattern": "slow-drift",
+        "blocksPath": true
+      },
+      "spriteAsset": ""
+    },
+    {
+      "id": "ant",
+      "name": "Maur",
+      "category": "enemy",
+      "role": "Foreløpig fiendetype · gå i følge",
+      "frame": [
+        16,
+        16
+      ],
+      "status": "placeholder from user-provided enemy sheet; behavior editable later",
+      "palette": [
+        "orange",
+        "dark outline",
+        "cream highlight"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "when": "enemyState == idle",
+          "source": "placeholder idle from enemy design sheet"
+        },
+        {
+          "id": "move",
+          "name": "Gå i følge",
+          "when": "enemyState == move",
+          "source": "placeholder movement cycle"
+        },
+        {
+          "id": "attack",
+          "name": "Angrep",
+          "when": "enemyState == attack",
+          "source": "placeholder attack until behavior is designed"
+        },
+        {
+          "id": "hurt",
+          "name": "Skade",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit reaction"
+        }
+      ],
+      "behavior": {
+        "type": "ground-patrol",
+        "direction": "ping-pong",
+        "turnAt": [
+          "wall",
+          "pit-edge"
+        ],
+        "speed": 0.65
+      },
+      "spriteAsset": ""
+    },
+    {
+      "id": "grasshopper",
+      "name": "Spretthopper",
+      "category": "enemy",
+      "role": "Foreløpig fiendetype · hoppe",
+      "frame": [
+        24,
+        16
+      ],
+      "status": "placeholder from user-provided enemy sheet; behavior editable later",
+      "palette": [
+        "bright green",
+        "dark outline",
+        "cream highlight"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "when": "enemyState == idle",
+          "source": "placeholder idle from enemy design sheet"
+        },
+        {
+          "id": "move",
+          "name": "Hoppe",
+          "when": "enemyState == move",
+          "source": "placeholder movement cycle"
+        },
+        {
+          "id": "attack",
+          "name": "Angrep",
+          "when": "enemyState == attack",
+          "source": "placeholder attack until behavior is designed"
+        },
+        {
+          "id": "hurt",
+          "name": "Skade",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit reaction"
+        }
+      ],
+      "behavior": {
+        "type": "rhythmic-hop-patrol",
+        "direction": "ping-pong",
+        "turnAt": [
+          "wall",
+          "pit-edge"
+        ],
+        "hopIntervalFrames": 64,
+        "hopSpeed": -2.2
+      },
+      "spriteAsset": ""
+    },
+    {
+      "id": "nest-fly",
+      "name": "Nesleflue",
+      "category": "enemy",
+      "role": "Foreløpig fiendetype · fly",
+      "frame": [
+        24,
+        16
+      ],
+      "status": "placeholder from user-provided enemy sheet; behavior editable later",
+      "palette": [
+        "violet and cream",
+        "dark outline",
+        "cream highlight"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "when": "enemyState == idle",
+          "source": "placeholder idle from enemy design sheet"
+        },
+        {
+          "id": "move",
+          "name": "Fly",
+          "when": "enemyState == move",
+          "source": "placeholder movement cycle"
+        },
+        {
+          "id": "attack",
+          "name": "Angrep",
+          "when": "enemyState == attack",
+          "source": "placeholder attack until behavior is designed"
+        },
+        {
+          "id": "hurt",
+          "name": "Skade",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit reaction"
+        }
+      ],
+      "behavior": {
+        "type": "air-patrol-placeholder",
+        "movementPattern": "short-waves",
+        "speed": 0.8
+      },
+      "spriteAsset": ""
+    },
+    {
+      "id": "centipede",
+      "name": "Tusenbein",
+      "category": "enemy",
+      "role": "Foreløpig fiendetype · krype",
+      "frame": [
+        32,
+        16
+      ],
+      "status": "placeholder from user-provided enemy sheet; behavior editable later",
+      "palette": [
+        "orange and brown",
+        "dark outline",
+        "cream highlight"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "when": "enemyState == idle",
+          "source": "placeholder idle from enemy design sheet"
+        },
+        {
+          "id": "move",
+          "name": "Krype",
+          "when": "enemyState == move",
+          "source": "placeholder movement cycle"
+        },
+        {
+          "id": "attack",
+          "name": "Angrep",
+          "when": "enemyState == attack",
+          "source": "placeholder attack until behavior is designed"
+        },
+        {
+          "id": "hurt",
+          "name": "Skade",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit reaction"
+        }
+      ],
+      "behavior": {
+        "type": "patrol-hop",
+        "direction": "ping-pong",
+        "turnAt": [
+          "wall",
+          "pit-edge"
+        ],
+        "speed": 0.75,
+        "maxObstacleHeightBlocks": 1,
+        "hopSpeed": -2.4
+      },
+      "spriteAsset": ""
+    },
+    {
+      "id": "mushroom-guardian",
+      "name": "Soppvokter",
+      "category": "enemy",
+      "role": "Foreløpig fiendetype · vokte",
+      "frame": [
+        24,
+        24
+      ],
+      "status": "placeholder from user-provided enemy sheet; behavior editable later",
+      "palette": [
+        "red and cream",
+        "dark outline",
+        "cream highlight"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "when": "enemyState == idle",
+          "source": "placeholder idle from enemy design sheet"
+        },
+        {
+          "id": "move",
+          "name": "Vokte",
+          "when": "enemyState == move",
+          "source": "placeholder movement cycle"
+        },
+        {
+          "id": "attack",
+          "name": "Angrep",
+          "when": "enemyState == attack",
+          "source": "placeholder attack until behavior is designed"
+        },
+        {
+          "id": "hurt",
+          "name": "Skade",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit reaction"
+        }
+      ],
+      "behavior": {
+        "type": "stationary-guard-placeholder",
+        "damageOnContact": true,
+        "rangeBlocks": 2
+      },
+      "spriteAsset": ""
+    },
+    {
+      "id": "spell-bird",
+      "name": "Forhekset fugl",
+      "category": "enemy-placeholder",
+      "role": "Foreløpig fiendetype · fly",
+      "frame": [
+        24,
+        16
+      ],
+      "status": "placeholder from user-provided enemy sheet; behavior editable later",
+      "palette": [
+        "violet",
+        "dark outline",
+        "cream highlight"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "when": "enemyState == idle",
+          "source": "placeholder idle from enemy design sheet"
+        },
+        {
+          "id": "move",
+          "name": "Fly",
+          "when": "enemyState == move",
+          "source": "placeholder movement cycle"
+        },
+        {
+          "id": "attack",
+          "name": "Angrep",
+          "when": "enemyState == attack",
+          "source": "placeholder attack until behavior is designed"
+        },
+        {
+          "id": "hurt",
+          "name": "Skade",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit reaction"
+        }
+      ],
+      "behavior": {
+        "type": "air-patrol-placeholder",
+        "movementPattern": "swoop",
+        "speed": 0.9
+      },
+      "spriteAsset": ""
+    },
+    {
+      "id": "mushroom-creature",
+      "name": "Soppskapning",
+      "category": "enemy-placeholder",
+      "role": "Foreløpig fiendetype · gå",
+      "frame": [
+        16,
+        16
+      ],
+      "status": "placeholder from user-provided enemy sheet; behavior editable later",
+      "palette": [
+        "red and cream",
+        "dark outline",
+        "cream highlight"
+      ],
+      "animations": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "when": "enemyState == idle",
+          "source": "placeholder idle from enemy design sheet"
+        },
+        {
+          "id": "move",
+          "name": "Gå",
+          "when": "enemyState == move",
+          "source": "placeholder movement cycle"
+        },
+        {
+          "id": "attack",
+          "name": "Angrep",
+          "when": "enemyState == attack",
+          "source": "placeholder attack until behavior is designed"
+        },
+        {
+          "id": "hurt",
+          "name": "Skade",
+          "when": "hitTimer > 0",
+          "source": "placeholder hit reaction"
+        }
+      ],
+      "behavior": {
+        "type": "ground-patrol-placeholder",
+        "direction": "ping-pong",
+        "turnAt": [
+          "wall",
+          "pit-edge"
+        ],
+        "speed": 0.55
+      },
+      "spriteAsset": ""
+    }
+  ]
+}

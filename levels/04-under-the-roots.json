@@ -6170,7 +6170,7 @@
       "y": 64,
       "width": 288,
       "height": 144,
-      "boss": "Root King",
+      "boss": "Rotkongen",
       "fragment": 4
     },
     {
@@ -6184,7 +6184,7 @@
       "lockedUntil": "boss-defeated"
     }
   ],
-  "boss": "Root King",
+  "boss": "Rotkongen",
   "diamondFragment": 4,
   "collectibleTarget": {
     "metal": 40,

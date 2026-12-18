@@ -38,3 +38,13 @@
 - `node --check editor/app.js`: passed after adding campaign selection, resize, object tools, inspector, and layer visibility/locking.
 - `make test`: passed, including all seven playtest tests.
 - No interactive browser test was possible. Canvas interactions, localStorage persistence, resize behavior, and exported files remain to be verified in a browser.
+
+
+## 2026-12-18 character bank and hollow-tree update
+- `node --check editor/app.js`: passed.
+- JSON parsing for the character animation catalog and hollow-tree kit: passed.
+- `make test`: passed, including 5 catalog/tree/editor/art checks and 7 playtest checks.
+- `git diff --check`: passed.
+- Browser interaction remains unverified because the editor could not be served in the restricted sandbox. The canvas markers are editor placeholders. The generated tree/enemy images are concepts, not NES-ready art.
+
+- Added checks for specified enemy behavior defaults and the labeled per-character editor fields.

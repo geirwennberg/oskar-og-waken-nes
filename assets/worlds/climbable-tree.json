@@ -1,0 +1,229 @@
+{
+  "id": "climbable-hollow-tree",
+  "name": "Hult klatretre",
+  "status": "provisional modular environment from user reference sheet",
+  "referencePolicy": "Use user-provided tree sheet for silhouettes, modules, palette, and playable interior. All behavior remains adjustable later.",
+  "variants": [
+    {
+      "id": "healthy-oak",
+      "name": "Levende eik",
+      "canopy": "full",
+      "interior": "lit bark walls, branch ledges, daylight openings"
+    },
+    {
+      "id": "withered-oak",
+      "name": "Visnende eik",
+      "canopy": "sparse",
+      "interior": "dark bark, broken ledges, fewer leaves"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "exterior-to-interior",
+      "from": "exterior doorway",
+      "to": "interior entrance room",
+      "trigger": "enter"
+    },
+    {
+      "id": "interior-to-exterior",
+      "from": "interior exit",
+      "to": "exterior exit point",
+      "trigger": "exit"
+    },
+    {
+      "id": "interior-room-link",
+      "from": "interior doorway",
+      "to": "linked interior room",
+      "trigger": "enter"
+    }
+  ],
+  "modules": [
+    {
+      "id": "bark-wall",
+      "name": "Stammevegg",
+      "size": [
+        16,
+        32
+      ],
+      "layer": "foreground",
+      "collision": "solid",
+      "role": "vertical interior or exterior tree wall"
+    },
+    {
+      "id": "hollow-doorway",
+      "name": "Hul inngang",
+      "size": [
+        48,
+        48
+      ],
+      "layer": "foreground",
+      "collision": "portal",
+      "role": "enter or exit the climbable tree"
+    },
+    {
+      "id": "interior-wall-left",
+      "name": "Innvendig vegg venstre",
+      "size": [
+        16,
+        48
+      ],
+      "layer": "background",
+      "collision": "none",
+      "role": "interior backdrop"
+    },
+    {
+      "id": "interior-wall-right",
+      "name": "Innvendig vegg høyre",
+      "size": [
+        16,
+        48
+      ],
+      "layer": "background",
+      "collision": "none",
+      "role": "interior backdrop"
+    },
+    {
+      "id": "branch-ledge-short",
+      "name": "Kort grenplattform",
+      "size": [
+        48,
+        16
+      ],
+      "layer": "platform",
+      "collision": "one-way",
+      "role": "climbable interior route"
+    },
+    {
+      "id": "branch-ledge-long",
+      "name": "Lang grenplattform",
+      "size": [
+        80,
+        16
+      ],
+      "layer": "platform",
+      "collision": "one-way",
+      "role": "climbable interior route"
+    },
+    {
+      "id": "angled-branch",
+      "name": "Skrå gren",
+      "size": [
+        48,
+        16
+      ],
+      "layer": "platform",
+      "collision": "slope-placeholder",
+      "role": "diagonal route module"
+    },
+    {
+      "id": "root-stairs",
+      "name": "Rottrinn",
+      "size": [
+        32,
+        16
+      ],
+      "layer": "platform",
+      "collision": "one-way",
+      "role": "stepped climb route"
+    },
+    {
+      "id": "hanging-vine",
+      "name": "Hengende lian",
+      "size": [
+        8,
+        48
+      ],
+      "layer": "foreground",
+      "collision": "climbable-placeholder",
+      "role": "vertical climb link"
+    },
+    {
+      "id": "leaf-canopy",
+      "name": "Løvkrone",
+      "size": [
+        48,
+        32
+      ],
+      "layer": "background",
+      "collision": "none",
+      "role": "tree canopy decoration"
+    },
+    {
+      "id": "root-floor",
+      "name": "Rotgulv",
+      "size": [
+        48,
+        16
+      ],
+      "layer": "platform",
+      "collision": "solid",
+      "role": "floor or landing"
+    },
+    {
+      "id": "lantern",
+      "name": "Lykt",
+      "size": [
+        16,
+        24
+      ],
+      "layer": "foreground",
+      "collision": "none",
+      "role": "interior light decoration"
+    },
+    {
+      "id": "window-opening",
+      "name": "Lysåpning",
+      "size": [
+        32,
+        32
+      ],
+      "layer": "background",
+      "collision": "none",
+      "role": "daylight opening"
+    },
+    {
+      "id": "web-hazard",
+      "name": "Spindelvev",
+      "size": [
+        32,
+        32
+      ],
+      "layer": "foreground",
+      "collision": "hazard-placeholder",
+      "role": "interior hazard"
+    },
+    {
+      "id": "mushroom-cluster",
+      "name": "Soppklynge",
+      "size": [
+        24,
+        16
+      ],
+      "layer": "foreground",
+      "collision": "none",
+      "role": "root decoration"
+    }
+  ],
+  "interiorFeatures": [
+    "branch platforms at multiple heights",
+    "vertical climb routes",
+    "daylight openings",
+    "lanterns",
+    "webs",
+    "root floor",
+    "linkable entrance and exit"
+  ],
+  "enemyIds": [
+    "giant-beetle",
+    "larva",
+    "spider",
+    "wasp",
+    "enchanted-butterfly",
+    "ant",
+    "grasshopper",
+    "nest-fly",
+    "centipede",
+    "mushroom-guardian"
+  ],
+  "behaviorPolicy": "Enemy animation states and gameplay behavior are placeholders. Movement, attacks, speed, health, and difficulty are intentionally deferred for later tuning."
+}
