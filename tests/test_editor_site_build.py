@@ -107,12 +107,18 @@ class EditorSiteBuildTests(unittest.TestCase):
         self.assertIn('id="play" class="primary-action"', html)
         self.assertIn('role="tablist" aria-label="Elementkategorier"', html)
         self.assertIn('id="elementCards" class="element-cards" role="tabpanel"', html)
+        self.assertIn('class="canvas-tools" role="toolbar"', html)
+        self.assertIn('data-tool="erase" aria-pressed="false">Viskelær', html)
+        self.assertNotIn('id="terrainMaterial"', html)
         self.assertIn(".element-tabs{display:flex;flex-wrap:wrap", html)
         for category in ("terrain", "background", "platform", "background-module", "enemy", "character", "chest", "object", "scenery"):
             self.assertIn(f'<option value="{category}">', html)
         library = (ROOT / "editor" / "element-library.js").read_text()
         self.assertIn("makeCategoryTabs()", library)
         self.assertIn("aria-selected", library)
+        self.assertIn("for(const source of getTerrainMaterials())", library)
+        self.assertIn("if(item.category==='terrain'){onPlace(clone(item))", library)
+        self.assertNotIn("item.pixelRows.length===16", library)
 
 
 if __name__ == "__main__":
