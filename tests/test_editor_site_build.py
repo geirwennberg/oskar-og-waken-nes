@@ -24,6 +24,12 @@ class EditorSiteBuildTests(unittest.TestCase):
         self.assertTrue((site / "editor" / playtest_name).is_file())
         self.assertTrue((site / "editor" / library_name).is_file())
         self.assertTrue((site / "assets" / "worlds" / "editor-elements.json").is_file())
+        catalog_bytes = (ROOT / "assets" / "animations" / "character-animation-catalog.json").read_bytes()
+        catalog_version = __import__("hashlib").sha256(catalog_bytes).hexdigest()[:12]
+        self.assertIn("character-animation-catalog.json?v='+CHARACTER_CATALOG_VERSION", app)
+        self.assertIn(f"const CHARACTER_CATALOG_VERSION='{catalog_version}'", app)
+        self.assertIn("?v=${CHARACTER_CATALOG_VERSION}", app)
+        self.assertNotIn("__CHARACTER_CATALOG_VERSION__", app)
 
     def test_golden_metal_pickup_is_nes_sized_pixel_art(self):
         prepare_editor_art.make_metal_fragment()

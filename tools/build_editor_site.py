@@ -56,6 +56,9 @@ def main() -> None:
     app = app.replace("from './renderer.js'", f"from './{renderer_url}'")
     app = app.replace("from './element-library.js'", f"from './{element_library_url}'")
     app = app.replace("from '../tools/level-binary.js'", f"from '../tools/{binary_url}'")
+    catalog_bytes = (ROOT / "assets" / "animations" / "character-animation-catalog.json").read_bytes()
+    catalog_version = hashlib.sha256(catalog_bytes).hexdigest()[:12]
+    app = app.replace("__CHARACTER_CATALOG_VERSION__", catalog_version)
     app_url = versioned_content_url("app", app)
     html = html.replace('src="app.js"', f'src="{app_url}"')
     editor_html.write_text(html, encoding="utf-8")
