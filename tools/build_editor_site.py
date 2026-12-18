@@ -35,6 +35,7 @@ def main() -> None:
     editor_html = SITE / "editor" / "index.html"
     html = editor_html.read_text(encoding="utf-8")
     app_url = versioned_url("editor/app.js")
+    renderer_url = versioned_url("editor/renderer.js")
     html = html.replace('src="app.js"', f'src="{app_url}"')
     editor_html.write_text(html, encoding="utf-8")
     app_path = SITE / "editor" / "app.js"
@@ -42,9 +43,11 @@ def main() -> None:
     playtest_url = versioned_url("editor/playtest.js")
     binary_url = versioned_url("tools/level-binary.js")
     app = app.replace("from './playtest.js'", f"from './{playtest_url}'")
+    app = app.replace("from './renderer.js'", f"from './{renderer_url}'")
     app = app.replace("from '../tools/level-binary.js'", f"from '../tools/{binary_url}'")
     (SITE / "editor" / app_url).write_text(app, encoding="utf-8")
     (SITE / "editor" / "playtest.js").rename(SITE / "editor" / playtest_url)
+    (SITE / "editor" / "renderer.js").rename(SITE / "editor" / renderer_url)
     (SITE / "tools" / "level-binary.js").rename(SITE / "tools" / binary_url)
     app_path.unlink()
     (SITE / ".nojekyll").write_text("", encoding="utf-8")

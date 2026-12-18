@@ -57,3 +57,10 @@
 - `make test` passes 17 Node tests and 3 Python tests. `make rom-test` passes 2 emulator tests.
 - `node --check editor/app.js` and `git diff --check` pass.
 - Manual browser verification is still blocked because Python's local static server cannot bind a socket in this environment (`PermissionError`). No physical NES verification was performed.
+# Editor playtest world systems update
+
+- `make test` passed project validation, 35 Node tests, and 3 Python NES-build tests.
+- `python3 tools/build_editor_site.py` built the public preview bundle with the new renderer module, terrain tiles, background image, and ten enemy sprites.
+- `git diff --check`, JavaScript syntax checks for `app.js`, `playtest.js`, and `renderer.js`, and Python compilation of `prepare_editor_art.py` passed.
+- New automated coverage includes enemy patrol/flight/drop/hop/charge behavior, player damage and stomp, checkpoints, heart/life depletion and restart, the five terrain IDs, stable walk animation timing, and camera pixel alignment.
+- Interactive deployed-browser verification is still pending for this update.

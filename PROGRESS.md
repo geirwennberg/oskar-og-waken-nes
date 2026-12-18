@@ -46,7 +46,7 @@ Install or provide a usable cc65 toolchain, build and inspect the ROM, then impl
 - Generated and saved provisional concept images for the hollow tree and enemy lineup. These images are design proposals, not NES-ready assets.
 - `make test` passes project validation, character/tree catalog checks, and seven playtest physics checks. Browser interaction was not manually tested in this sandbox.
 
-- Recorded the newly described enemy behaviors as defaults: spider drop, wasp erratic pursuit, beetle charge at an editable five-block radius, harmless pushing butterfly, rhythm-hopping grasshopper, wall/pit patrol ants, obstacle-hopping centipede (up to one block), and larva that falls into holes. The editor exposes per-character labeled controls for profile and behavior variables, plus animation-state rows and an art preview, and exports/imports the full catalog. New characters can be created in the same panel. Matching enemy instances in the open level receive saved profile defaults. Behavior runtime is still pending.
+- Recorded the newly described enemy behaviors as defaults: spider drop, wasp erratic pursuit, beetle charge at an editable five-block radius, harmless pushing butterfly, rhythm-hopping grasshopper, wall/pit patrol ants, obstacle-hopping centipede (up to one block), and larva that falls into holes. The editor exposes per-character labeled controls for profile and behavior variables, plus animation-state rows and an art preview, and exports/imports the full catalog. New characters can be created in the same panel. Matching enemy instances in the open level receive saved profile defaults. Behavior runtime is implemented in the browser playtest systems documented below.
 - Added a provisional Beiken concept strip derived from his supplied character sheet.
 
 ## 2026-12-18 ROM, compiler, and milestone 4 continuation
@@ -65,4 +65,12 @@ Install or provide a usable cc65 toolchain, build and inspect the ROM, then impl
 - Added standard browser Gamepad API controls and status reporting for connected controllers. The documented layout is D-pad/stick, A jump, B run, X Waken. A physical 8BitDo has not yet been checked.
 - Added a Pages build workflow that assembles a runtime-only site bundle, excluding project mandate, source design documents and tests. The bundle builds locally and the editor was opened and checked through a local HTTP server.
 - `node --test tests/*.test.js`, `python3 tests/validate_project.py`, and `python3 -m unittest tests.test_nes_build` pass. JavaScript syntax checks and `git diff --check` pass.
-- User selected making the main repository public after GitHub Pages proved unavailable for the private repository on the current plan. GitHub's final visibility confirmation is pending. No public deployment has started yet.
+- User approved a public main repository and the GitHub Pages editor preview was published and browser-checked. The current changes below still need to be pushed and redeployed.
+
+## 2026-12-18 playtest art and world behavior
+- Traced Oskar's uneven walk cycle to both wall-clock pose timing and one-pixel camera/player rounding disagreement. Poses now advance after fixed simulation ticks, and the camera and sprite use matching pixel rounding.
+- Rebuilt the five selectable 16×16 terrain materials from the user's terrain tile sheet. Earth with grass cap, stone, moss, forest floor, and root/bark. The fifth material is a provisional addition because four names were given for five requested choices.
+- Cropped the ten illustrated forest enemies from the user-supplied lineup and added provisional sprite assets. Implemented their editable behavior properties in the browser playtest, including pit/wall patrol, larva falls, spider drop and retract, wavering wasp pursuit, non-damaging butterfly push, rhythmic grasshopper hops, centipede obstacle hops, and beetle charge radius.
+- Added a three-life / three-heart HUD, contact damage, brief invulnerability, stomp defeats, life loss and restart behavior. Checkpoint markers now act as respawn triggers and are hidden during play.
+- Added a two-speed parallax forest background from the supplied hollow-tree illustration. Interior and withered presets use alternate backdrop treatments.
+- Automated checks cover the new behavior and life/checkpoint systems. The browser preview is being rebuilt and will be visually checked before publication.

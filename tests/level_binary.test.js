@@ -26,6 +26,11 @@ test('level encoder rejects invalid dimensions and unsupported biomes', () => {
   assert.throws(() => encodeLevel({ width: 1, height: 1, tiles: [0], biome: 'unknown' }), /Unsupported biome/);
 });
 
+test('level format preserves the five selectable terrain materials', () => {
+  const level={width:6,height:1,tiles:[0,1,2,3,4,5],backgroundTiles:[0,0,0,0,0,0],spawn:{x:0,y:0},exit:{x:5,y:0},biome:'forest',objects:[]};
+  assert.deepEqual(decodeLevelBinary(encodeLevel(level)).tiles,level.tiles);
+});
+
 test('decoder rejects truncated and trailing payloads', async () => {
   const level = JSON.parse(await readFile(new URL('../levels/01-green-canopy.json', import.meta.url), 'utf8'));
   const encoded = encodeLevel(level);

@@ -14,3 +14,10 @@
 - Set the first campaign proposal as the default physics test level and aligned its length with a typical SMB3 course.
 - Added SMB3-inspired adjustable movement values, a stable NES-sized camera viewport, and browser Gamepad API support with visible controller detection status.
 - Added a GitHub Pages workflow and a build script that publishes only the static editor runtime and referenced game assets.
+
+## 2026-12-18 · Playtest art and world behavior
+- Stabilized Oskar's walk cycle using fixed simulation ticks to avoid the earlier quick, uneven pose changes.
+- Added five selectable seamless terrain materials based on the user's 16×16 terrain reference sheet.
+- Added provisional art crops and functional behavior for ten illustrated forest enemies.
+- Added three-heart health, three lives, damage, respawn and hidden checkpoint triggers to the browser playtest.
+- Added parallax forest scenery based on the supplied hollow-tree illustration.

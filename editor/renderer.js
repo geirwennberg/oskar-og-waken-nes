@@ -1,0 +1,249 @@
+export function oskarWalkFrame(animationTicks, frameCount = 6, ticksPerPose = 9) {
+  if (frameCount <= 1) return 0;
+  return 1 + Math.floor(animationTicks / ticksPerPose) % (frameCount - 1);
+}
+
+export function oskarScreenX(worldX, cameraX) {
+  return Math.round(worldX) - Math.round(cameraX);
+}
+
+const color = {
+  forest: '#8bc9d3', 'tree-interior': '#39291f', 'tree-exterior': '#8cc5a1',
+  'tree-withered': '#7d887e', brook: '#91d0d7', canopy: '#9bd7e8', roots: '#51463b',
+  marsh: '#929d8c', ruins: '#b7b7a5', 'dark-forest': '#77878a', mountain: '#91a5b3',
+  'dragon-mountain': '#62586c',
+};
+
+function drawBackground(ctx, state) {
+  const { canvas, level, playing, cameraX, visible } = state;
+  const preset = level.background?.preset || 'forest';
+  ctx.fillStyle = color[preset] || color.forest;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  if (!visible.background) return;
+  const viewWidth = playing ? 256 : canvas.width;
+  const offset = playing ? cameraX : 0;
+
+  if (preset === 'tree-interior' || preset === 'roots') {
+    for (let x = -(offset * .2 % 48) - 48; x < viewWidth + 48; x += 48) {
+      ctx.fillStyle = '#5e3826'; ctx.fillRect(Math.floor(x), 0, 22, 240);
+      ctx.fillStyle = '#815034'; ctx.fillRect(Math.floor(x + 4), 0, 4, 240);
+      ctx.fillStyle = '#2b241f'; ctx.fillRect(Math.floor(x + 25), 0, 5, 240);
+      ctx.fillStyle = '#70452b'; ctx.fillRect(Math.floor(x + 34), 0, 14, 240);
+    }
+    for (let x = -(offset * .35 % 128) - 128; x < viewWidth + 128; x += 128) {
+      ctx.fillStyle = '#c58a3c'; ctx.fillRect(Math.floor(x + 16), 54, 3, 3);
+      ctx.fillRect(Math.floor(x + 19), 51, 3, 3); ctx.fillRect(Math.floor(x + 22), 54, 3, 3);
+      ctx.fillStyle = '#f3d370'; ctx.fillRect(Math.floor(x + 19), 57, 3, 6);
+    }
+    return;
+  }
+
+  // Pixel-art sky details and distant canopy silhouette.
+  for (let x = -(offset * .12 % 128) - 128; x < viewWidth + 128; x += 128) {
+    const top = 34 + Math.floor((x / 128 % 3) * 9);
+    ctx.fillStyle = 'rgba(218,238,211,.42)';
+    ctx.fillRect(Math.floor(x + 24), top, 24, 4);
+    ctx.fillRect(Math.floor(x + 18), top + 4, 36, 4);
+    ctx.fillRect(Math.floor(x + 30), top + 8, 20, 3);
+  }
+  for (let x = -(offset * .18 % 96) - 96; x < viewWidth + 96; x += 96) {
+    const ground = preset === 'mountain' || preset === 'dragon-mountain' ? '#6a7e78' : '#527e56';
+    ctx.fillStyle = ground;
+    ctx.fillRect(Math.floor(x + 25), 105, 12, 75);
+    ctx.fillRect(Math.floor(x + 7), 91, 47, 24);
+    ctx.fillRect(Math.floor(x), 99, 64, 17);
+  }
+
+  const image = state.treeImage;
+  if (!image?.complete || !image.naturalWidth) return;
+  const withered = ['tree-withered', 'marsh', 'dark-forest'].includes(preset) || Number(level.background?.decayStage) > 0;
+  const farSpacing = 184, farOffset = -(offset * .14 % farSpacing);
+  ctx.save();
+  ctx.globalAlpha = withered ? .17 : .25;
+  for (let x = farOffset - farSpacing; x < viewWidth + farSpacing; x += farSpacing) {
+    ctx.drawImage(image, Math.floor(x), 67, 73, 102);
+  }
+  ctx.globalAlpha = withered ? .24 : .38;
+  const nearSpacing = 256, nearOffset = -(offset * .32 % nearSpacing);
+  for (let x = nearOffset - nearSpacing; x < viewWidth + nearSpacing; x += nearSpacing) {
+    ctx.drawImage(image, Math.floor(x + 28), 60, 102, 144);
+  }
+  if (withered) {
+    ctx.globalAlpha = .18;
+    ctx.fillStyle = '#817462';
+    ctx.fillRect(0, 0, viewWidth, 205);
+  }
+  ctx.restore();
+}
+
+function drawTerrain(ctx, state) {
+  const { level, visible } = state;
+  const image = state.groundImage;
+  if (!visible.terrain) return;
+  const atlasReady = image?.complete && image.naturalWidth >= 80 && image.naturalHeight >= 32;
+  for (let y = 0; y < level.height; y++) {
+    for (let x = 0; x < level.width; x++) {
+      const tile = level.tiles[y * level.width + x];
+      if (!tile) continue;
+      const above = y > 0 ? level.tiles[(y - 1) * level.width + x] : 0;
+      const material = Math.max(1, Math.min(5, tile)) - 1;
+      if (atlasReady) {
+        const sourceY = above ? 16 : 0;
+        ctx.drawImage(image, material * 16, sourceY, 16, 16, x * 16, y * 16, 16, 16);
+      } else {
+        ctx.fillStyle = ['#805333', '#777c82', '#477c38', '#795536', '#8a4a25'][material];
+        ctx.fillRect(x * 16, y * 16, 16, 16);
+      }
+    }
+  }
+}
+
+function drawSprite(ctx, image, object, x, y, width, height) {
+  if (!image.complete || !image.naturalWidth) return false;
+  const frames = Math.max(1, Number(image.frameCount) || 1);
+  const animated = image.animatedStates?.includes(object.animationState);
+  const frame = animated ? Math.floor((object.animTicks ?? object.timer ?? 0) / 9) % frames : 0;
+  const sourceWidth = image.naturalWidth / frames;
+  ctx.save();
+  if ((object.face ?? object.direction ?? 1) < 0) {
+    ctx.translate(x + width, y);
+    ctx.scale(-1, 1);
+    ctx.drawImage(image, frame * sourceWidth, 0, sourceWidth, image.naturalHeight, 0, 0, width, height);
+  } else ctx.drawImage(image, frame * sourceWidth, 0, sourceWidth, image.naturalHeight, x, y, width, height);
+  ctx.restore();
+  return true;
+}
+
+function drawFallbackEnemy(ctx, object, x, y, width, height) {
+  const appearance = {
+    'giant-beetle': ['#593c90', '#8a64dd'], larva: ['#579326', '#9fdf38'],
+    spider: ['#763a87', '#d95bd8'], wasp: ['#a97814', '#ffd044'],
+    'enchanted-butterfly': ['#853d9d', '#ec7bc9'], ant: ['#a7461f', '#f26b32'],
+    grasshopper: ['#4e8121', '#a8e52f'], 'nest-fly': ['#554773', '#aa9bdf'],
+    centipede: ['#a76517', '#e89b29'], 'mushroom-guardian': ['#a63833', '#f4e0b1'],
+  }[object.enemyType] || ['#527c38', '#a4bd63'];
+  const bob = Math.floor(((object.timer || 0) / 8) % 2);
+  ctx.fillStyle = '#1d211d';
+  ctx.fillRect(x + 2, y + height - 3 + bob, Math.max(5, width - 4), 3);
+  ctx.fillStyle = appearance[0];
+  ctx.fillRect(x + 2, y + 4 + bob, Math.max(5, width - 4), Math.max(5, height - 6));
+  ctx.fillStyle = appearance[1];
+  ctx.fillRect(x + 4, y + 2 + bob, Math.max(3, width - 8), 4);
+  ctx.fillStyle = '#fff5d9'; ctx.fillRect(x + width - 7, y + 6 + bob, 3, 3);
+  ctx.fillStyle = '#202119'; ctx.fillRect(x + width - 6, y + 7 + bob, 1, 2);
+}
+
+function drawObject(ctx, state, object, index) {
+  const x = Math.round(object.x || 0), y = Math.round(object.y || 0);
+  const def = object.type === 'character' ? state.getCharacter(object.characterId) : object.type === 'enemy' ? state.getCharacter(object.enemyType) : null;
+  const width = object.width || (def?.frame?.[0] || (object.type === 'chest' ? 20 : 24));
+  const height = object.height || (def?.frame?.[1] || (object.type === 'chest' ? 16 : object.type === 'checkpoint' ? 28 : 20));
+  if (state.playing && (object.type === 'checkpoint' || object.type === 'boss-area')) return;
+  switch (object.type) {
+    case 'metal': {
+      ctx.fillStyle = '#163d54'; ctx.fillRect(x + 1, y + 1, 10, 10);
+      ctx.fillStyle = '#67d4ed'; ctx.fillRect(x + 3, y, 6, 2); ctx.fillRect(x + 2, y + 2, 8, 6);
+      ctx.fillStyle = '#e3fbff'; ctx.fillRect(x + 4, y + 2, 3, 3); break;
+    }
+    case 'character': {
+      if (drawSprite(ctx, def?.spriteAsset ? state.getSprite(def.spriteAsset, def.preview) : {}, object, x, y, width, height)) break;
+      ctx.fillStyle = '#286db3'; ctx.fillRect(x + 3, y + 6, width - 6, height - 8);
+      ctx.fillStyle = '#e8b680'; ctx.fillRect(x + 4, y + 1, width - 8, 7);
+      ctx.fillStyle = '#18211c'; ctx.fillRect(x + width - 5, y + 3, 2, 2); break;
+    }
+    case 'enemy': {
+      if (drawSprite(ctx, def?.spriteAsset ? state.getSprite(def.spriteAsset, def.preview) : {}, object, x, y, width, height)) {
+        if (object.enemyType === 'spider' && (object.state === 'drop' || object.state === 'hang')) {
+          ctx.strokeStyle = '#d4d4c8'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(x + width / 2, 0); ctx.lineTo(x + width / 2, y); ctx.stroke();
+        }
+        break;
+      }
+      drawFallbackEnemy(ctx, object, x, y, width, height); break;
+    }
+    case 'tree-module': {
+      const module = state.getTreeModule(object.moduleId), background = module?.layer === 'background';
+      ctx.fillStyle = background ? 'rgba(66,89,49,.72)' : '#673f26'; ctx.fillRect(x, y, width, height);
+      ctx.fillStyle = background ? 'rgba(36,61,38,.82)' : '#b57738';
+      if (module?.id.includes('ledge') || module?.id === 'root-floor') ctx.fillRect(x, y, width, Math.min(5, height));
+      if (module?.id === 'hollow-doorway') { ctx.fillStyle = '#19231e'; ctx.fillRect(x + width * .28, y + height * .34, width * .44, height * .66); }
+      break;
+    }
+    case 'chest':
+      ctx.fillStyle = '#422716'; ctx.fillRect(x, y + 3, 20, 13);
+      ctx.fillStyle = '#a66a2d'; ctx.fillRect(x + 1, y + 1, 18, 11);
+      ctx.fillStyle = '#e8be4e'; ctx.fillRect(x + 7, y + 5, 6, 5); break;
+    case 'checkpoint':
+      ctx.fillStyle = '#675032'; ctx.fillRect(x, y, 3, 28); ctx.fillStyle = '#e67448'; ctx.fillRect(x + 3, y, 15, 9); break;
+    case 'boss-area':
+      ctx.strokeStyle = '#bb4262'; ctx.setLineDash([5, 4]); ctx.strokeRect(x, y, width || 192, height || 144); ctx.setLineDash([]); break;
+    case 'tree-entrance': case 'tree-exit':
+      ctx.fillStyle = '#634326'; ctx.fillRect(x, y, 24, 32); ctx.fillStyle = '#19231e'; ctx.fillRect(x + 7, y + 9, 10, 23); break;
+    case 'character-switch':
+      ctx.fillStyle = '#4a78c5'; ctx.fillRect(x, y, 20, 20); ctx.fillStyle = '#f3ecd8'; ctx.fillRect(x + 7, y + 4, 6, 12); break;
+    case 'exit':
+      ctx.fillStyle = '#d7e4bd'; ctx.fillRect(x, y, 16, 32); ctx.fillStyle = '#477b55'; ctx.fillRect(x + 4, y + 4, 8, 10); break;
+    case 'platform':
+      ctx.fillStyle = '#795d3e'; ctx.fillRect(x, y, width, height); break;
+    default: break;
+  }
+  if (index === state.selectedObject) {
+    ctx.strokeStyle = '#fff06a'; ctx.lineWidth = 2;
+    ctx.strokeRect(x - 2, y - 2, width + 4, height + 4); ctx.lineWidth = 1;
+  }
+}
+
+function drawPixelHeart(ctx, x, y, active) {
+  ctx.fillStyle = active ? '#f04f57' : '#604544';
+  for (const [row, pattern] of ['11011', '11111', '01110', '00100'].entries()) {
+    for (let col = 0; col < pattern.length; col++) if (pattern[col] === '1') ctx.fillRect(x + col * 2, y + row * 2, 2, 2);
+  }
+}
+
+function drawHud(ctx, state) {
+  const { player } = state;
+  ctx.fillStyle = 'rgba(18,33,26,.82)'; ctx.fillRect(4, 4, 170, 28);
+  ctx.fillStyle = '#f6f1d9'; ctx.font = '8px monospace'; ctx.fillText(`LIV ${player.lives}`, 9, 14);
+  for (let i = 0; i < 3; i++) drawPixelHeart(ctx, 49 + i * 13, 7, i < player.health);
+  ctx.fillStyle = '#e4c464'; ctx.fillRect(98, 8, Math.min(60, player.flightEnergy / 5), 4);
+  ctx.strokeStyle = '#e4c464'; ctx.strokeRect(97.5, 7.5, 61, 5);
+  if (player.gameOver) {
+    ctx.fillStyle = 'rgba(15,24,19,.84)'; ctx.fillRect(27, 93, 202, 45);
+    ctx.fillStyle = '#fff2c8'; ctx.font = 'bold 14px monospace'; ctx.fillText('SLUTT PÅ LIV', 73, 113);
+    ctx.font = '9px monospace'; ctx.fillText('Trykk Enter for å prøve igjen', 53, 129);
+  }
+}
+
+export function drawScene(state) {
+  const { ctx, canvas, level, playing, cameraX, player } = state;
+  if (!level) return;
+  ctx.imageSmoothingEnabled = false;
+  drawBackground(ctx, state);
+  if (playing) { ctx.save(); ctx.translate(-cameraX, 0); }
+  drawTerrain(ctx, state);
+  for (let index = 0; index < level.objects.length; index++) drawObject(ctx, state, level.objects[index], index);
+
+  const px = playing ? oskarScreenX(player.x, cameraX) + cameraX : level.spawn.x;
+  const py = playing ? Math.round(player.y) : level.spawn.y;
+  const sprite = state.oskarImage;
+  if (sprite?.complete && sprite.naturalWidth) {
+    const frameCount = Math.max(1, Math.floor(sprite.naturalWidth / PLAYER_W));
+    const frame = playing && player.onGround && Math.abs(player.vx) > .2 ? oskarWalkFrame(player.animTicks, frameCount) : playing && !player.onGround ? (player.vy < 0 ? 2 : 4) : 0;
+    ctx.save();
+    if (playing && player.face < 0) {
+      ctx.translate(px + PLAYER_W, py); ctx.scale(-1, 1);
+      ctx.drawImage(sprite, frame * PLAYER_W, 0, PLAYER_W, PLAYER_H, 0, 0, PLAYER_W, PLAYER_H);
+    } else ctx.drawImage(sprite, frame * PLAYER_W, 0, PLAYER_W, PLAYER_H, px, py, PLAYER_W, PLAYER_H);
+    ctx.restore();
+  }
+  if (playing) {
+    ctx.restore();
+    drawHud(ctx, state);
+    ctx.fillStyle = '#f6f1d9'; ctx.font = '8px monospace';
+    ctx.fillText(`SPILLTEST · piltaster · hopp: mellomrom · metall: ${player.metal}`, 7, 43);
+  } else {
+    ctx.strokeStyle = 'rgba(28,54,42,.18)';
+    for (let x = 0; x <= level.width; x++) { ctx.beginPath(); ctx.moveTo(x * 16, 0); ctx.lineTo(x * 16, canvas.height); ctx.stroke(); }
+    for (let y = 0; y <= level.height; y++) { ctx.beginPath(); ctx.moveTo(0, y * 16); ctx.lineTo(canvas.width, y * 16); ctx.stroke(); }
+  }
+}

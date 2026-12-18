@@ -1,0 +1,44 @@
+# Editor playtest systems
+
+The browser playtest is a provisional gameplay sandbox. It uses the project's 60 Hz fixed-step simulation and is separate from the current NES ROM engine.
+
+## Oskar
+
+Oskar starts with three lives and three hearts. Contact damage removes one heart and grants temporary invulnerability. Losing the third heart costs a life and returns Oskar to the latest checkpoint. Falling out of the level also costs a life. When lives run out, Enter restarts the test with three lives and three hearts.
+
+The walk cycle advances on simulation ticks. Each pose is held for nine 60 Hz ticks. Oskar and the camera now use matching pixel rounding, which prevents a one-pixel camera-follow oscillation. The old cycle also selected poses from wall-clock time and advanced them too quickly. Both effects are corrected. Jump height and the measured SMB3 movement profile are unchanged.
+
+## Checkpoints
+
+Checkpoint objects are editor markers and are not rendered during play. Touching one stores a safe respawn coordinate based on the terrain underneath it. If there is no checkpoint, Oskar returns to the level spawn point.
+
+## Enemy behavior
+
+The catalog's behavior properties are copied into each placed enemy and can be adjusted in the selected character's editor. The playtest now interprets those values for the ten designs with supplied art.
+
+| Enemy | Playtest behavior |
+| --- | --- |
+| Giant beetle | Patrols and charges when Oskar enters its editable detection radius. A wall begins its recovery timer. |
+| Larva | Patrols forward and can drop into a gap. |
+| Spider | Waits above its placed anchor, drops when Oskar enters its vertical lane, pauses, then retracts. |
+| Wasp | Pursues Oskar in the air with a wavering path and editable speed and variation. |
+| Enchanted butterfly | Drifts across the route and gently pushes Oskar without dealing damage. |
+| Ant | Patrols and turns at walls and pit edges. |
+| Grasshopper | Patrols with a configurable hop interval and hop velocity. |
+| Centipede | Patrols, turns at holes, and hops over obstacles up to its configured height. |
+| Nest fly | Air-patrols around its initial position. |
+| Mushroom guardian | Holds its position and damages Oskar on contact. |
+
+Enemies use provisional one-pose crops from the supplied forest-enemy lineup. Movement adds simple bounce, direction changes, flight paths, or spider thread rendering. Unillustrated enemy placeholders still use generated colored pixel silhouettes.
+
+## Terrain and scenery
+
+The material picker uses five indexed terrain types. Dirt with a grass cap, stone, moss, forest floor, and root/bark. The fifth type is a provisional addition because the request named four materials while asking for five. The 16×16 artwork is cropped from `assets/worlds/concepts/terrain-blocks-reference.png`, converted to four-color NES-style palettes, and placed in `assets/worlds/forest-terrain-tiles-16x16.png`. Tile side edges are blended so repeating blocks do not have a dark outline on every cell.
+
+Forest scenery uses the user-supplied hollow-tree illustration, reduced to a transparent pixel-art element. Distant and nearer copies move at different rates behind the level camera. Interior/tree-root and withered-forest presets use alternate backdrop colors and shapes.
+
+## Known limits
+
+- These interactions run in the browser playtest. The assembled NES ROM does not yet contain this world simulation.
+- The supplied enemies have one still pose each. Their motion patterns are implemented, while full frame-by-frame art remains provisional.
+- A genuine one-way platform collision system and enemy projectiles remain future work.
