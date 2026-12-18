@@ -163,6 +163,14 @@ export function stepEnemies(level, player, frame = 0) {
   const remove = new Set();
   for (const enemy of level.objects) {
     if (enemy.type !== 'enemy') continue;
+    if (enemy.defeated) {
+      enemy.defeatFrames = (enemy.defeatFrames || 0) + 1;
+      enemy.vy = Math.min(4, (enemy.vy || 0) + .22);
+      enemy.x += enemy.defeatVx || 0;
+      enemy.y += enemy.vy;
+      if (enemy.y > level.height * CELL + 32) remove.add(enemy);
+      continue;
+    }
     const behavior = enemy.behavior || {};
     const kind = behavior.type || 'ground-patrol';
     const width = enemy.width || 16, height = enemy.height || 16;
@@ -225,18 +233,30 @@ export function stepEnemies(level, player, frame = 0) {
         hopSpeed: Number(behavior.hopSpeed) || -2.4,
       });
     } else if (kind === 'charge-on-detect') {
-      const detection = Math.max(1, Number(behavior.detectionRadiusBlocks) || 5) * CELL;
+      const detection = Math.max(1, Number(behavior.detectionRadiusBlocks) || 4) * CELL;
+      const dx = player.x + PLAYER_W / 2 - (enemy.x + width / 2);
       if (enemy.recovery > 0) enemy.recovery--;
-      else if (Math.abs(player.x - enemy.x) <= detection && Math.abs(player.y - enemy.y) < 64) {
-        enemy.direction = Math.sign(player.x - enemy.x) || enemy.direction || 1;
+      else if (Math.abs(dx) <= detection && Math.abs(player.y - enemy.y) < 64) {
+        enemy.direction = Math.sign(dx) || enemy.direction || 1;
         enemy.charging = true;
       }
       if (enemy.charging) {
+        if (Math.abs(dx) <= detection) enemy.direction = Math.sign(dx) || enemy.direction || 1;
         const lead = enemy.direction > 0 ? enemy.x + width + 2 : enemy.x - 2;
         if (solidAt(level, lead, enemy.y + height - 2)) {
           enemy.charging = false;
           enemy.recovery = Number(behavior.recoveryFrames) || 48;
-        } else enemy.x += enemy.direction * (Number(behavior.chargeSpeed) || 2.2);
+        } else {
+          const floorAhead = hasGroundWithin(level, lead, enemy.y + height + 2, 0);
+          if (!floorAhead && (enemy.vy || 0) === 0 && isEnemyGrounded(level, enemy)) enemy.vy = Number(behavior.gapJumpVelocity) || -2.8;
+          enemy.x += enemy.direction * (Number(behavior.chargeSpeed) || 2.2);
+          enemy.vy = Math.min(3, (enemy.vy || 0) + .22);
+          enemy.y += enemy.vy;
+          if (enemy.vy >= 0 && isEnemyGrounded(level, enemy)) {
+            enemy.y = Math.floor((enemy.y + height) / CELL) * CELL - height;
+            enemy.vy = 0;
+          }
+        }
       } else if (enemy.recovery === 0) groundPatrol(enemy, level, Number(behavior.patrolSpeed) || .3, { turnAtPits: true });
       enemy.animationState = enemy.charging ? 'charge' : 'move';
     } else if (kind === 'stationary-guard-placeholder') {
@@ -254,11 +274,19 @@ export function stepEnemies(level, player, frame = 0) {
     if (enemy.type !== 'enemy' || remove.has(enemy)) continue;
     const behavior = enemy.behavior || {};
     const width = enemy.width || 16, height = enemy.height || 16;
-    if (overlaps(player, enemy, PLAYER_W, PLAYER_H, width, height) && player.invulnerableFrames === 0) {
+    if (enemy.defeated || player.invulnerableFrames !== 0) continue;
+    if (!overlaps(player, enemy, PLAYER_W, PLAYER_H, width, height)) continue;
+    {
       if (player.vy > 0 && player.y + PLAYER_H - player.vy <= enemy.y + 7) {
         enemy.health--;
         player.vy = -2.5;
-        if (enemy.health <= 0) remove.add(enemy);
+        if (enemy.health <= 0) {
+          enemy.defeated = true;
+          enemy.animationState = 'defeated';
+          enemy.vy = -2.8;
+          enemy.defeatVx = Math.sign(enemy.x + width / 2 - (player.x + PLAYER_W / 2)) * .45;
+          enemy.charging = false;
+        }
       } else if (behavior.damage !== false && behavior.damageOnContact !== false) {
         damagePlayer(player);
       } else if (behavior.pushStrength) {

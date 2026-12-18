@@ -25,6 +25,16 @@ class EditorSiteBuildTests(unittest.TestCase):
         self.assertTrue((site / "editor" / library_name).is_file())
         self.assertTrue((site / "assets" / "worlds" / "editor-elements.json").is_file())
 
+    def test_golden_metal_pickup_is_nes_sized_pixel_art(self):
+        prepare_editor_art.make_metal_fragment()
+        width, height, rows = prepare_editor_art.read_png(ROOT / "assets" / "objects" / "metal-fragment-gold-16x16.png")
+        self.assertEqual((width, height), (16, 16))
+        self.assertTrue(any(rows[0][i] == 0 for i in range(3, width * 4, 4)))
+        colors = {tuple(row[i:i + 4]) for row in rows for i in range(0, width * 4, 4) if row[i + 3]}
+        self.assertTrue((ROOT / "assets" / "objects" / "metal-fragment-gold-16x16.png").is_file())
+        self.assertLessEqual(len(colors), 3)
+        self.assertGreaterEqual(len(colors), 3)
+
     def test_archive_terrain_source_is_adapted_without_losing_pixels_or_chr(self):
         prepare_editor_art.make_tiles_from_source_json()
         source_dir = ROOT / "assets" / "worlds" / "terrain-source"

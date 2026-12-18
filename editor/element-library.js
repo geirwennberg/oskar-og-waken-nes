@@ -45,7 +45,7 @@ export function createElementLibrary({terrainImage,treeImage,getCharacters,getTr
     addOptions('#characterCatalog','character',o=>{const c=getCharacters().find(x=>x.id===o.value);return c?{id:`character-${c.id}`,sourceId:c.id,name:c.name,category:'character',type:'character',size:c.frame,role:c.role,behavior:clone(c.behavior||{}),palette:c.palette||PALETTE_FALLBACK,spriteAsset:c.spriteAsset,preview:{kind:'character'},description:c.status}:null});
     addOptions('#chestContent','chest',o=>({id:`chest-${o.value}`,name:o.textContent,category:'chest',type:'chest',contents:{type:o.value,count:o.value==='blue-flame'?3:1},size:[20,16],collision:'solid',palette:['#482919','#a8692d','#e4bd43'],preview:{kind:'chest'}}));
     const tools=[['metal','Metallbit'],['checkpoint','Checkpoint'],['boss-area','Bossområde'],['tree-entrance','Treinngang'],['tree-exit','Treutgang'],['character-switch','Karakterbytte']];
-    for(const [id,name] of tools)items.push({id:`object-${id}`,sourceId:id,name,category:'object',type:id,size:[id==='boss-area'?192:24,id==='boss-area'?144:24],collision:id==='checkpoint'?'trigger':'none',palette:['#3e6638','#c28436','#ead152'],preview:{kind:id}});
+    for(const [id,name] of tools)items.push({id:`object-${id}`,sourceId:id,name,category:'object',type:id,size:id==='metal'?[16,16]:[id==='boss-area'?192:24,id==='boss-area'?144:24],collision:id==='metal'?'pickup':id==='checkpoint'?'trigger':'none',palette:['#41270f','#be7019','#ffdd52'],...(id==='metal'?{spriteAsset:'assets/objects/metal-fragment-gold-16x16.png'}:{}),preview:{kind:id==='metal'?'metal':id}});
     return items.map(item=>({...item,...overrides[item.id]}));
   }
   function all(){return [...builtins,...custom]}

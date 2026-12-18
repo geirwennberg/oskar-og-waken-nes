@@ -9,7 +9,8 @@ test('character bank includes supplied characters, bosses, and editable placehol
   for (const id of ['oskar','ingrid','waken','meiken','beiken','mjaufi','eikor','hubert','rotkongen','wizard','placeholder-enemy']) assert.ok(ids.has(id), `missing ${id}`);
   assert.ok(catalog.characters.some(character => character.category === 'boss-placeholder'));
   const byId = Object.fromEntries(catalog.characters.map(character => [character.id, character]));
-  assert.equal(byId['giant-beetle'].behavior.detectionRadiusBlocks, 5);
+  assert.equal(byId['giant-beetle'].behavior.detectionRadiusBlocks, 4);
+  assert.equal(byId['enchanted-beetle'].behavior.detectionRadiusBlocks, 4);
   assert.ok(byId['giant-beetle'].behavior.adjustable.includes('detectionRadiusBlocks'));
   assert.equal(byId['spider'].behavior.entry, 'from-screen-top');
   assert.equal(byId['wasp'].behavior.movementPattern, 'unpredictable-wavering');

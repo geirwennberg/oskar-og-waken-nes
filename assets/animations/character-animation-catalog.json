@@ -835,7 +835,7 @@
       ],
       "behavior": {
         "type": "charge-on-detect",
-        "detectionRadiusBlocks": 5,
+        "detectionRadiusBlocks": 4,
         "adjustable": [
           "detectionRadiusBlocks",
           "chargeSpeed",
@@ -1085,7 +1085,7 @@
       ],
       "behavior": {
         "type": "charge-on-detect",
-        "detectionRadiusBlocks": 5,
+        "detectionRadiusBlocks": 4,
         "adjustable": [
           "detectionRadiusBlocks",
           "chargeSpeed",

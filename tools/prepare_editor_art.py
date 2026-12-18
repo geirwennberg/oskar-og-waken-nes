@@ -154,6 +154,23 @@ def make_tiles(source_rows):
     write_png(ROOT / "assets/worlds/forest-terrain-tiles-16x16.png", 80, 32, [bytes(row) for row in atlas])
 
 
+
+def make_metal_fragment():
+    """Draw a compact four-color, 16x16 NES-style golden metal pickup."""
+    spans = {1:(7,8), 2:(6,9), 3:(5,10), 4:(4,11), 5:(3,12), 6:(2,13),
+             7:(1,14), 8:(1,14), 9:(1,14), 10:(2,13), 11:(3,12),
+             12:(4,11), 13:(5,10), 14:(6,9)}
+    pixels = [[0] * 16 for _ in range(16)]
+    for y, (left, right) in spans.items():
+        for x in range(left, right + 1):
+            pixels[y][x] = 1 if x in (left, right) else 2
+    for x, y in ((7, 3), (8, 3), (6, 4), (7, 4), (5, 5), (6, 5), (8, 6), (9, 7), (7, 9)):
+        if pixels[y][x]: pixels[y][x] = 3
+    palette = [(0, 0, 0, 0), (65, 39, 15, 255), (190, 112, 25, 255), (255, 221, 82, 255)]
+    rgba = [bytes(channel for value in row for channel in palette[value]) for row in pixels]
+    write_png(ROOT / "assets/objects/metal-fragment-gold-16x16.png", 16, 16, rgba)
+
+
 def make_tiles_from_source_json():
     """Adapt the original 2bpp terrain schema into the editor atlas and catalog."""
     import json
@@ -210,6 +227,7 @@ def make_tiles_from_source_json():
 
 def main():
     make_tiles_from_source_json()
+    make_metal_fragment()
 
     enemy_path = ROOT / "assets/characters/concepts/forest-enemy-lineup-concept.png"
     _, _, enemy_rows = read_png(enemy_path)

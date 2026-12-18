@@ -132,13 +132,37 @@ test('contact with a harmful enemy removes a heart and grants temporary invulner
   assert.equal(player.health,2);
 });
 
-test('a downward stomp defeats a normal one-hit enemy',()=>{
+test('a stomped enemy bounces up, tumbles, then falls off the board',()=>{
   const level=makeLevel(),player=makePlayer(level),enemy={type:'enemy',enemyType:'ant',x:24,y:176,width:16,height:16,behavior:{type:'ground-patrol',speed:.5}};
   player.x=24;player.y=150;player.vy=4;level.objects.push(enemy);
   stepEnemies(level,player,1);
-  assert.equal(level.objects.some(object=>object.type==='enemy'),false);
+  assert.equal(enemy.defeated,true);
+  assert.equal(level.objects.some(object=>object.type==='enemy'),true);
   assert.equal(player.health,3);
   assert.ok(player.vy<0);
+  stepEnemies(level,player,2);
+  assert.ok(enemy.y<176,'the defeated enemy should bounce upward');
+  for(let frame=3;frame<100;frame++)stepEnemies(level,player,frame);
+  assert.equal(level.objects.some(object=>object.type==='enemy'),false);
+});
+
+test('giant beetle waits for its four-block detection radius',()=>{
+  const level=makeLevel(),player=makePlayer(level),beetle={type:'enemy',enemyType:'giant-beetle',x:64,y:192,width:40,height:16,behavior:{type:'charge-on-detect',detectionRadiusBlocks:4,chargeSpeed:2.2,patrolSpeed:.3}};
+  level.objects.push(beetle);player.x=145;player.y=176;
+  stepEnemies(level,player,1);
+  assert.ok(!beetle.charging);
+  player.x=140;
+  stepEnemies(level,player,2);
+  assert.equal(beetle.charging,true);
+});
+
+test('charging beetle keeps pursuing and falls through a gap instead of stopping at its edge',()=>{
+  const level=makeLevel(),player=makePlayer(level),beetle={type:'enemy',enemyType:'giant-beetle',x:64,y:192,width:16,height:16,direction:1,charging:true,behavior:{type:'charge-on-detect',detectionRadiusBlocks:4,chargeSpeed:2.2,patrolSpeed:.3}};
+  level.tiles[13*level.width+5]=0;level.tiles[13*level.width+6]=0;
+  player.x=150;player.y=176;level.objects.push(beetle);
+  for(let frame=1;frame<40;frame++)stepEnemies(level,player,frame);
+  assert.ok(beetle.x>112,'the charge should continue across the gap');
+  assert.ok(beetle.y>=176,'gravity should make the beetle fall and land again');
 });
 
 test('ant turns around at a hole while larva continues and falls into it',()=>{

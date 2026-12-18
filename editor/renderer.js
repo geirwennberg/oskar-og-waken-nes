@@ -143,9 +143,11 @@ function drawObject(ctx, state, object, index) {
   if (state.playing && (object.type === 'checkpoint' || object.type === 'boss-area')) return;
   switch (object.type) {
     case 'metal': {
-      ctx.fillStyle = '#163d54'; ctx.fillRect(x + 1, y + 1, 10, 10);
-      ctx.fillStyle = '#67d4ed'; ctx.fillRect(x + 3, y, 6, 2); ctx.fillRect(x + 2, y + 2, 8, 6);
-      ctx.fillStyle = '#e3fbff'; ctx.fillRect(x + 4, y + 2, 3, 3); break;
+      const shardImage = state.getSprite?.('assets/objects/metal-fragment-gold-16x16.png', { frameCount: 1 });
+      if (drawSprite(ctx, shardImage || {}, object, x - 4, y - 4, 16, 16)) break;
+      ctx.fillStyle = '#493016'; ctx.fillRect(x + 1, y + 3, 7, 5); ctx.fillRect(x + 3, y + 1, 4, 9);
+      ctx.fillStyle = '#d78a24'; ctx.fillRect(x + 2, y + 3, 5, 5); ctx.fillRect(x + 4, y + 2, 3, 7);
+      ctx.fillStyle = '#ffe56a'; ctx.fillRect(x + 3, y + 2, 2, 3); ctx.fillRect(x + 2, y + 4, 2, 2); break;
     }
     case 'character': {
       if (drawSprite(ctx, def?.spriteAsset ? state.getSprite(def.spriteAsset, def.preview) : {}, object, x, y, width, height)) break;
@@ -154,7 +156,13 @@ function drawObject(ctx, state, object, index) {
       ctx.fillStyle = '#18211c'; ctx.fillRect(x + width - 5, y + 3, 2, 2); break;
     }
     case 'enemy': {
-      if (drawSprite(ctx, def?.spriteAsset ? state.getSprite(def.spriteAsset, def.preview) : {}, object, x, y, width, height)) {
+      const enemyImage = def?.spriteAsset ? state.getSprite(def.spriteAsset, def.preview) : {};
+      if (object.defeated) {
+        ctx.save(); ctx.translate(x + width / 2, y + height / 2); ctx.rotate((object.defeatFrames || 0) * .14);
+        if (!drawSprite(ctx, enemyImage, object, -width / 2, -height / 2, width, height)) drawFallbackEnemy(ctx, object, -width / 2, -height / 2, width, height);
+        ctx.restore(); break;
+      }
+      if (drawSprite(ctx, enemyImage, object, x, y, width, height)) {
         if (object.enemyType === 'spider' && (object.state === 'drop' || object.state === 'hang')) {
           ctx.strokeStyle = '#d4d4c8'; ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(x + width / 2, 0); ctx.lineTo(x + width / 2, y); ctx.stroke();
@@ -253,7 +261,8 @@ export function drawScene(state) {
   drawTerrain(ctx, state);
   for (let index = 0; index < level.objects.length; index++) if(level.objects[index].type!=='custom-element'||level.objects[index].layer!=='background')drawObject(ctx, state, level.objects[index], index);
 
-  const px = playing ? oskarScreenX(player.x, cameraX) + cameraX : level.spawn.x;
+  if (playing) ctx.restore();
+  const px = playing ? Math.round(player.x - cameraX) : level.spawn.x;
   const py = playing ? Math.round(player.y) : level.spawn.y;
   const sprite = state.oskarImage;
   if (sprite?.complete && sprite.naturalWidth) {
@@ -267,7 +276,6 @@ export function drawScene(state) {
     ctx.restore();
   }
   if (playing) {
-    ctx.restore();
     drawHud(ctx, state);
     ctx.fillStyle = '#f6f1d9'; ctx.font = '8px monospace';
     ctx.fillText(`SPILLTEST · piltaster · hopp: mellomrom · metall: ${player.metal}`, 7, 43);

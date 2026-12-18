@@ -31,6 +31,8 @@ The catalog's behavior properties are copied into each placed enemy and can be a
 
 Enemies use provisional one-pose crops from the supplied forest-enemy lineup. Movement adds simple bounce, direction changes, flight paths, or spider thread rendering. Unillustrated enemy placeholders still use generated colored pixel silhouettes.
 
+The giant beetle now waits until Oskar is within four blocks, can jump across short gaps during a charge, and falls when it leaves the ground. Stomped enemies bounce, tumble, and continue falling through the level before removal. Gold metal pickups use a 16×16 four-color sprite.
+
 ## Terrain and scenery
 
 The material picker uses the five 16×16 metatiles in `assets/worlds/terrain-source/source.json`: dark soil, grass top, moss, roots, and stone detail. The source includes 2bpp pixel rows, NES palette indices, collision and repeat metadata, plus CHR tile data. `tools/prepare_editor_art.py` builds the editor atlas from those original indexed pixels. Grass and moss are surface caps rendered over their recommended soil fill. The editor's JSON library can preview and save pixel-row edits locally, then rebuilds the visible terrain atlas. The source README notes that ROM integration and physical NES output have not been tested.
