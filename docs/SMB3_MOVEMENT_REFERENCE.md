@@ -28,8 +28,9 @@ The browser playtest currently starts with these values. They are initial calibr
 | Ground acceleration | 0.055 px/frame² | Reaches the cap in roughly 46 frames |
 | Ground friction | 0.16 px/frame² | Approximation pending frame-by-frame comparison |
 | Air control | 0.035 px/frame² | Keeps existing air momentum while allowing correction |
-| Held-jump gravity | 0.12 px/frame² | Approximation for variable jump height |
-| Released-jump/fall gravity | 0.25 px/frame² | Approximation pending short-hop measurement |
+| Held-jump gravity | 0.11 px/frame² | Tuned to reproduce the measured held-jump height |
+| Released-jump gravity | 0.39 px/frame² | Short-hop approximation tuned to the one-frame tap height |
+| Falling gravity | 0.25 px/frame² | Approximation for descent before the terminal-speed cap |
 | Initial jump velocity | -4 px/frame | Full-speed reference magnitude used as a starting point |
 | Maximum fall speed | 4 px/frame | Reference terminal fall speed |
 

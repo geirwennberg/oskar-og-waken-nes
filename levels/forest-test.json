@@ -4,12 +4,36 @@
   "provisional": true,
   "width": 64,
   "height": 15,
-  "spawn": {"x": 24, "y": 160},
+  "spawn": {
+    "x": 24,
+    "y": 160
+  },
   "tiles": [],
   "objects": [
-    {"type": "platform", "x": 0, "y": 208, "width": 512, "height": 32},
-    {"type": "metal", "x": 192, "y": 176}
+    {
+      "type": "platform",
+      "x": 0,
+      "y": 208,
+      "width": 512,
+      "height": 32
+    },
+    {
+      "type": "metal",
+      "x": 192,
+      "y": 176
+    }
   ],
-  "physics": {"walkSpeed": 1.5, "runSpeed": 2.5, "acceleration": 0.055, "groundFriction": 0.16, "airControl": 0.035, "jumpGravity": 0.12, "gravity": 0.25, "jumpVelocity": -4, "maxFallSpeed": 4},
+  "physics": {
+    "walkSpeed": 1.5,
+    "runSpeed": 2.5,
+    "acceleration": 0.055,
+    "groundFriction": 0.16,
+    "airControl": 0.035,
+    "jumpGravity": 0.11,
+    "jumpReleaseGravity": 0.39,
+    "gravity": 0.25,
+    "jumpVelocity": -4,
+    "maxFallSpeed": 4
+  },
   "notes": "Starter data for editor integration. Movement values are provisional calibration targets based on documented SMB3 measurements."
 }

@@ -34,7 +34,7 @@ export function stepPlayer(player, level, keys) {
     player.vy = p.jumpVelocity;
     player.onGround = false;
   }
-  const gravity = player.vy < 0 && keys.has(' ') ? p.jumpGravity : p.gravity;
+  const gravity = player.vy < 0 ? (keys.has(' ') ? p.jumpGravity : (p.jumpReleaseGravity ?? p.gravity)) : p.gravity;
   player.vy = Math.min(p.maxFallSpeed, player.vy + gravity);
   player.x += player.vx;
   if (solidAt(level, player.x, player.y + 3) || solidAt(level, player.x + PLAYER_W - 1, player.y + 3) || solidAt(level, player.x, player.y + PLAYER_H - 2) || solidAt(level, player.x + PLAYER_W - 1, player.y + PLAYER_H - 2)) {

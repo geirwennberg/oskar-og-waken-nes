@@ -12,7 +12,7 @@
         16,
         32
       ],
-      "status": "reference-provided; sprite provisional",
+      "status": "reference-provided; side-profile playtest draft",
       "palette": [
         "sandy brown",
         "blue",
@@ -82,15 +82,16 @@
           "source": "key and lock frames"
         }
       ],
-      "spriteAsset": "assets/characters/nes/oskar_16x32.png",
+      "spriteAsset": "assets/characters/concepts/oskar-profile-walk-16x32.png",
       "preview": {
         "frameCount": 6,
         "animatedStates": [
-          "walk"
+          "walk",
+          "run"
         ],
         "trimTransparent": false,
-        "status": "provisional-cycle",
-        "sourceAsset": "assets/characters/oskar_provisional_walk_16x32.png",
+        "status": "profile-walk-draft",
+        "sourceAsset": "assets/characters/concepts/oskar-profile-walk-16x32.png",
         "sourceTrimTransparent": false
       }
     },

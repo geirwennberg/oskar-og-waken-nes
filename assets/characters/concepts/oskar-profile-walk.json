@@ -1,0 +1,17 @@
+{
+  "id": "oskar-profile-walk-draft",
+  "status": "review-draft",
+  "frame": [
+    16,
+    32
+  ],
+  "frameCount": 6,
+  "direction": "right-facing side profile; mirror horizontally for left movement",
+  "baseline": "transparent padding at bottom is kept to one pixel across the six walk frames",
+  "notes": [
+    "Created from the supplied illustrated Oskar sheet and profile walk concept.",
+    "Walk frames are used while grounded. Airborne poses are selected by vertical movement.",
+    "Draft asset for the browser playtest, pending pixel cleanup.",
+    "Profile sprites are baseline-aligned to remove the visible gap under the earlier front-facing study."
+  ]
+}

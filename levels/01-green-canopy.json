@@ -5718,13 +5718,14 @@
   ],
   "physics": {
     "walkSpeed": 1.5,
-    "runSpeed": 2.7,
-    "acceleration": 0.15,
-    "groundFriction": 0.2,
-    "airControl": 0.06,
-    "jumpGravity": 0.17,
-    "gravity": 0.28,
-    "jumpVelocity": -5.2,
-    "maxFallSpeed": 4.5
+    "runSpeed": 2.5,
+    "acceleration": 0.055,
+    "groundFriction": 0.16,
+    "airControl": 0.035,
+    "jumpGravity": 0.11,
+    "jumpReleaseGravity": 0.39,
+    "gravity": 0.25,
+    "jumpVelocity": -4,
+    "maxFallSpeed": 4
   }
 }
