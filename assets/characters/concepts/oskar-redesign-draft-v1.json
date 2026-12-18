@@ -1,0 +1,12 @@
+{
+  "id": "oskar-redesign-draft-v1",
+  "status": "review-draft-not-used-in-game",
+  "frame": [16, 32],
+  "frameCount": 6,
+  "source": "Generated concept based on the illustrated Oskar design sheet, then reduced with nearest-neighbor sampling.",
+  "notes": [
+    "Preserves sandy hair, peach face, blue shirt, grey trousers, and green-white shoes.",
+    "Front-facing pose follows the supplied walking-cycle reference.",
+    "Needs manual pixel cleanup and closer silhouette matching before use as production art."
+  ]
+}
