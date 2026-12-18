@@ -17,7 +17,8 @@ def copy_tree(source: str, target: str) -> None:
 
 def versioned_url(path: str) -> str:
     digest = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:12]
-    return f"{Path(path).name}?v={digest}"
+    source = Path(path)
+    return f"{source.stem}.{digest}{source.suffix}"
 
 
 def main() -> None:
@@ -33,7 +34,8 @@ def main() -> None:
     shutil.copy2(ROOT / "tools" / "level-binary.js", SITE / "tools" / "level-binary.js")
     editor_html = SITE / "editor" / "index.html"
     html = editor_html.read_text(encoding="utf-8")
-    html = html.replace('src="app.js"', f'src="{versioned_url("editor/app.js")}"')
+    app_url = versioned_url("editor/app.js")
+    html = html.replace('src="app.js"', f'src="{app_url}"')
     editor_html.write_text(html, encoding="utf-8")
     app_path = SITE / "editor" / "app.js"
     app = app_path.read_text(encoding="utf-8")
@@ -41,7 +43,10 @@ def main() -> None:
     binary_url = versioned_url("tools/level-binary.js")
     app = app.replace("from './playtest.js'", f"from './{playtest_url}'")
     app = app.replace("from '../tools/level-binary.js'", f"from '../tools/{binary_url}'")
-    app_path.write_text(app, encoding="utf-8")
+    (SITE / "editor" / app_url).write_text(app, encoding="utf-8")
+    (SITE / "editor" / "playtest.js").rename(SITE / "editor" / playtest_url)
+    (SITE / "tools" / "level-binary.js").rename(SITE / "tools" / binary_url)
+    app_path.unlink()
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
     (SITE / "index.html").write_text(
         '<!doctype html><html lang="nb"><meta charset="utf-8">'
