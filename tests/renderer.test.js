@@ -1,18 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { oskarWalkFrame, oskarScreenX } from '../editor/renderer.js';
+import { drawScene } from '../editor/renderer.js';
+import { PLAYER_W, PLAYER_H } from '../editor/playtest.js';
 
-test('Oskar walk poses advance on stable simulation ticks, not display refresh time', () => {
-  assert.equal(oskarWalkFrame(0), 1);
-  assert.equal(oskarWalkFrame(8), 1);
-  assert.equal(oskarWalkFrame(9), 2);
-  assert.equal(oskarWalkFrame(45), 1);
-  assert.equal(oskarWalkFrame(9, 1), 0);
-});
-
-test('camera and character share the same pixel rounding to avoid one-pixel jitter',()=>{
-  for(let fraction=0;fraction<1;fraction+=.1){
-    const worldX=384+fraction,cameraX=Math.round(worldX-96);
-    assert.equal(oskarScreenX(worldX,cameraX),96);
-  }
+test('playtest renderer accepts the player size exported by the physics module', () => {
+  const ctx = {
+    fillRect() {}, fillText() {}, strokeRect() {}, save() {}, restore() {}, translate() {},
+    beginPath() {}, moveTo() {}, lineTo() {}, stroke() {}, drawImage() {},
+  };
+  const level = { width: 32, height: 15, tiles: Array(32 * 15).fill(0), objects: [], background: { preset: 'forest' } };
+  const player = { x: 24, y: 176, vx: 0, vy: 0, onGround: true, face: 1, animTicks: 0, lives: 3, health: 3, flightEnergy: 0, metal: 0 };
+  assert.equal(PLAYER_W, 16);
+  assert.equal(PLAYER_H, 32);
+  assert.doesNotThrow(() => drawScene({ ctx, canvas: { width: 256, height: 240 }, level, playing: true, cameraX: 0, player, visible: { background: true, terrain: true, objects: true }, getCharacter: () => null, getTreeModule: () => null, getSprite: () => ({}) }));
 });

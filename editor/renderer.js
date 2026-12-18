@@ -1,3 +1,5 @@
+import { PLAYER_W, PLAYER_H } from './playtest.js';
+
 export function oskarWalkFrame(animationTicks, frameCount = 6, ticksPerPose = 9) {
   if (frameCount <= 1) return 0;
   return 1 + Math.floor(animationTicks / ticksPerPose) % (frameCount - 1);
