@@ -1,5 +1,5 @@
 const clone=value=>JSON.parse(JSON.stringify(value));
-const labels={terrain:'Terreng',background:'Bakgrunn',platform:'Plattform',backgroundModule:'Bakgrunnsmodul','background-module':'Bakgrunnsmodul',enemy:'Fiende',character:'Figur',chest:'Kiste',object:'Objekt',scenery:'Dekor'};
+const labels={all:'Alle',terrain:'Terreng',background:'Bakgrunn',platform:'Plattform',backgroundModule:'Bakgrunnsmodul','background-module':'Bakgrunnsmodul',enemy:'Fiende',character:'Figur',chest:'Kiste',object:'Objekt',scenery:'Dekor'};
 const PALETTE_FALLBACK=['#315c36','#77a83e','#b97838','#523a27'];
 
 function previewCanvas(canvas,item,{terrainImage,treeImage}){
@@ -31,7 +31,7 @@ function previewCanvas(canvas,item,{terrainImage,treeImage}){
 previewCanvas.cache=new Map();
 
 export function createElementLibrary({terrainImage,treeImage,getCharacters,getTreeModules,getTerrainMaterials=()=>[],onPlace,onEnemyUpdate,onTerrainUpdate=()=>{},initialElements=[]}){
-  const categorySelect=document.querySelector('#elementCategory'),grid=document.querySelector('#elementCards'),preview=document.querySelector('#elementPreview'),editor=document.querySelector('#elementJson'),editorPanel=document.querySelector('#elementJsonEditor'),toggleJson=document.querySelector('#toggleElementJson'),status=document.querySelector('#elementStatus');
+  const categorySelect=document.querySelector('#elementCategory'),tabs=document.querySelector('#elementTabs'),grid=document.querySelector('#elementCards'),preview=document.querySelector('#elementPreview'),editor=document.querySelector('#elementJson'),editorPanel=document.querySelector('#elementJsonEditor'),toggleJson=document.querySelector('#toggleElementJson'),status=document.querySelector('#elementStatus');
   let builtins=[],custom=clone(initialElements),overrides={},selected=null;
   try{const saved=JSON.parse(localStorage.getItem('oow-element-library-v1')||'{}');if(Array.isArray(saved.custom))custom=[...custom.filter(item=>!saved.custom.some(savedItem=>savedItem.id===item.id)),...saved.custom];overrides=saved.overrides||{}}catch{}
 
@@ -56,9 +56,25 @@ export function createElementLibrary({terrainImage,treeImage,getCharacters,getTr
   function all(){return [...builtins,...custom]}
   function setJsonEditorOpen(open){editorPanel.hidden=!open;toggleJson.setAttribute('aria-expanded',String(open));toggleJson.textContent=open?'Skjul JSON':'Rediger JSON'}
   function pick(item){selected=item;editor.value=JSON.stringify(item,null,2);previewCanvas(preview,item,{terrainImage,treeImage});status.textContent=`${item.name} · ${labels[item.category]||item.category} · ${item.size?.join('×')||'størrelse mangler'} px`}
-  function refresh(){builtins=collectBuiltins();const filter=categorySelect.value;grid.innerHTML='';for(const item of all().filter(x=>filter==='all'||x.category===filter)){const card=document.createElement('button');card.type='button';card.className='element-card';card.title=`${item.name} · ${labels[item.category]||item.category}`;const mini=document.createElement('canvas');mini.width=64;mini.height=48;previewCanvas(mini,item,{terrainImage,treeImage});const name=document.createElement('span');name.textContent=item.name;const tag=document.createElement('small');tag.textContent=labels[item.category]||item.category;card.append(mini,name,tag);card.onclick=()=>pick(item);grid.append(card)}}
+  function makeCategoryTabs(){
+    if(!tabs)return;
+    for(const option of categorySelect.options){
+      const button=document.createElement('button');button.type='button';button.className='element-tab';button.id=`element-tab-${option.value}`;button.dataset.category=option.value;button.setAttribute('role','tab');button.setAttribute('aria-controls','elementCards');
+      const title=document.createElement('span');title.textContent=option.textContent;const count=document.createElement('small');count.className='element-tab-count';count.setAttribute('aria-hidden','true');button.append(title,count);
+      button.onclick=()=>{categorySelect.value=option.value;categorySelect.dispatchEvent(new Event('change',{bubbles:true}))};
+      button.onkeydown=event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const buttons=[...tabs.querySelectorAll('[role="tab"]')],index=buttons.indexOf(button);const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[next].focus();buttons[next].click()};
+      tabs.append(button);
+    }
+  }
+  function updateCategoryTabs(){
+    if(!tabs)return;
+    const items=all(),active=categorySelect.value;
+    for(const button of tabs.querySelectorAll('[role="tab"]')){const category=button.dataset.category;const count=category==='all'?items.length:items.filter(item=>item.category===category).length;button.setAttribute('aria-selected',String(category===active));button.tabIndex=category===active?0:-1;button.querySelector('.element-tab-count').textContent=String(count)}
+    const selectedTab=tabs.querySelector(`[data-category="${CSS.escape(active)}"]`);if(selectedTab)grid.setAttribute('aria-labelledby',selectedTab.id);
+  }
+  function refresh(){builtins=collectBuiltins();const filter=categorySelect.value;grid.innerHTML='';for(const item of all().filter(x=>filter==='all'||x.category===filter)){const card=document.createElement('button');card.type='button';card.className='element-card';card.title=`${item.name} · ${labels[item.category]||item.category}`;const mini=document.createElement('canvas');mini.width=64;mini.height=48;previewCanvas(mini,item,{terrainImage,treeImage});const name=document.createElement('span');name.textContent=item.name;const tag=document.createElement('small');tag.textContent=labels[item.category]||item.category;card.append(mini,name,tag);card.onclick=()=>pick(item);grid.append(card)}updateCategoryTabs()}
   function persist(){localStorage.setItem('oow-element-library-v1',JSON.stringify({custom,overrides}));refresh()}
-  categorySelect.onchange=refresh;
+  makeCategoryTabs();categorySelect.onchange=refresh;
   toggleJson.onclick=()=>setJsonEditorOpen(editorPanel.hidden);
   grid.addEventListener('click',event=>{const card=event.target.closest('.element-card');if(!card)return;const item=all().find(x=>`${x.name} · ${labels[x.category]||x.category}`===card.title);if(item)pick(item)});
   editor.addEventListener('input',()=>{try{const value=JSON.parse(editor.value);previewCanvas(preview,value,{terrainImage,treeImage});status.textContent='Forhåndsvisning oppdatert · lagre for å bruke JSON-en'}catch{status.textContent='JSON-en er ikke gyldig ennå'}});

@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Reorganized the editor around a full-width, top-of-page build/playtest workspace with the level canvas, drawing tools, and material previews visible before advanced controls.
+- Added keyboard-accessible category tabs with live item counts for terrain, backgrounds, platforms, modules, enemies, characters, chests, objects, and decoration.
 - Imported the Tilbuttskogen v2 asset pack with five 16-variant terrain autotile sets, source CHR banks, and two revised panoramic forests.
 - Replaced the editor's default forest artwork with Frisk Tilbuttskog and added Syk Tilbuttskog as a selectable, previewed background.
 - Added 7/8 horizontal parallax to the upper forest band and 1:1 scrolling to the lower band in the browser editor playtest.

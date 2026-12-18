@@ -94,3 +94,9 @@ Install or provide a usable cc65 toolchain, build and inspect the ROM, then impl
 - Added a three-life / three-heart HUD, contact damage, brief invulnerability, stomp defeats, life loss and restart behavior. Checkpoint markers now act as respawn triggers and are hidden during play.
 - Added a two-speed parallax forest background from the supplied hollow-tree illustration. Interior and withered presets use alternate backdrop treatments.
 - Automated checks cover the new behavior and life/checkpoint systems. The browser preview is being rebuilt and will be visually checked before publication.
+
+## Editor workspace usability
+- Promoted the level canvas and playtest button to a full-width workspace at the top of the editor.
+- Grouped drawing tools, layer visibility/locks, enemy choice, and chest contents directly under the canvas.
+- Replaced the element category dropdown with keyboard-accessible tabs that filter the preview cards and show per-category item counts.
+- `make test` passes 41 Node tests and 9 Python tests. `git diff --check` passes. The local preview server could not be started because this environment blocks socket binding. The rebuilt public preview still needs browser verification.

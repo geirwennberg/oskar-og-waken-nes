@@ -97,6 +97,19 @@ class EditorSiteBuildTests(unittest.TestCase):
         self.assertIn('value="forest">Frisk Tilbuttskog', html)
         self.assertIn('value="sick-forest">Syk Tilbuttskog', html)
 
+    def test_editor_opens_on_workspace_with_category_tabs(self):
+        html = (ROOT / "editor" / "index.html").read_text()
+        self.assertLess(html.index('id="stagePanel"'), html.index('id="editorControls"'))
+        self.assertLess(html.index('id="elementTabs"'), html.index('id="canvasWrap"'))
+        self.assertIn('id="play" class="primary-action"', html)
+        self.assertIn('role="tablist" aria-label="Elementkategorier"', html)
+        self.assertIn('id="elementCards" class="element-cards" role="tabpanel"', html)
+        for category in ("terrain", "background", "platform", "background-module", "enemy", "character", "chest", "object", "scenery"):
+            self.assertIn(f'<option value="{category}">', html)
+        library = (ROOT / "editor" / "element-library.js").read_text()
+        self.assertIn("makeCategoryTabs()", library)
+        self.assertIn("aria-selected", library)
+
 
 if __name__ == "__main__":
     unittest.main()
