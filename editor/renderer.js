@@ -157,6 +157,18 @@ function drawFallbackEnemy(ctx, object, x, y, width, height) {
   ctx.fillStyle = '#202119'; ctx.fillRect(x + width - 6, y + 7 + bob, 1, 2);
 }
 
+export function objectBounds(object,getCharacter=()=>null){
+  const character=object.type==='character'?getCharacter(object.characterId):object.type==='enemy'?getCharacter(object.enemyType):null;
+  const width=Number(object.width)||character?.frame?.[0]||(object.type==='boss-area'?192:object.type==='chest'?20:object.type==='exit'?16:object.type==='checkpoint'?16:object.type==='tree-module'?16:24);
+  const height=Number(object.height)||character?.frame?.[1]||(object.type==='boss-area'?144:object.type==='chest'?16:object.type==='checkpoint'?28:object.type==='exit'?32:object.type==='tree-module'?16:20);
+  const left=Number(object.x)||0,top=Number(object.y)||0;
+  return{left,top,right:left+width,bottom:top+height,width,height};
+}
+export function objectIntersectsCell(object,column,row,cellSize=16,getCharacter=()=>null){
+  const bounds=objectBounds(object,getCharacter),left=column*cellSize,top=row*cellSize;
+  return bounds.left<left+cellSize&&bounds.right>left&&bounds.top<top+cellSize&&bounds.bottom>top;
+}
+
 function drawObject(ctx, state, object, index) {
   const x = Math.round(object.x || 0), y = Math.round(object.y || 0);
   const def = object.type === 'character' ? state.getCharacter(object.characterId) : object.type === 'enemy' ? state.getCharacter(object.enemyType) : null;
@@ -311,7 +323,8 @@ export function drawScene(state) {
     const object=level.objects[index];
     if(object.type!=='enemy'&&object.type!=='character')continue;
     const def=state.getCharacter(object.type==='enemy'?object.enemyType:object.characterId);
-    actors.push({kind:'object',object,index,y:(object.y||0)+(object.height||def?.frame?.[1]||16),rank:1});
+    const bounds=objectBounds(object,state.getCharacter),drawBehindPlayer=object.type==='character'&&def?.category==='story-npc';
+    actors.push({kind:'object',object,index,y:bounds.bottom,rank:drawBehindPlayer?-1:1});
   }
   actors.sort((a,b)=>a.y-b.y||a.rank-b.rank);
   for(const actor of actors){

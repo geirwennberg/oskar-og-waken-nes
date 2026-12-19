@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { drawScene } from '../editor/renderer.js';
+import { drawScene, objectBounds, objectIntersectsCell } from '../editor/renderer.js';
 import { PLAYER_W, PLAYER_H } from '../editor/playtest.js';
 
 test('playtest renderer accepts the player size exported by the physics module', () => {
@@ -38,6 +38,27 @@ test('same-depth enemies are rendered in front of Oskar',()=>{
   drawScene({ctx,canvas:{width:256,height:240},level,playing:true,cameraX:0,player,oskarImage,visible:{background:false,terrain:false,objects:true},getCharacter:()=>({frame:[16,32],spriteAsset:'enemy'}),getTreeModule:()=>null,getSprite:()=>enemyImage});
   const oskarIndex=draws.findIndex(draw=>draw.image===oskarImage),enemyIndex=draws.findIndex(draw=>draw.image===enemyImage);
   assert.ok(oskarIndex>=0&&enemyIndex>oskarIndex,'enemy should be drawn after Oskar when their feet are level');
+});
+
+test('eraser geometry uses reference sprite size when an older story character has no saved dimensions',()=>{
+  const eikor={type:'character',characterId:'eikor',x:160,y:128};
+  const getCharacter=id=>id==='eikor'?{frame:[48,48],category:'story-npc'}:null;
+  assert.deepEqual(objectBounds(eikor,getCharacter),{left:160,top:128,right:208,bottom:176,width:48,height:48});
+  assert.equal(objectIntersectsCell(eikor,12,8,16,getCharacter),true);
+  assert.equal(objectIntersectsCell(eikor,9,8,16,getCharacter),false);
+  const chest={type:'chest',x:158,y:130,width:20,height:16};
+  assert.equal(objectIntersectsCell(chest,10,8),true,'the adjacent tile overlapping the chest hitbox can erase it');
+});
+
+test('story guide characters draw behind Oskar at the same ground depth',()=>{
+  const draws=[],eikorImage={complete:true,naturalWidth:192,naturalHeight:48},oskarImage={complete:true,naturalWidth:96,naturalHeight:32};
+  const ctx={fillRect(){},fillText(){},strokeText(){},strokeRect(){},save(){},restore(){},translate(){},scale(){},rotate(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},drawImage(image,...args){draws.push({image,args})}};
+  const level={width:32,height:15,tiles:Array(32*15).fill(0),objects:[{type:'character',characterId:'eikor',x:24,y:160,width:48,height:48}],spawn:{x:24,y:176},background:{preset:'forest'}};
+  const player={x:24,y:176,vx:0,vy:0,onGround:true,face:1,animTicks:0,lives:3,health:3,flightEnergy:0,blueFlameAmmo:10,metal:0};
+  const getCharacter=id=>id==='eikor'?{frame:[48,48],category:'story-npc',spriteAsset:'eikor.png',preview:{frameCount:4}}:null;
+  drawScene({ctx,canvas:{width:256,height:240},level,playing:true,cameraX:0,player,oskarImage,visible:{background:false,terrain:false,objects:true},getCharacter,getTreeModule:()=>null,getSprite:()=>eikorImage});
+  const eikorIndex=draws.findIndex(draw=>draw.image===eikorImage),oskarIndex=draws.findIndex(draw=>draw.image===oskarImage);
+  assert.ok(eikorIndex>=0&&oskarIndex>eikorIndex,'Oskar should be composited in front of the story-guide sprite');
 });
 
 test('playtest HUD shows subtle lives and hearts in the upper-left without a dark panel', () => {

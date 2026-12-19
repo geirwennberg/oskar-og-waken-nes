@@ -52,7 +52,7 @@ test('canvas painting follows and interpolates pointer drags, with chest anchore
   assert.match(app,/function paintAlong\(e\)/);
   assert.match(app,/function paintOneCell\(x,y\)/);
   assert.match(app,/else if\(tool==='chest'\)\{const width=20,height=16;level\.objects\.push\(\{type:'chest',x:px\+\(cell-width\)\/2,y:py\+\(cell-height\)\/2/);
-  assert.match(app,/ox>=right\|\|ox\+ow<=left\|\|oy>=bottom\|\|oy\+oh<=top/);
+  assert.match(app,/objectIntersectsCell\(o,x,y,cell,characterById\)/);
 });
 
 test('undo is in the canvas toolbar and history is not truncated',async()=>{
