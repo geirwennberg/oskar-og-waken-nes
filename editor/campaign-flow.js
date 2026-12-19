@@ -1,6 +1,6 @@
 export const DEFAULT_CAMPAIGN_FLOW={
   version:1,
-  startScreen:{title:'Oskar&Ingrid The Quest of Tobut Forest',startLabel:'Start',introPages:[{id:'intro-1',title:'Et eventyr begynner',text:'Tilbuttskogen trenger hjelp. Bli med Oskar på eventyr!',characterId:'oskar',animationState:'idle',duration:4,buttons:[{label:'Start bane 1',targetLevelId:'01-green-canopy'}]}]},
+  startScreen:{title:'Oskar&Ingrid The Quest of Tobut Forest',startLabel:'START',artworkAsset:'assets/screens/title-screen-oskar-waken.png',introPages:[{id:'intro-1',title:'Et eventyr begynner',text:'Tilbuttskogen trenger hjelp. Bli med Oskar på eventyr!',characterId:'oskar',animationState:'idle',duration:4,buttons:[{label:'Start bane 1',targetLevelId:'01-green-canopy'}]}]},
   minigame:{title:'Klatre etter nøkkelen',instructions:'Klatre opp, hent nøkkelen og lås opp én av de tre kistene.',climbHeightBlocks:14,chestRewards:['health','life','blue-flame']}
 };
 

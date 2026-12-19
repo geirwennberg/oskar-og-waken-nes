@@ -5,11 +5,26 @@ import {readFile} from 'node:fs/promises';
 
 test('campaign templates include a Start button and intro link to the first level',()=>{
   const flow=normalizeCampaignFlow();
-  assert.equal(flow.startScreen.startLabel,'Start');
+  assert.equal(flow.startScreen.startLabel,'START');
+  assert.equal(flow.startScreen.artworkAsset,'assets/screens/title-screen-oskar-waken.png');
   assert.equal(flow.startScreen.introPages.length,1);
   assert.equal(flow.startScreen.introPages[0].buttons[0].targetLevelId,'01-green-canopy');
   assert.ok(flow.startScreen.introPages[0].characterId);
   assert.ok(flow.startScreen.introPages[0].animationState);
+});
+
+test('interactive title screen uses the supplied artwork and advances the campaign timeline',async()=>{
+  const html=await readFile(new URL('../editor/index.html',import.meta.url),'utf8');
+  const app=await readFile(new URL('../editor/app.js',import.meta.url),'utf8');
+  const editor=await readFile(new URL('../editor/campaign-editor.js',import.meta.url),'utf8');
+  assert.match(html,/id="startScreenOverlay"/);
+  assert.match(html,/id="startScreenStart"[^>]*aria-label="START – gå videre til neste del av tidslinjen"/);
+  assert.match(app,/function showTitleScreen\(start,onStart\)/);
+  assert.match(app,/startScreenStart\.onclick=\(\)=>\{finishStoryOverlay\(\);onStart\?\.\(\)\}/);
+  assert.match(app,/if\(node\.type==='start-screen'\)\{showTitleScreen\(campaignEditor\.flow\.startScreen,advanceCampaign\)/);
+  assert.match(app,/startScreenStart\.click\(\)/);
+  assert.match(editor,/assets\/screens\/title-screen-oskar-waken\.png/);
+  assert.match(editor,/if\(item\.type==='start-screen'\)/);
 });
 
 test('campaign timeline sequences the title, intro, levels, ending pages, and minigame',()=>{
