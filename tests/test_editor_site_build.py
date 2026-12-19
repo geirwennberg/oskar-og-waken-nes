@@ -41,6 +41,11 @@ class EditorSiteBuildTests(unittest.TestCase):
         self.assertIn(f"const CHARACTER_CATALOG_VERSION='{catalog_version}'", app)
         self.assertIn("?v=${CHARACTER_CATALOG_VERSION}", app)
         self.assertNotIn("__CHARACTER_CATALOG_VERSION__", app)
+        elements_bytes = (ROOT / "assets" / "worlds" / "editor-elements.json").read_bytes()
+        elements_version = __import__("hashlib").sha256(elements_bytes).hexdigest()[:12]
+        self.assertIn("editor-elements.json?v='+ELEMENTS_VERSION", app)
+        self.assertIn(f"const ELEMENTS_VERSION='{elements_version}'", app)
+        self.assertNotIn("__ELEMENTS_VERSION__", app)
 
     def test_golden_metal_pickup_is_nes_sized_pixel_art(self):
         prepare_editor_art.make_metal_fragment()
