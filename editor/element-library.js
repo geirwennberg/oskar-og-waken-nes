@@ -55,7 +55,7 @@ export function createElementLibrary({terrainImage,treeImage,getCharacters,getTr
   }
   function all(){return [...builtins,...custom]}
   function setJsonEditorOpen(open){editorPanel.hidden=!open;toggleJson.setAttribute('aria-expanded',String(open));toggleJson.textContent=open?'Skjul JSON':'Rediger JSON'}
-  function pick(item){selected=item;editor.value=JSON.stringify(item,null,2);previewCanvas(preview,item,{terrainImage,treeImage});if(item.category==='terrain'){onPlace(clone(item));status.textContent=`${item.name} · terrengpensel valgt · klikk eller dra i banen for å male`}else status.textContent=`${item.name} · ${labels[item.category]||item.category} · ${item.size?.join('×')||'størrelse mangler'} px`}
+  function pick(item){selected=item;editor.value=JSON.stringify(item,null,2);previewCanvas(preview,item,{terrainImage,treeImage});if(item.category==='terrain'){onPlace(clone(item));status.textContent=`${item.name} · terrengpensel valgt · klikk eller dra i banen for å male`}else if(['start-screen','story-screen','minigame','story-button'].includes(item.category)){onPlace(clone(item));status.textContent=`${item.name} · mal åpnet`}else status.textContent=`${item.name} · ${labels[item.category]||item.category} · ${item.size?.join('×')||'størrelse mangler'} px`}
   function makeCategoryTabs(){
     if(!tabs)return;
     for(const option of categorySelect.options){
