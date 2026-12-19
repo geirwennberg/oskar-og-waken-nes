@@ -43,6 +43,25 @@ def main() -> None:
     element_library_url = versioned_url("editor/element-library.js")
     binary_url = versioned_url("tools/level-binary.js")
 
+    campaign_flow_path = SITE / "editor" / "campaign-flow.js"
+    campaign_flow = campaign_flow_path.read_text(encoding="utf-8")
+    campaign_flow_url = versioned_content_url("campaign-flow", campaign_flow)
+    (SITE / "editor" / campaign_flow_url).write_text(campaign_flow, encoding="utf-8")
+    campaign_flow_path.unlink()
+
+    campaign_editor_path = SITE / "editor" / "campaign-editor.js"
+    campaign_editor = campaign_editor_path.read_text(encoding="utf-8")
+    campaign_editor = campaign_editor.replace("from './campaign-flow.js'", f"from './{campaign_flow_url}'")
+    campaign_editor_url = versioned_content_url("campaign-editor", campaign_editor)
+    (SITE / "editor" / campaign_editor_url).write_text(campaign_editor, encoding="utf-8")
+    campaign_editor_path.unlink()
+
+    random_content_path = SITE / "editor" / "random-content.js"
+    random_content = random_content_path.read_text(encoding="utf-8")
+    random_content_url = versioned_content_url("random-content", random_content)
+    (SITE / "editor" / random_content_url).write_text(random_content, encoding="utf-8")
+    random_content_path.unlink()
+
     renderer_path = SITE / "editor" / "renderer.js"
     renderer = renderer_path.read_text(encoding="utf-8")
     renderer = renderer.replace("from './playtest.js'", f"from './{playtest_url}'")
@@ -55,6 +74,8 @@ def main() -> None:
     app = app.replace("from './playtest.js'", f"from './{playtest_url}'")
     app = app.replace("from './renderer.js'", f"from './{renderer_url}'")
     app = app.replace("from './element-library.js'", f"from './{element_library_url}'")
+    app = app.replace("from './campaign-editor.js'", f"from './{campaign_editor_url}'")
+    app = app.replace("from './random-content.js'", f"from './{random_content_url}'")
     app = app.replace("from '../tools/level-binary.js'", f"from '../tools/{binary_url}'")
     catalog_bytes = (ROOT / "assets" / "animations" / "character-animation-catalog.json").read_bytes()
     catalog_version = hashlib.sha256(catalog_bytes).hexdigest()[:12]
