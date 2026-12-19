@@ -25,15 +25,30 @@ test('timeline cards can be inserted between neighboring campaign steps',()=>{
   assert.deepEqual(reorderCampaignTimeline(items,'story','level-2',true),[{id:'start'},{id:'level-1'},{id:'level-2'},{id:'story'}]);
 });
 
-test('editor places proportional mini-preview timeline below the build toolbar',async()=>{
+test('editor orders the element library between canvas tools and the timeline',async()=>{
   const html=await readFile(new URL('../editor/index.html',import.meta.url),'utf8');
   const editor=await readFile(new URL('../editor/campaign-editor.js',import.meta.url),'utf8');
   const tools=html.indexOf('class="stage-edit-controls"'),timeline=html.indexOf('class="timeline-panel stage-timeline"'),library=html.indexOf('class="panel element-library-panel"');
-  assert.ok(tools>=0&&timeline>tools&&timeline<library,'timeline follows the build toolbar and precedes the library');
+  assert.ok(tools>=0&&timeline>tools&&timeline<library,'library and timeline follow the build toolbar in the source');
+  assert.match(html,/\.canvas-tools\{order:5/);
+  assert.match(html,/\.element-library-panel\{order:6/);
+  assert.match(html,/\.stage-timeline\{order:7/);
   assert.match(html,/class="campaign-timeline"/);
   assert.match(editor,/class="timeline-thumb"/);
   assert.match(editor,/timelineCardWidth\(item\)/);
   assert.match(editor,/blocks\*4\.5/);
+});
+
+test('canvas lower edge resizes the editor and zooms its pixel canvas',async()=>{
+  const html=await readFile(new URL('../editor/index.html',import.meta.url),'utf8');
+  const app=await readFile(new URL('../editor/app.js',import.meta.url),'utf8');
+  assert.match(html,/id="canvasResize"[^>]*aria-valuemin="168"/);
+  assert.match(html,/\.canvas-resizer\{[^}]*cursor:ns-resize/s);
+  assert.match(app,/canvasResize\?\.addEventListener\('pointerdown'/);
+  assert.match(app,/canvasResize\?\.addEventListener\('pointermove'/);
+  assert.match(app,/canvasWrap\.style\.height=`\$\{height\}px`/);
+  assert.match(app,/canvas\.style\.width=`\$\{width\}px`/);
+  assert.match(app,/localStorage\.setItem\('oow-editor-zoom'/);
 });
 
 test('timeline opens screens for editing and shows an insertion marker while dragging',async()=>{
