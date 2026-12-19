@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makePlayer, stepPlayer, stepEnemies, stepWorld, damagePlayer, flap, castBlueFlame } from '../editor/playtest.js';
+import { makePlayer, stepPlayer, stepEnemies, stepWorld, damagePlayer, flap, castBlueFlame, solidAt } from '../editor/playtest.js';
 
 function makeLevel() {
   const width=32,height=15,tiles=Array(width*height).fill(0);
@@ -88,6 +88,55 @@ test('new game starts with three lives and three hearts',()=>{
   const player=makePlayer(makeLevel());
   assert.equal(player.lives,3);
   assert.equal(player.health,3);
+});
+
+test('shallow water is passable, slows Oskar by 25 percent, and is harmless over solid ground',()=>{
+  const level=makeLevel(),player=makePlayer(level);
+  for(let x=0;x<level.width;x++)level.tiles[12*level.width+x]=6;
+  assert.equal(solidAt(level,24,192),false);
+  player.y=176;player.onGround=true;
+  for(let i=0;i<120;i++)stepPlayer(player,level,new Set(['ArrowRight','Shift']));
+  assert.equal(player.vx,level.physics.runSpeed*.75);
+  assert.equal(player.health,3);
+  assert.equal(player.lives,3);
+});
+
+test('terrain JSON rules can tune water movement and rose-thorn damage timing',()=>{
+  const level=makeLevel(),player=makePlayer(level);
+  for(let x=0;x<level.width;x++)level.tiles[12*level.width+x]=6;
+  level.terrainRules={6:{movement:{speedMultiplier:.5}},7:{hazard:{damage:1,intervalFrames:30}}};
+  player.y=176;player.onGround=true;
+  for(let i=0;i<120;i++)stepPlayer(player,level,new Set(['ArrowRight','Shift']));
+  assert.equal(player.vx,level.physics.runSpeed*.5);
+  level.tiles[13*level.width+1]=7;
+  player.x=24;player.y=176;player.vx=0;player.terrainHazardFrames=0;
+  for(let i=0;i<30;i++)stepPlayer(player,level,new Set());
+  assert.equal(player.health,2,'editor-configured thorn damage interval should apply');
+});
+
+test('two stacked water tiles drown at one heart per second while the player remains able to move',()=>{
+  const level=makeLevel(),player=makePlayer(level);
+  level.tiles[11*level.width+1]=6;level.tiles[12*level.width+1]=6;
+  player.y=176;player.onGround=true;
+  for(let i=0;i<59;i++)stepPlayer(player,level,new Set());
+  assert.equal(player.health,3);
+  stepPlayer(player,level,new Set());
+  assert.equal(player.health,2);
+  for(let i=0;i<120;i++)stepPlayer(player,level,new Set());
+  assert.equal(player.lives,2);
+  assert.equal(player.health,3);
+});
+
+test('rose thorns are a solid, jumpable floor and remove one heart after one second of contact',()=>{
+  const level=makeLevel(),player=makePlayer(level);
+  level.tiles[13*level.width+1]=7;
+  assert.equal(solidAt(level,24,208),true);
+  for(let i=0;i<59;i++)stepPlayer(player,level,new Set());
+  assert.equal(player.health,3);
+  stepPlayer(player,level,new Set());
+  assert.equal(player.health,2);
+  stepPlayer(player,level,new Set([' ']));
+  assert.ok(player.y<176,'jump input should let Oskar leave the thorn tile');
 });
 
 test('checkpoint becomes the respawn point and is a trigger rather than a visible flag',()=>{

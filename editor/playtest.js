@@ -1,13 +1,16 @@
 export const PLAYER_W = 16;
 export const PLAYER_H = 32;
 const CELL = 16;
+const WATER_TILE = 6;
+const THORNS_TILE = 7;
+const HAZARD_INTERVAL_FRAMES = 60;
 
 export function makePlayer(level) {
   const spawn = { ...level.spawn };
   return {
     x: spawn.x, y: spawn.y, vx: 0, vy: 0, onGround: false, face: 1,
     flightEnergy: 300, metal: 0, health: 3, lives: 3, invulnerableFrames: 0,
-    blueFlameAmmo: 10, projectiles: [], attackCooldown: 0,
+    blueFlameAmmo: 10, projectiles: [], attackCooldown: 0, terrainHazardFrames: 0,
     checkpoint: spawn, animTicks: 0, gameOver: false,
   };
 }
@@ -16,12 +19,68 @@ export function solidAt(level, px, py, cell = CELL) {
   const x = Math.floor(px / cell), y = Math.floor(py / cell);
   if (x < 0 || x >= level.width) return true;
   if (y >= level.height) return false;
-  if (y >= 0 && level.tiles[y * level.width + x] > 0) return true;
+  if (y >= 0) {
+    const tile = level.tiles[y * level.width + x];
+    if (tile > 0 && tile !== WATER_TILE) return true;
+  }
   return level.objects.some(o => o.type === 'platform' && px >= o.x && px < o.x + (o.width || cell) && py >= o.y && py < o.y + (o.height || cell));
 }
 
 function overlaps(a, b, aWidth = PLAYER_W, aHeight = PLAYER_H, bWidth = 16, bHeight = 16) {
   return a.x < b.x + bWidth && a.x + aWidth > b.x && a.y < b.y + bHeight && a.y + aHeight > b.y;
+}
+
+function terrainAt(level, x, y) {
+  const column = Math.floor(x / CELL), row = Math.floor(y / CELL);
+  if (column < 0 || column >= level.width || row < 0 || row >= level.height) return 0;
+  return level.tiles[row * level.width + column] || 0;
+}
+
+function waterContact(level, player) {
+  const columns = [player.x + 2, player.x + PLAYER_W - 3];
+  let inWater = false, deep = false;
+  for (const px of columns) {
+    const firstRow = Math.max(0, Math.floor(player.y / CELL));
+    const lastRow = Math.min(level.height - 1, Math.floor((player.y + PLAYER_H - 1) / CELL));
+    for (let row = firstRow; row <= lastRow; row++) {
+      if (terrainAt(level, px, row * CELL + 1) !== WATER_TILE) continue;
+      inWater = true;
+      if (terrainAt(level, px, (row + 1) * CELL + 1) === WATER_TILE ||
+          (row > 0 && terrainAt(level, px, (row - 1) * CELL + 1) === WATER_TILE)) deep = true;
+    }
+  }
+  return { inWater, deep };
+}
+
+function onRoseThorns(level, player) {
+  const feetY = player.y + PLAYER_H;
+  if (Math.abs(feetY / CELL - Math.round(feetY / CELL)) > 0.08) return false;
+  const row = Math.round(feetY / CELL);
+  return [player.x + 2, player.x + PLAYER_W - 3].some(px => terrainAt(level, px, row * CELL + 1) === THORNS_TILE);
+}
+
+function applyTerrainHazard(player, level) {
+  const water = waterContact(level, player);
+  const thorns = onRoseThorns(level, player);
+  const hazard = thorns || water.deep;
+  if (!hazard) {
+    player.terrainHazardFrames = 0;
+    return;
+  }
+  player.terrainHazardFrames = (player.terrainHazardFrames || 0) + 1;
+  const rules = level.terrainRules || {};
+  const hazardDefinition = rules[THORNS_TILE] || {};
+  const waterDefinition = rules[WATER_TILE] || {};
+  const interval = thorns
+    ? Number(hazardDefinition.hazard?.intervalFrames) || HAZARD_INTERVAL_FRAMES
+    : Math.max(1, Math.round(60 / (Number(waterDefinition.deepWater?.damagePerSecond) || 1)));
+  const damage = thorns
+    ? Number(hazardDefinition.hazard?.damage) || 1
+    : Number(waterDefinition.deepWater?.damage) || 1;
+  if (player.terrainHazardFrames >= interval) {
+    player.terrainHazardFrames = 0;
+    damagePlayer(player, damage, { ignoreInvulnerability: true });
+  }
 }
 
 function resetAtCheckpoint(player) {
@@ -44,8 +103,8 @@ function loseLife(player) {
   resetAtCheckpoint(player);
 }
 
-export function damagePlayer(player, amount = 1) {
-  if (player.invulnerableFrames > 0 || player.gameOver) return false;
+export function damagePlayer(player, amount = 1, { ignoreInvulnerability = false } = {}) {
+  if ((!ignoreInvulnerability && player.invulnerableFrames > 0) || player.gameOver) return false;
   player.health = Math.max(0, player.health - amount);
   player.invulnerableFrames = 90;
   if (player.health === 0) loseLife(player);
@@ -76,14 +135,17 @@ export function stepPlayer(player, level, keys) {
   if (player.attackCooldown > 0) player.attackCooldown--;
   const p = level.physics;
   const dir = (keys.has('ArrowRight') || keys.has('d') ? 1 : 0) - (keys.has('ArrowLeft') || keys.has('a') ? 1 : 0);
-  const maxSpeed = keys.has('Shift') ? p.runSpeed : p.walkSpeed;
+  const water = waterContact(level, player);
+  const waterFactor = water.inWater ? Number(level.terrainRules?.[WATER_TILE]?.movement?.speedMultiplier ?? 0.75) : 1;
+  const maxSpeed = (keys.has('Shift') ? p.runSpeed : p.walkSpeed) * waterFactor;
   if (dir) {
-    const acceleration = player.onGround ? p.acceleration : p.airControl;
+    const acceleration = (player.onGround ? p.acceleration : p.airControl) * waterFactor;
     player.vx = Math.max(-maxSpeed, Math.min(maxSpeed, player.vx + dir * acceleration));
     player.face = dir;
   } else if (player.onGround) {
     player.vx = Math.abs(player.vx) <= p.groundFriction ? 0 : player.vx - Math.sign(player.vx) * p.groundFriction;
   }
+  if (water.inWater) player.vx = Math.max(-maxSpeed, Math.min(maxSpeed, player.vx));
 
   if (keys.has(' ') && player.onGround) {
     player.vy = p.jumpVelocity;
@@ -110,6 +172,7 @@ export function stepPlayer(player, level, keys) {
   if (player.onGround && Math.abs(player.vx) > .2) player.animTicks++;
   else if (player.onGround) player.animTicks = 0;
   if (player.onGround) player.flightEnergy = Math.min(300, player.flightEnergy + 2);
+  applyTerrainHazard(player, level);
   for (const o of [...level.objects]) if (o.type === 'metal' && overlaps(player, o, PLAYER_W, PLAYER_H, 8, 8)) {
     level.objects.splice(level.objects.indexOf(o), 1);
     player.metal++;

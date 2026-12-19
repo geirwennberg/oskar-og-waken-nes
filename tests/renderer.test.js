@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { drawScene, objectBounds, objectIntersectsCell } from '../editor/renderer.js';
+import { drawScene, objectBounds, objectIntersectsCell, drawWaterTile, drawRoseThornsTile } from '../editor/renderer.js';
 import { PLAYER_W, PLAYER_H } from '../editor/playtest.js';
 
 test('playtest renderer accepts the player size exported by the physics module', () => {
@@ -80,4 +80,14 @@ test('new terrain atlas chooses the isolated metatile variant from neighboring s
   const player={x:16,y:16,vx:0,vy:0,onGround:true,face:1,animTicks:0,lives:3,health:3,flightEnergy:0,metal:0};
   drawScene({ctx,canvas:{width:48,height:48},level,playing:false,cameraX:0,player,groundImage:atlas,visible:{background:false,terrain:true,objects:false},getCharacter:()=>null,getTreeModule:()=>null,getSprite:()=>({})});
   assert.ok(draws.some(args=>args[0]===atlas&&args[1]===240&&args[2]===0&&args[3]===16&&args[4]===16&&args[5]===16&&args[6]===16));
+});
+
+test('water and rose-thorn terrain have distinct NES-style previews and animated water surface',()=>{
+  const drawFrame=frame=>{const fills=[];const ctx={fillRect(...rect){fills.push([this.fillStyle,...rect])},save(){},restore(){}};drawWaterTile(ctx,0,0,frame);return fills};
+  const still=drawFrame(0),wave=drawFrame(12),thorns=[];
+  const ctx={fillStyle:'',fillRect(...rect){thorns.push([this.fillStyle,...rect])}};
+  drawRoseThornsTile(ctx,0,0);
+  assert.notDeepEqual(still,wave,'water ripple pixels should shift as the animation advances');
+  assert.ok(still.some(([color])=>color.includes('rgba(20,117,190')));
+  assert.ok(thorns.some(([color])=>color==='#d77986'),'thorn preview should include rose-pink spikes');
 });

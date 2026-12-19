@@ -3,6 +3,49 @@
   "status": "provisional-editor-elements",
   "elements": [
     {
+      "id": "shallow-water",
+      "name": "Vann",
+      "category": "terrain",
+      "type": "terrain",
+      "materialId": 6,
+      "tileValue": 6,
+      "size": [16, 16],
+      "solid": false,
+      "collision": "pass-through",
+      "movement": {"speedMultiplier": 0.75},
+      "deepWater": {"rowsToDrown": 2, "damagePerSecond": 1},
+      "palette": ["#1056a0", "#178bc5", "#6dd5e8", "#d8f3e8"],
+      "preview": {"kind": "water"},
+      "pixelRows": [
+        "0000000000000000", "0000000000000000", "1111111111111111", "1221122112211221",
+        "1111111111111111", "1111111111111111", "1111111111111111", "1111111111111111",
+        "1111111111111111", "1111111111111111", "1111111111111111", "1111111111111111",
+        "1111111111111111", "1111111111111111", "1111111111111111", "1111111111111111"
+      ],
+      "description": "En vannrute er gjennomtrengelig og bremser bevegelsen med 25 %. Én vannrute over fast underlag er grunn vann. To vannruter stablet i høyden gir drukningsfare med ett hjerte i sekundet."
+    },
+    {
+      "id": "rose-thorns",
+      "name": "Rosetorner",
+      "category": "terrain",
+      "type": "terrain",
+      "materialId": 7,
+      "tileValue": 7,
+      "size": [16, 16],
+      "solid": true,
+      "collision": "solid-hazard",
+      "hazard": {"damage": 1, "intervalFrames": 60},
+      "palette": ["#593a25", "#85512d", "#315f2c", "#d77986"],
+      "preview": {"kind": "rose-thorns"},
+      "pixelRows": [
+        "0000000000000000", "0003003003000000", "0032003200320000", "0011001100110000",
+        "1111111111111111", "1111111111111111", "1111111111111111", "2222222222222222",
+        "1111111111111111", "1111111111111111", "1211112111111211", "1111111111111111",
+        "1112111111111121", "1111111111111111", "1111111111111111", "1111111111111111"
+      ],
+      "description": "Fast gulvkloss med rosetorner. Oskar tar ett hjerte per sekund mens han står på den, og kan hoppe eller gå bort for å komme seg unna."
+    },
+    {
       "id": "forest-canopy-depth",
       "name": "Skogskrone i dybden",
       "category": "background-module",

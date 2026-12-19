@@ -31,6 +31,11 @@ test('level format preserves the five selectable terrain materials', () => {
   assert.deepEqual(decodeLevelBinary(encodeLevel(level)).tiles,level.tiles);
 });
 
+test('level format preserves non-solid water and solid rose-thorn terrain values',()=>{
+  const level={width:4,height:1,tiles:[0,6,7,1],backgroundTiles:[0,0,0,0],spawn:{x:0,y:0},exit:{x:48,y:0},biome:'forest',objects:[]};
+  assert.deepEqual(decodeLevelBinary(encodeLevel(level)).tiles,level.tiles);
+});
+
 test('decoder rejects truncated and trailing payloads', async () => {
   const level = JSON.parse(await readFile(new URL('../levels/01-green-canopy.json', import.meta.url), 'utf8'));
   const encoded = encodeLevel(level);

@@ -16,6 +16,32 @@ const color = {
   'dragon-mountain': '#62586c',
 };
 
+export function drawWaterTile(ctx, x, y, frame = 0) {
+  const phase = Math.floor(frame / 12) & 3;
+  ctx.fillStyle = 'rgba(20,117,190,.82)'; ctx.fillRect(x, y + 3, 16, 13);
+  ctx.fillStyle = 'rgba(13,73,143,.7)'; ctx.fillRect(x, y + 11, 16, 5);
+  ctx.fillStyle = '#7bd7ed';
+  for (let px = 0; px < 16; px += 4) {
+    const wave = ((px + phase * 2) >> 2) & 1;
+    ctx.fillRect(x + px, y + wave, 3, 2);
+  }
+  ctx.fillStyle = '#d4f4ec';
+  ctx.fillRect(x + ((phase * 5 + 2) % 13), y + 1, 2, 1);
+  ctx.fillRect(x + ((phase * 7 + 9) % 14), y + 7, 2, 1);
+}
+
+export function drawRoseThornsTile(ctx, x, y) {
+  ctx.fillStyle = '#593a25'; ctx.fillRect(x, y, 16, 16);
+  ctx.fillStyle = '#85512d'; ctx.fillRect(x, y + 7, 16, 9);
+  ctx.fillStyle = '#315f2c'; ctx.fillRect(x, y + 4, 16, 3);
+  for (const offset of [1, 6, 11]) {
+    ctx.fillStyle = '#285129'; ctx.fillRect(x + offset + 1, y + 2, 2, 4);
+    ctx.fillStyle = '#f1c7cb'; ctx.fillRect(x + offset, y + 1, 2, 3);
+    ctx.fillStyle = '#d77986'; ctx.fillRect(x + offset, y, 1, 2);
+  }
+  ctx.fillStyle = '#4b2d22'; ctx.fillRect(x + 3, y + 10, 3, 2); ctx.fillRect(x + 12, y + 12, 2, 2);
+}
+
 function drawBackground(ctx, state) {
   const { canvas, level, playing, cameraX, visible } = state;
   const preset = level.background?.preset || 'forest';
@@ -102,9 +128,12 @@ function drawTerrain(ctx, state) {
     for (let x = 0; x < level.width; x++) {
       const tile = level.tiles[y * level.width + x];
       if (!tile) continue;
+      const tileX = x * 16, tileY = y * 16;
+      if (tile === 6) { drawWaterTile(ctx, tileX, tileY, state.animationFrame || 0); continue; }
+      if (tile === 7) { drawRoseThornsTile(ctx, tileX, tileY); continue; }
       const material = Math.max(1, Math.min(5, tile)) - 1;
       if (atlasReady && image.naturalWidth >= 256 && image.naturalHeight >= 80) {
-        const solid = (tx, ty) => tx >= 0 && tx < level.width && ty >= 0 && ty < level.height && level.tiles[ty * level.width + tx] > 0;
+        const solid = (tx, ty) => tx >= 0 && tx < level.width && ty >= 0 && ty < level.height && level.tiles[ty * level.width + tx] > 0 && level.tiles[ty * level.width + tx] !== 6;
         const exposedMask = (solid(x, y - 1) ? 0 : 1) | (solid(x + 1, y) ? 0 : 2) | (solid(x, y + 1) ? 0 : 4) | (solid(x - 1, y) ? 0 : 8);
         ctx.drawImage(image, exposedMask * 16, material * 16, 16, 16, x * 16, y * 16, 16, 16);
       } else if (atlasReady) {
