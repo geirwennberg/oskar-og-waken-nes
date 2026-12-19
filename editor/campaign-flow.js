@@ -26,3 +26,10 @@ export function buildCampaignTimeline(flow,manifest,completionScreens={}){
   nodes.push({id:'minigame:key-climb',type:'minigame',label:flow.minigame.title||'Minispill · nøkkelklatring'});
   const byId=new Map(nodes.map(node=>[node.id,node]));const ordered=[];for(const existing of flow.timeline||[]){const node=byId.get(existing.id);if(node&&!ordered.some(item=>item.id===node.id))ordered.push(node)}for(const node of nodes)if(!ordered.some(item=>item.id===node.id))ordered.push(node);flow.timeline=ordered.map(node=>({...node}));return flow.timeline;
 }
+
+export function reorderCampaignTimeline(items,fromId,toId,after=false){
+  const ordered=[...items],from=ordered.findIndex(item=>item.id===fromId);if(from<0)return ordered;
+  const [item]=ordered.splice(from,1),target=toId?ordered.findIndex(node=>node.id===toId):ordered.length;
+  if(target<0)return [...ordered.slice(0,from),item,...ordered.slice(from)];
+  ordered.splice(Math.min(ordered.length,target+(after&&toId?1:0)),0,item);return ordered;
+}

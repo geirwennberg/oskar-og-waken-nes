@@ -1,25 +1,41 @@
-import {DEFAULT_CAMPAIGN_FLOW,normalizeCampaignFlow,defaultCompletionScreen,buildCampaignTimeline} from './campaign-flow.js';
+import {DEFAULT_CAMPAIGN_FLOW,normalizeCampaignFlow,defaultCompletionScreen,buildCampaignTimeline,reorderCampaignTimeline} from './campaign-flow.js';
 
 const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const clone=value=>JSON.parse(JSON.stringify(value));
 
 export class CampaignEditor{
-  constructor({getLevel,getManifest,getCharacters,saveLevel}){
-    this.getLevel=getLevel;this.getManifest=getManifest;this.getCharacters=getCharacters;this.saveLevel=saveLevel;
+  constructor({getLevel,getManifest,getCharacters,saveLevel,openLevel=async()=>{}}){
+    this.getLevel=getLevel;this.getManifest=getManifest;this.getCharacters=getCharacters;this.saveLevel=saveLevel;this.openLevel=openLevel;this.draggedTimelineId=null;this.dropTargetId=null;this.dropAfter=false;this.didDragTimeline=false;
     let saved={};try{saved=JSON.parse(localStorage.getItem('oow-campaign-flow-v1')||'{}')}catch{}
     this.flow=normalizeCampaignFlow(saved);this.category='start-screen';this.animationTick=0;this.imageCache=new Map();
     this.panel=document.querySelector('#campaignScreenEditor');this.form=document.querySelector('#campaignEditorForm');this.preview=document.querySelector('#campaignPreview');
     this.timelineElement=document.querySelector('#campaignTimeline');
     this.panel.addEventListener('input',event=>this.onField(event));this.panel.addEventListener('change',event=>this.onField(event));
     this.panel.addEventListener('click',event=>this.onAction(event));
-    this.timelineElement.addEventListener('dragstart',event=>{const node=event.target.closest('[data-timeline-id]');if(!node)return;event.dataTransfer.setData('text/plain',node.dataset.timelineId);event.dataTransfer.effectAllowed='move'});
-    this.timelineElement.addEventListener('dragover',event=>{if(event.target.closest('[data-timeline-id]'))event.preventDefault()});
-    this.timelineElement.addEventListener('drop',event=>{const node=event.target.closest('[data-timeline-id]');if(!node)return;event.preventDefault();this.moveTimelineNode(event.dataTransfer.getData('text/plain'),node.dataset.timelineId)});
+    this.timelineElement.addEventListener('click',event=>{if(this.didDragTimeline||event.target.closest('button'))return;const node=event.target.closest('[data-timeline-id]');if(node)this.openTimelineNode(node.dataset.timelineId)});
+    this.timelineElement.addEventListener('keydown',event=>{if(!['Enter',' '].includes(event.key)||event.target.closest('button'))return;const node=event.target.closest('[data-timeline-id]');if(node){event.preventDefault();this.openTimelineNode(node.dataset.timelineId)}});
+    this.timelineElement.addEventListener('dragstart',event=>{const node=event.target.closest('[data-timeline-id]');if(!node)return;this.draggedTimelineId=node.dataset.timelineId;this.didDragTimeline=true;event.dataTransfer.setData('text/plain',node.dataset.timelineId);event.dataTransfer.effectAllowed='move';this.timelineElement.classList.add('is-reordering')});
+    this.timelineElement.addEventListener('dragover',event=>{if(!this.draggedTimelineId)return;event.preventDefault();const node=event.target.closest('[data-timeline-id]'),marker=this.ensureDropMarker();this.timelineElement.querySelectorAll('.timeline-card').forEach(card=>card.classList.remove('is-drop-before','is-drop-after'));this.dropTargetId=node?.dataset.timelineId||null;this.dropAfter=false;if(node){const bounds=node.getBoundingClientRect();this.dropAfter=event.clientX>=bounds.left+bounds.width/2;node.classList.add(this.dropAfter?'is-drop-after':'is-drop-before');node.parentNode.insertBefore(marker,this.dropAfter?node.nextSibling:node)}else this.timelineElement.append(marker)});
+    this.timelineElement.addEventListener('drop',event=>{if(!this.draggedTimelineId)return;event.preventDefault();this.moveTimelineNode(this.draggedTimelineId,this.dropTargetId,this.dropAfter);this.clearDropMarker()});
+    this.timelineElement.addEventListener('dragend',()=>{this.clearDropMarker();setTimeout(()=>{this.didDragTimeline=false},0)});
     document.querySelector('#exportCampaignFlow').onclick=()=>this.export();
   }
   activeContext(){return this.category==='story-screen'?'completionScreen':'startScreen'}
   screen(){if(this.category==='story-screen'){const level=this.getLevel();if(!level)return null;if(!level.completionScreen){const index=this.getManifest().findIndex(item=>item.id===level.id);level.completionScreen=defaultCompletionScreen(level.id,this.getManifest()[index+1]?.id||null)}return level.completionScreen}return this.flow.startScreen}
   open(category){this.category=category;this.panel.hidden=false;if(category==='story-button'){this.category=this.lastScreenCategory||'start-screen';const pages=this.pageList();if(pages[0])pages[0].buttons.push({label:'Start bane 1',targetLevelId:this.getManifest()[0]?.id||'01-green-canopy'});this.persist()}else if(['start-screen','story-screen'].includes(category))this.lastScreenCategory=category;this.render()}
+  ensureDropMarker(){let marker=this.timelineElement.querySelector('.timeline-drop-marker');if(!marker){marker=document.createElement('div');marker.className='timeline-drop-marker';marker.setAttribute('aria-hidden','true')}return marker}
+  clearDropMarker(){this.timelineElement.querySelector('.timeline-drop-marker')?.remove();this.timelineElement.querySelectorAll('.timeline-card').forEach(card=>card.classList.remove('is-drop-before','is-drop-after'));this.timelineElement.classList.remove('is-reordering');this.draggedTimelineId=null;this.dropTargetId=null;this.dropAfter=false}
+  async openTimelineNode(id){
+    const item=this.timeline().find(node=>node.id===id);if(!item)return;
+    if(item.type==='start-screen'){this.open('start-screen');this.focusTimelinePage(null);return}
+    if(item.type==='intro-page'){this.open('start-screen');this.focusTimelinePage(item.pageId);return}
+    if(item.type==='minigame'){this.open('minigame');this.panel.scrollIntoView({behavior:'smooth',block:'nearest'});return}
+    if(item.type==='completion-page'){
+      if(this.getLevel()?.id!==item.levelId){await this.openLevel(item.levelId);this.renderTimeline()}
+      this.open('story-screen');this.focusTimelinePage(item.pageId);
+    }
+  }
+  focusTimelinePage(pageId){this.panel.scrollIntoView({behavior:'smooth',block:'nearest'});if(!pageId)return;const page=(this.category==='story-screen'?this.screen()?.pages:this.flow.startScreen.introPages)?.findIndex(entry=>entry.id===pageId);if(page<0)return;const field=this.form.querySelector(`[data-page="${page}"]`)?.closest('.campaign-page');if(field){field.classList.add('is-timeline-target');field.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>field.classList.remove('is-timeline-target'),1800)}}
   title(){return this.category==='story-screen'?'Historieskjerm · når banen er fullført':this.category==='minigame'?'Minispill · nøkkelklatring':'Startskjerm · før første bane'}
   routeOptions(selected,includeTimeline=false){const levels=this.getManifest().map((entry,index)=>`<option value="${escapeHtml(entry.id)}" ${entry.id===selected?'selected':''}>${index+1}. ${escapeHtml(entry.title)}</option>`).join('');return `<option value="start-screen" ${selected==='start-screen'?'selected':''}>Startskjermen</option>${includeTimeline?`<option value="next-timeline" ${selected==='next-timeline'?'selected':''}>Neste element på tidslinjen</option>`:''}${levels}`}
   characterOptions(selected){return this.getCharacters().map(character=>`<option value="${escapeHtml(character.id)}" ${character.id===selected?'selected':''}>${escapeHtml(character.name)}</option>`).join('')}
@@ -60,7 +76,7 @@ export class CampaignEditor{
   }
   renderTimeline(){
     const items=this.timeline();
-    this.timelineElement.innerHTML=items.map((item,index)=>`<div class="timeline-card" style="--timeline-width:${this.timelineCardWidth(item)}px" draggable="true" data-timeline-id="${escapeHtml(item.id)}"><span class="timeline-kind">${item.type==='level'?'Bane':item.type==='minigame'?'Minispill':item.type==='start-screen'?'Start':'Historie'}</span><canvas class="timeline-thumb" width="112" height="40" role="img" aria-label="Forhåndsvisning av ${escapeHtml(item.label)}"></canvas><strong title="${escapeHtml(item.label)}">${escapeHtml(item.label)}</strong><div class="timeline-reorder"><button type="button" data-timeline-move="${escapeHtml(item.id)}" data-delta="-1" aria-label="Flytt ${escapeHtml(item.label)} tidligere" ${index===0?'disabled':''}>←</button><button type="button" data-timeline-move="${escapeHtml(item.id)}" data-delta="1" aria-label="Flytt ${escapeHtml(item.label)} senere" ${index===items.length-1?'disabled':''}>→</button></div></div>`).join('');
+    this.timelineElement.innerHTML=items.map((item,index)=>`<div class="timeline-card" style="--timeline-width:${this.timelineCardWidth(item)}px" draggable="true" data-timeline-id="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="Rediger ${escapeHtml(item.label)}"><span class="timeline-kind">${item.type==='level'?'Bane':item.type==='minigame'?'Minispill':item.type==='start-screen'?'Start':'Historie'}</span><canvas class="timeline-thumb" width="112" height="40" role="img" aria-label="Forhåndsvisning av ${escapeHtml(item.label)}"></canvas><strong title="${escapeHtml(item.label)}">${escapeHtml(item.label)}</strong><div class="timeline-reorder"><button type="button" data-timeline-move="${escapeHtml(item.id)}" data-delta="-1" aria-label="Flytt ${escapeHtml(item.label)} tidligere" ${index===0?'disabled':''}>←</button><button type="button" data-timeline-move="${escapeHtml(item.id)}" data-delta="1" aria-label="Flytt ${escapeHtml(item.label)} senere" ${index===items.length-1?'disabled':''}>→</button></div></div>`).join('');
     [...this.timelineElement.querySelectorAll('.timeline-card')].forEach((card,index)=>this.drawTimelineThumb(card.querySelector('canvas'),items[index]));
     this.timelineElement.style.minWidth='100%';
     localStorage.setItem('oow-campaign-flow-v1',JSON.stringify(this.flow));
@@ -88,8 +104,8 @@ export class CampaignEditor{
     try{const saved=JSON.parse(localStorage.getItem(`oow-level-v2:${item.levelId}`)||'null');if(saved)return saved}catch{}
     return item.levelId===this.getLevel()?.id?this.getLevel():null;
   }
-  moveTimelineNode(fromId,toId){const items=this.timeline(),from=items.findIndex(item=>item.id===fromId),to=items.findIndex(item=>item.id===toId);if(from<0||to<0||from===to)return;const [item]=items.splice(from,1);items.splice(to,0,item);this.flow.timeline=items;this.persist();this.renderTimeline()}
-  moveTimelineBy(id,delta){const items=this.timeline(),from=items.findIndex(item=>item.id===id),to=from+delta;if(from<0||to<0||to>=items.length)return;const [item]=items.splice(from,1);items.splice(to,0,item);this.flow.timeline=items;this.persist();this.renderTimeline()}
+  moveTimelineNode(fromId,toId,after=false){const items=this.timeline();if(!items.some(item=>item.id===fromId)||toId&&!items.some(item=>item.id===toId))return;this.flow.timeline=reorderCampaignTimeline(items,fromId,toId,after);this.persist();this.renderTimeline()}
+  moveTimelineBy(id,delta){const items=this.timeline(),from=items.findIndex(item=>item.id===id),to=from+delta;if(from<0||to<0||to>=items.length)return;this.flow.timeline=reorderCampaignTimeline(items,id,items[to].id,delta>0);this.persist();this.renderTimeline()}
   timelineData(){return this.timeline()}
   drawCurrentPreview(){const level=this.getLevel();if(this.category==='minigame'){this.drawPreview({...this.flow.minigame,kind:'minigame',characterId:'oskar',animationState:'jump'});return}const pages=this.category==='story-screen'?level?.completionScreen?.pages:this.flow.startScreen.introPages,first=pages?.[0]||{};this.drawPreview({title:this.category==='story-screen'?first.title||level?.completionScreen?.title:this.flow.startScreen.title,text:first.text||'',characterId:first.characterId||'oskar',animationState:first.animationState||'idle',kind:this.category==='story-screen'?'story-screen':'start-screen'})}
   drawPreview({title,text='',characterId='oskar',animationState='idle',kind='start-screen'}){
