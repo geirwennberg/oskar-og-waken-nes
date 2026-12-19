@@ -40,7 +40,6 @@ def main() -> None:
     editor_html = SITE / "editor" / "index.html"
     html = editor_html.read_text(encoding="utf-8")
     playtest_url = versioned_url("editor/playtest.js")
-    element_library_url = versioned_url("editor/element-library.js")
     binary_url = versioned_url("tools/level-binary.js")
 
     campaign_flow_path = SITE / "editor" / "campaign-flow.js"
@@ -69,6 +68,13 @@ def main() -> None:
     (SITE / "editor" / renderer_url).write_text(renderer, encoding="utf-8")
     renderer_path.unlink()
 
+    element_library_path = SITE / "editor" / "element-library.js"
+    element_library = element_library_path.read_text(encoding="utf-8")
+    element_library = element_library.replace("from './renderer.js'", f"from './{renderer_url}'")
+    element_library_url = versioned_content_url("element-library", element_library)
+    (SITE / "editor" / element_library_url).write_text(element_library, encoding="utf-8")
+    element_library_path.unlink()
+
     app_path = SITE / "editor" / "app.js"
     app = app_path.read_text(encoding="utf-8")
     app = app.replace("from './playtest.js'", f"from './{playtest_url}'")
@@ -85,7 +91,6 @@ def main() -> None:
     editor_html.write_text(html, encoding="utf-8")
     (SITE / "editor" / app_url).write_text(app, encoding="utf-8")
     (SITE / "editor" / "playtest.js").rename(SITE / "editor" / playtest_url)
-    (SITE / "editor" / "element-library.js").rename(SITE / "editor" / element_library_url)
     (SITE / "tools" / "level-binary.js").rename(SITE / "tools" / binary_url)
     app_path.unlink()
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
