@@ -49,7 +49,45 @@ export class CampaignEditor{
   onAction(event){const button=event.target.closest('button[data-action],button[data-timeline-move]');if(!button)return;if(button.dataset.timelineMove){this.moveTimelineBy(button.dataset.timelineMove,Number(button.dataset.delta));return}const action=button.dataset.action,page=Number(button.dataset.page),pages=this.pageList();if(action==='add-page'){const id=`${this.category==='story-screen'?'complete':'intro'}-${Date.now()}`;pages.push({id,title:'Ny historieside',text:'Skriv neste del av historien her.',characterId:'oskar',animationState:'idle',duration:4,buttons:[]})}if(action==='remove-page'){const removed=pages.splice(page,1)[0];this.flow.timeline=(this.flow.timeline||[]).filter(item=>item.id!==`intro:${removed.id}`&&!item.id.endsWith(`:${removed.id}`))}if(action==='add-button')pages[page].buttons.push({label:'Start bane 1',targetLevelId:this.getManifest()[0]?.id||'01-green-canopy'});if(action==='remove-button')pages[page].buttons.splice(Number(button.dataset.button),1);this.persist();this.render()}
   persist(){localStorage.setItem('oow-campaign-flow-v1',JSON.stringify(this.flow));if(this.category==='story-screen')this.saveLevel()}
   timeline(){const manifest=this.getManifest(),screens={};manifest.forEach((entry,index)=>{if(entry.id===this.getLevel()?.id&&this.getLevel()?.completionScreen)screens[entry.id]=this.getLevel().completionScreen;else{try{const saved=JSON.parse(localStorage.getItem(`oow-level-v2:${entry.id}`)||'null');screens[entry.id]=saved?.completionScreen||defaultCompletionScreen(entry.id,manifest[index+1]?.id||null)}catch{screens[entry.id]=defaultCompletionScreen(entry.id,manifest[index+1]?.id||null)}}});for(const page of this.flow.startScreen.introPages)page.id||=`intro-${Date.now()}`;return buildCampaignTimeline(this.flow,manifest,screens)}
-  renderTimeline(){const items=this.timeline();this.timelineElement.innerHTML=items.map((item,index)=>`<div class="timeline-card" draggable="true" data-timeline-id="${escapeHtml(item.id)}"><span class="timeline-kind">${item.type==='level'?'Bane':item.type==='minigame'?'Minispill':item.type==='start-screen'?'Start':'Historie'}</span><strong>${escapeHtml(item.label)}</strong><div class="timeline-reorder"><button type="button" data-timeline-move="${escapeHtml(item.id)}" data-delta="-1" aria-label="Flytt ${escapeHtml(item.label)} tidligere" ${index===0?'disabled':''}>←</button><button type="button" data-timeline-move="${escapeHtml(item.id)}" data-delta="1" aria-label="Flytt ${escapeHtml(item.label)} senere" ${index===items.length-1?'disabled':''}>→</button></div></div>`).join('');localStorage.setItem('oow-campaign-flow-v1',JSON.stringify(this.flow))}
+  timelineLevelWidth(item){
+    if(item.type!=='level')return null;
+    if(item.levelId===this.getLevel()?.id)return this.getLevel()?.width||64;
+    try{return JSON.parse(localStorage.getItem(`oow-level-v2:${item.levelId}`)||'null')?.width||64}catch{return 64}
+  }
+  timelineCardWidth(item){
+    const blocks=this.timelineLevelWidth(item);
+    return blocks?Math.max(170,Math.min(560,Math.round(blocks*4.5))):item.type==='start-screen'?170:item.type==='minigame'?160:142;
+  }
+  renderTimeline(){
+    const items=this.timeline();
+    this.timelineElement.innerHTML=items.map((item,index)=>`<div class="timeline-card" style="--timeline-width:${this.timelineCardWidth(item)}px" draggable="true" data-timeline-id="${escapeHtml(item.id)}"><span class="timeline-kind">${item.type==='level'?'Bane':item.type==='minigame'?'Minispill':item.type==='start-screen'?'Start':'Historie'}</span><canvas class="timeline-thumb" width="112" height="40" role="img" aria-label="Forhåndsvisning av ${escapeHtml(item.label)}"></canvas><strong title="${escapeHtml(item.label)}">${escapeHtml(item.label)}</strong><div class="timeline-reorder"><button type="button" data-timeline-move="${escapeHtml(item.id)}" data-delta="-1" aria-label="Flytt ${escapeHtml(item.label)} tidligere" ${index===0?'disabled':''}>←</button><button type="button" data-timeline-move="${escapeHtml(item.id)}" data-delta="1" aria-label="Flytt ${escapeHtml(item.label)} senere" ${index===items.length-1?'disabled':''}>→</button></div></div>`).join('');
+    [...this.timelineElement.querySelectorAll('.timeline-card')].forEach((card,index)=>this.drawTimelineThumb(card.querySelector('canvas'),items[index]));
+    this.timelineElement.style.minWidth='100%';
+    localStorage.setItem('oow-campaign-flow-v1',JSON.stringify(this.flow));
+  }
+  drawTimelineThumb(canvas,item){
+    const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+    const colors={level:['#68b75d','#704628','#4c6d36'],'start-screen':['#15324d','#f0d887','#438254'],'intro-page':['#193554','#e9d9b0','#7b638f'],'completion-page':['#1d3c54','#f4dfad','#82713d'],minigame:['#302b4b','#e9bf4c','#7a4b2b']};
+    const [sky,accent,ground]=colors[item.type]||colors['intro-page'];ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+    if(item.type==='level'){
+      const level=this.readTimelineLevel(item),blocks=Math.max(1,Math.min(32,Math.round((level?.width||64)/3.5))),tileW=w/blocks;
+      ctx.fillStyle='#367046';ctx.fillRect(0,h-12,w,12);ctx.fillStyle='#9dcc44';ctx.fillRect(0,h-15,w,4);
+      for(let i=0;i<blocks;i++){
+        const obstacle=level?.tiles?.some((tile,index)=>tile>0&&index%level.width===Math.floor(i*(level.width||64)/blocks));
+        if(obstacle){ctx.fillStyle=i%3?'#858b8b':'#815933';ctx.fillRect(Math.floor(i*tileW),h-25,Math.ceil(tileW),10)}
+      }
+      ctx.fillStyle='#e1b23d';for(let i=2;i<blocks-1;i+=Math.max(3,Math.floor(blocks/5)))ctx.fillRect(Math.floor(i*tileW),h-23,2,2);
+      ctx.fillStyle='#e7c09a';ctx.fillRect(8,h-25,5,7);ctx.fillStyle='#3065b0';ctx.fillRect(8,h-19,5,6);
+    }else{
+      ctx.fillStyle=accent;ctx.font='bold 15px monospace';ctx.textAlign='center';ctx.fillText(item.type==='start-screen'?'START':item.type==='minigame'?'KEY':'✦',w/2,h/2+5);
+      ctx.fillStyle=ground;ctx.fillRect(0,h-5,w,5);
+      ctx.fillStyle='#f1d9ac';ctx.fillRect(w/2-2,h-17,4,8);ctx.fillStyle='#345f9c';ctx.fillRect(w/2-3,h-10,6,5);
+    }
+  }
+  readTimelineLevel(item){
+    try{const saved=JSON.parse(localStorage.getItem(`oow-level-v2:${item.levelId}`)||'null');if(saved)return saved}catch{}
+    return item.levelId===this.getLevel()?.id?this.getLevel():null;
+  }
   moveTimelineNode(fromId,toId){const items=this.timeline(),from=items.findIndex(item=>item.id===fromId),to=items.findIndex(item=>item.id===toId);if(from<0||to<0||from===to)return;const [item]=items.splice(from,1);items.splice(to,0,item);this.flow.timeline=items;this.persist();this.renderTimeline()}
   moveTimelineBy(id,delta){const items=this.timeline(),from=items.findIndex(item=>item.id===id),to=from+delta;if(from<0||to<0||to>=items.length)return;const [item]=items.splice(from,1);items.splice(to,0,item);this.flow.timeline=items;this.persist();this.renderTimeline()}
   timelineData(){return this.timeline()}

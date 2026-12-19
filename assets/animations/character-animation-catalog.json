@@ -1018,10 +1018,10 @@
       "category": "enemy-placeholder",
       "role": "Redigerbar fiendeplassholder",
       "frame": [
-        16,
-        16
+        24,
+        24
       ],
-      "status": "placeholder; editable in level editor",
+      "status": "Enemy preview sprite is enlarged to improve readability in gameplay; collision frame and movement values are editable.",
       "palette": [
         "forest green",
         "bark brown",
@@ -1060,7 +1060,8 @@
           "wall",
           "pit-edge"
         ],
-        "speed": 0.6
+        "speed": 0.85,
+        "health": 1
       },
       "spriteAsset": ""
     },
@@ -1073,7 +1074,7 @@
         40,
         32
       ],
-      "status": "reference-provided; provisional three-pose NES-size game sprite",
+      "status": "Enemy preview sprite is enlarged to improve readability in gameplay; collision frame and movement values are editable.",
       "palette": [
         "forest green",
         "dark outline",
@@ -1111,11 +1112,15 @@
         "adjustable": [
           "detectionRadiusBlocks",
           "chargeSpeed",
-          "recoveryFrames"
+          "recoveryFrames",
+          "patrolSpeed",
+          "health"
         ],
-        "chargeSpeed": 2.2,
-        "recoveryFrames": 48,
-        "patrolSpeed": 0.3
+        "chargeSpeed": 2.5,
+        "recoveryFrames": 68,
+        "patrolSpeed": 0.42,
+        "gapJumpVelocity": -2.9,
+        "health": 2
       },
       "spriteAsset": "assets/characters/enemies/giant-beetle-draft.png",
       "preview": {
@@ -1130,8 +1135,12 @@
           "jump"
         ],
         "trimTransparent": false,
-        "status": "three NES-sized key poses cropped from the supplied enemy design sheet; provisional sprite loop",
-        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png"
+        "status": "Draft sprite enlarged with nearest-neighbour pixel rendering to fit its gameplay collision frame.",
+        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png",
+        "sourceFrame": [
+          40,
+          32
+        ]
       }
     },
     {
@@ -1140,10 +1149,10 @@
       "category": "enemy",
       "role": "Foreløpig fiendetype · krype",
       "frame": [
-        16,
-        16
+        24,
+        20
       ],
-      "status": "reference-provided; provisional three-pose NES-size game sprite",
+      "status": "Enemy preview sprite is enlarged to improve readability in gameplay; collision frame and movement values are editable.",
       "palette": [
         "lime green",
         "dark outline",
@@ -1182,7 +1191,8 @@
           "wall"
         ],
         "fallIntoPits": true,
-        "speed": 0.55
+        "speed": 0.82,
+        "health": 1
       },
       "spriteAsset": "assets/characters/enemies/larva-draft.png",
       "preview": {
@@ -1197,8 +1207,12 @@
           "jump"
         ],
         "trimTransparent": false,
-        "status": "three NES-sized key poses cropped from the supplied enemy design sheet; provisional sprite loop",
-        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png"
+        "status": "Draft sprite enlarged with nearest-neighbour pixel rendering to fit its gameplay collision frame.",
+        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png",
+        "sourceFrame": [
+          16,
+          16
+        ]
       }
     },
     {
@@ -1207,10 +1221,10 @@
       "category": "enemy",
       "role": "Foreløpig fiendetype · krype og henge",
       "frame": [
-        24,
-        16
+        28,
+        24
       ],
-      "status": "reference-provided; provisional three-pose NES-size game sprite",
+      "status": "Enemy preview sprite is enlarged to improve readability in gameplay; collision frame and movement values are editable.",
       "palette": [
         "magenta",
         "dark outline",
@@ -1250,11 +1264,12 @@
           "branch"
         ],
         "activation": "player-enters-vertical-lane",
-        "dropSpeed": 1.2,
+        "dropSpeed": 2.05,
         "resetWhenOffscreen": true,
-        "dropDistance": 112,
-        "laneWidth": 40,
-        "hangFrames": 100
+        "dropDistance": 144,
+        "laneWidth": 56,
+        "hangFrames": 120,
+        "health": 1
       },
       "spriteAsset": "assets/characters/enemies/spider-draft.png",
       "preview": {
@@ -1269,8 +1284,12 @@
           "jump"
         ],
         "trimTransparent": false,
-        "status": "three NES-sized key poses cropped from the supplied enemy design sheet; provisional sprite loop",
-        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png"
+        "status": "Draft sprite enlarged with nearest-neighbour pixel rendering to fit its gameplay collision frame.",
+        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png",
+        "sourceFrame": [
+          24,
+          16
+        ]
       }
     },
     {
@@ -1279,10 +1298,10 @@
       "category": "enemy",
       "role": "Foreløpig fiendetype · fly",
       "frame": [
-        16,
-        16
+        24,
+        24
       ],
-      "status": "reference-provided; provisional three-pose NES-size game sprite",
+      "status": "Enemy preview sprite is enlarged to improve readability in gameplay; collision frame and movement values are editable.",
       "palette": [
         "yellow and black",
         "dark outline",
@@ -1317,12 +1336,14 @@
       "behavior": {
         "type": "aggressive-air-pursuit",
         "movementPattern": "unpredictable-wavering",
-        "speed": 1.25,
-        "patternVariation": 0.45,
+        "speed": 1.65,
+        "patternVariation": 0.78,
         "altitudeRangeBlocks": [
-          2,
+          1,
           8
-        ]
+        ],
+        "pursuitRange": 224,
+        "health": 1
       },
       "spriteAsset": "assets/characters/enemies/wasp-draft.png",
       "preview": {
@@ -1337,8 +1358,12 @@
           "jump"
         ],
         "trimTransparent": false,
-        "status": "three NES-sized key poses cropped from the supplied enemy design sheet; provisional sprite loop",
-        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png"
+        "status": "Draft sprite enlarged with nearest-neighbour pixel rendering to fit its gameplay collision frame.",
+        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png",
+        "sourceFrame": [
+          16,
+          16
+        ]
       }
     },
     {
@@ -1347,10 +1372,10 @@
       "category": "enemy",
       "role": "Foreløpig fiendetype · flakse",
       "frame": [
-        16,
-        16
+        24,
+        24
       ],
-      "status": "reference-provided; provisional three-pose NES-size game sprite",
+      "status": "Enemy preview sprite is enlarged to improve readability in gameplay; collision frame and movement values are editable.",
       "palette": [
         "pink and violet",
         "dark outline",
@@ -1385,10 +1410,11 @@
       "behavior": {
         "type": "blocking-drift",
         "damage": false,
-        "pushStrength": 0.35,
+        "pushStrength": 0.8,
         "movementPattern": "slow-drift",
         "blocksPath": true,
-        "driftRange": 30
+        "driftRange": 42,
+        "health": 1
       },
       "spriteAsset": "assets/characters/enemies/enchanted-butterfly-draft.png",
       "preview": {
@@ -1403,8 +1429,12 @@
           "jump"
         ],
         "trimTransparent": false,
-        "status": "three NES-sized key poses cropped from the supplied enemy design sheet; provisional sprite loop",
-        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png"
+        "status": "Draft sprite enlarged with nearest-neighbour pixel rendering to fit its gameplay collision frame.",
+        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png",
+        "sourceFrame": [
+          16,
+          16
+        ]
       }
     },
     {
@@ -1413,10 +1443,10 @@
       "category": "enemy",
       "role": "Foreløpig fiendetype · gå i følge",
       "frame": [
-        16,
-        16
+        24,
+        20
       ],
-      "status": "reference-provided; provisional three-pose NES-size game sprite",
+      "status": "Enemy preview sprite is enlarged to improve readability in gameplay; collision frame and movement values are editable.",
       "palette": [
         "orange",
         "dark outline",
@@ -1455,7 +1485,8 @@
           "wall",
           "pit-edge"
         ],
-        "speed": 0.65
+        "speed": 0.92,
+        "health": 1
       },
       "spriteAsset": "assets/characters/enemies/ant-draft.png",
       "preview": {
@@ -1470,8 +1501,12 @@
           "jump"
         ],
         "trimTransparent": false,
-        "status": "three NES-sized key poses cropped from the supplied enemy design sheet; provisional sprite loop",
-        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png"
+        "status": "Draft sprite enlarged with nearest-neighbour pixel rendering to fit its gameplay collision frame.",
+        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png",
+        "sourceFrame": [
+          16,
+          16
+        ]
       }
     },
     {
@@ -1481,9 +1516,9 @@
       "role": "Foreløpig fiendetype · hoppe",
       "frame": [
         24,
-        16
+        24
       ],
-      "status": "reference-provided; provisional three-pose NES-size game sprite",
+      "status": "Enemy preview sprite is enlarged to improve readability in gameplay; collision frame and movement values are editable.",
       "palette": [
         "bright green",
         "dark outline",
@@ -1522,10 +1557,11 @@
           "wall",
           "pit-edge"
         ],
-        "hopIntervalFrames": 64,
-        "hopSpeed": -2.2,
-        "speed": 0.45,
-        "maxObstacleHeightBlocks": 1
+        "hopIntervalFrames": 48,
+        "hopSpeed": -2.65,
+        "speed": 0.62,
+        "maxObstacleHeightBlocks": 1,
+        "health": 1
       },
       "spriteAsset": "assets/characters/enemies/grasshopper-draft.png",
       "preview": {
@@ -1540,8 +1576,12 @@
           "jump"
         ],
         "trimTransparent": false,
-        "status": "three NES-sized key poses cropped from the supplied enemy design sheet; provisional sprite loop",
-        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png"
+        "status": "Draft sprite enlarged with nearest-neighbour pixel rendering to fit its gameplay collision frame.",
+        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png",
+        "sourceFrame": [
+          24,
+          16
+        ]
       }
     },
     {
@@ -1550,10 +1590,10 @@
       "category": "enemy",
       "role": "Foreløpig fiendetype · fly",
       "frame": [
-        24,
-        16
+        28,
+        24
       ],
-      "status": "reference-provided; provisional three-pose NES-size game sprite",
+      "status": "Enemy preview sprite is enlarged to improve readability in gameplay; collision frame and movement values are editable.",
       "palette": [
         "violet and cream",
         "dark outline",
@@ -1586,9 +1626,16 @@
         }
       ],
       "behavior": {
-        "type": "air-patrol-placeholder",
-        "movementPattern": "short-waves",
-        "speed": 0.8
+        "type": "aggressive-air-pursuit",
+        "movementPattern": "short-wave-swoop",
+        "speed": 1.2,
+        "patternVariation": 0.62,
+        "pursuitRange": 112,
+        "altitudeRangeBlocks": [
+          1,
+          7
+        ],
+        "health": 1
       },
       "spriteAsset": "assets/characters/enemies/nest-fly-draft.png",
       "preview": {
@@ -1603,8 +1650,12 @@
           "jump"
         ],
         "trimTransparent": false,
-        "status": "three NES-sized key poses cropped from the supplied enemy design sheet; provisional sprite loop",
-        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png"
+        "status": "Draft sprite enlarged with nearest-neighbour pixel rendering to fit its gameplay collision frame.",
+        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png",
+        "sourceFrame": [
+          24,
+          16
+        ]
       }
     },
     {
@@ -1613,10 +1664,10 @@
       "category": "enemy",
       "role": "Foreløpig fiendetype · krype",
       "frame": [
-        32,
-        16
+        48,
+        20
       ],
-      "status": "reference-provided; provisional three-pose NES-size game sprite",
+      "status": "Enemy preview sprite is enlarged to improve readability in gameplay; collision frame and movement values are editable.",
       "palette": [
         "orange and brown",
         "dark outline",
@@ -1655,9 +1706,10 @@
           "wall",
           "pit-edge"
         ],
-        "speed": 0.75,
+        "speed": 1.0,
         "maxObstacleHeightBlocks": 1,
-        "hopSpeed": -2.4
+        "hopSpeed": -2.6,
+        "health": 1
       },
       "spriteAsset": "assets/characters/enemies/centipede-draft.png",
       "preview": {
@@ -1672,8 +1724,12 @@
           "jump"
         ],
         "trimTransparent": false,
-        "status": "three NES-sized key poses cropped from the supplied enemy design sheet; provisional sprite loop",
-        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png"
+        "status": "Draft sprite enlarged with nearest-neighbour pixel rendering to fit its gameplay collision frame.",
+        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png",
+        "sourceFrame": [
+          32,
+          16
+        ]
       }
     },
     {
@@ -1682,10 +1738,10 @@
       "category": "enemy",
       "role": "Foreløpig fiendetype · vokte",
       "frame": [
-        24,
-        24
+        32,
+        32
       ],
-      "status": "reference-provided; provisional three-pose NES-size game sprite",
+      "status": "Enemy preview sprite is enlarged to improve readability in gameplay; collision frame and movement values are editable.",
       "palette": [
         "red and cream",
         "dark outline",
@@ -1720,7 +1776,8 @@
       "behavior": {
         "type": "stationary-guard-placeholder",
         "damageOnContact": true,
-        "rangeBlocks": 2
+        "rangeBlocks": 2,
+        "health": 2
       },
       "spriteAsset": "assets/characters/enemies/mushroom-guardian-draft.png",
       "preview": {
@@ -1735,8 +1792,12 @@
           "jump"
         ],
         "trimTransparent": false,
-        "status": "three NES-sized key poses cropped from the supplied enemy design sheet; provisional sprite loop",
-        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png"
+        "status": "Draft sprite enlarged with nearest-neighbour pixel rendering to fit its gameplay collision frame.",
+        "sourceAsset": "assets/characters/source/forest-enemy-reference-panels.png",
+        "sourceFrame": [
+          24,
+          24
+        ]
       }
     },
     {
@@ -1745,10 +1806,10 @@
       "category": "enemy-placeholder",
       "role": "Foreløpig fiendetype · fly",
       "frame": [
-        24,
-        16
+        32,
+        24
       ],
-      "status": "placeholder from user-provided enemy sheet; behavior editable later",
+      "status": "Enemy preview sprite is enlarged to improve readability in gameplay; collision frame and movement values are editable.",
       "palette": [
         "violet",
         "dark outline",
@@ -1783,7 +1844,8 @@
       "behavior": {
         "type": "air-patrol-placeholder",
         "movementPattern": "swoop",
-        "speed": 0.9
+        "speed": 1.15,
+        "health": 1
       },
       "spriteAsset": ""
     },
@@ -1793,10 +1855,10 @@
       "category": "enemy-placeholder",
       "role": "Foreløpig fiendetype · gå",
       "frame": [
-        16,
-        16
+        24,
+        24
       ],
-      "status": "placeholder from user-provided enemy sheet; behavior editable later",
+      "status": "Enemy preview sprite is enlarged to improve readability in gameplay; collision frame and movement values are editable.",
       "palette": [
         "red and cream",
         "dark outline",
@@ -1835,7 +1897,8 @@
           "wall",
           "pit-edge"
         ],
-        "speed": 0.55
+        "speed": 0.78,
+        "health": 1
       },
       "spriteAsset": ""
     }

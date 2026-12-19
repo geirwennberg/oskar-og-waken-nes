@@ -33,10 +33,23 @@ test('forest enemies use three NES-size animation key poses from the supplied sh
     assert.equal(character.preview.frameCount, 3, `${id} frame count`);
     assert.equal(character.preview.animatedStates.includes('move'), true, `${id} movement loop`);
     const png = await readFile(new URL(`../${character.spriteAsset}`, import.meta.url));
-    assert.equal(png.readUInt32BE(16), character.frame[0] * 3, `${id} strip width`);
-    assert.equal(png.readUInt32BE(20), character.frame[1], `${id} frame height`);
+    assert.equal(png.readUInt32BE(16), character.preview.sourceFrame[0] * 3, `${id} source strip width`);
+    assert.equal(png.readUInt32BE(20), character.preview.sourceFrame[1], `${id} source frame height`);
+    assert.ok(character.frame[0] >= 24 && character.frame[1] >= 20, `${id} gameplay sprite should be readable at NES scale`);
   }
   await readFile(new URL('../assets/characters/source/forest-enemy-reference-panels.png', import.meta.url));
+});
+
+test('enemy tuning makes threats readable and preserves distinct behavior roles', () => {
+  const byId = Object.fromEntries(catalog.characters.map(character => [character.id, character]));
+  assert.equal(byId['giant-beetle'].behavior.health, 2);
+  assert.equal(byId['giant-beetle'].behavior.detectionRadiusBlocks, 4);
+  assert.ok(byId.wasp.behavior.speed > byId.ant.behavior.speed);
+  assert.ok(byId.wasp.behavior.patternVariation > 0.5);
+  assert.ok(byId.spider.frame[1] >= 24 && byId.spider.behavior.dropSpeed > 1.5);
+  assert.equal(byId['enchanted-butterfly'].behavior.damage, false);
+  assert.ok(byId['enchanted-butterfly'].behavior.pushStrength > 0.5);
+  assert.ok(byId.centipede.frame[0] >= 40 && byId.centipede.behavior.maxObstacleHeightBlocks === 1);
 });
 
 test('Ingrid and Waken use reference-sheet frames and Waken has separate walk and flight loops', async () => {

@@ -47,8 +47,10 @@ class EditorSiteBuildTests(unittest.TestCase):
         for enemy_id in enemy_ids:
             character = next(item for item in catalog["characters"] if item["id"] == enemy_id)
             width, height, rows = prepare_editor_art.read_png(ROOT / character["spriteAsset"])
-            frame_width, frame_height = character["frame"]
+            frame_width, frame_height = character["preview"]["sourceFrame"]
             self.assertEqual((width, height), (frame_width * 3, frame_height), enemy_id)
+            self.assertGreaterEqual(character["frame"][0], 24, enemy_id)
+            self.assertGreaterEqual(character["frame"][1], 20, enemy_id)
             self.assertEqual(character["preview"]["frameCount"], 3, enemy_id)
             for frame in range(3):
                 colors = set()

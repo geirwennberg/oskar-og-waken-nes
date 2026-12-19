@@ -216,7 +216,7 @@ export function stepEnemies(level, player, frame = 0) {
       enemy.animationState = enemy.state === 'drop' ? 'drop' : 'hang';
     } else if (kind === 'aggressive-air-pursuit' || kind === 'air-patrol-placeholder' || kind === 'air-patrol') {
       const speed = Number(behavior.speed) || .8;
-      const range = kind === 'aggressive-air-pursuit' ? 208 : 128;
+      const range = Number(behavior.pursuitRange) || (kind === 'aggressive-air-pursuit' ? 208 : 128);
       const dx = player.x + PLAYER_W / 2 - (enemy.x + width / 2);
       const dy = player.y + PLAYER_H / 2 - (enemy.y + height / 2);
       const pursuing = kind === 'aggressive-air-pursuit' && Math.abs(dx) < range;
