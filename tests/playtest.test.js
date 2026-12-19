@@ -102,6 +102,12 @@ test('checkpoint becomes the respawn point and is a trigger rather than a visibl
   assert.deepEqual({x:player.x,y:player.y},player.checkpoint);
 });
 
+test('reaching the level door completes the level so its history screen can open',()=>{
+  const level=makeLevel(),player=makePlayer(level);
+  level.objects.push({type:'exit',x:24,y:176,width:16,height:32});
+  assert.equal(stepWorld(player,level,new Set()),'level-complete');
+});
+
 test('running out of lives ends the test and Enter starts a fresh set',()=>{
   const level=makeLevel(),player=makePlayer(level);
   player.lives=1;player.x=12;player.y=241;player.vy=4;

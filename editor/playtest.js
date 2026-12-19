@@ -357,6 +357,10 @@ export function stepWorld(player, level, keys, frame = 0) {
     return 'game-over';
   }
   const event = stepPlayer(player, level, keys);
+  for (const door of level.objects) {
+    if (door.type !== 'exit') continue;
+    if (overlaps(player, door, PLAYER_W, PLAYER_H, door.width || 16, door.height || 32)) return 'level-complete';
+  }
   for (const checkpoint of level.objects) {
     if (checkpoint.type !== 'checkpoint') continue;
     const trigger = { x: checkpoint.x, y: checkpoint.y, width: checkpoint.width || 16, height: checkpoint.height || 28 };
